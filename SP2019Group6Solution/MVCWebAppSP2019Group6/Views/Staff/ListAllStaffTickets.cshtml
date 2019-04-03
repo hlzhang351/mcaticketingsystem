@@ -1,0 +1,36 @@
+﻿@*@model IEnumerable<Staff>
+    @{
+        ViewData["Title"] = "ListAllStaffTickets";
+    }
+
+    <h1><font color="red">List All Staff Tickets</font></h1>
+
+    <table class="table table-bordered table-dark">
+        <thead>
+            <tr>
+                <th>Ticket Number</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+
+            </tr>
+        </thead>
+
+        <tbody>
+                @foreach (Staff eachStaff in Model)
+                {
+                <tr>
+                    <td> @eachStaff.Firstname</td>
+                    <td>@eachStaff.Lastname</td>
+
+                    @foreach (Ticket eachTicket in eachStaff.Ticket)
+                    {
+                            <tr>
+                            <td> @eachTicket.TicketID</td>
+                            </tr>
+
+                        }
+                     </tr>
+                    }
+            </tbody>
+    </table>*@
+

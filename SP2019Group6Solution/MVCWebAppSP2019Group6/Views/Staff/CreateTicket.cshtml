@@ -1,0 +1,39 @@
+﻿@model Staff
+@{
+    ViewData["Title"] = "CreateTicket";
+}
+
+<h1>Create Ticket Here</h1>
+
+<form asp-action="Create Ticket" method="post">
+    <div class="form-group">
+        <label>First Name</label>
+        <select asp-for="Firstname" asp-items="ViewBag.Staff" class="form-control"></select>
+    </div>
+    <div class="form-group">
+        <label>Last Name</label>
+        <select asp-for="Lastname" asp-items="ViewBag.Staff" class="form-control"></select>
+    </div>
+    <div class="form-group">
+        <label>E-mail</label>
+        <select asp-for="Email" asp-items="ViewBag.Staff" class="form-control"></select>
+    </div>
+    @*<div class="form-group">
+        <label>Start Date</label>
+        <input asp-for="StartDate" asp-items="ViewBag.Ticket" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>End Date</label>
+        <input asp-for="EndDate" class="form-control" />
+    </div>*@
+
+    <button type="submit" class="btn btn-default">Search</button>
+
+</form>
+
+@*@if (Model.DemandForecastList != null)
+    {
+        <label>This is the search result</label>
+    }*@
+
