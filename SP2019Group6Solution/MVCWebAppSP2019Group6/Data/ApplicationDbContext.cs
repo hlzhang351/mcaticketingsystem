@@ -13,8 +13,14 @@ namespace MVCWebAppSP2019Group6.Data
             : base(options)
         {
         }
-        public DbSet<Ticket> Ticket { get; set; }
-        public DbSet<IssuedBy> IssuedBy { get; set; }
-        public DbSet<Staff> Staff { get; set; }
+        public DbSet<Ticket> Tickets { get; set; }
+        public DbSet<IssuedBy> IssuedBys { get; set; }
+        public DbSet<Staff> Staffs { get; set; }
+		public DbSet<Mentor> Mentors { get; set; }
+		public DbSet<Applicant> Applicants { get; set; }
+		public DbSet<Recruiter> Recruiters { get; set; }
+		public DbSet<AdmittedBy> AdmittedBys { get; set; }
+		public DbSet<User> Userss { get; set; }
+
     }
 }

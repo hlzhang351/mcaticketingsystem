@@ -20,14 +20,14 @@ namespace MVCWebAppSP2019Group6.Controllers
         public IActionResult ListAllStaffTickets()
         {
             List<Staff> staffList
-                = database.Staff.Include(c => c.Ticket).ToList<Staff>();
+                = database.Staffs.Include(c => c.Ticket).ToList<Staff>();
 
             return View(staffList);
         }
         public IActionResult CreateTicket()
         {
             List<Staff> staffList
-                = database.Staff.Include(t => t.Ticket).ToList<Staff>();
+                = database.Staffs.Include(t => t.Ticket).ToList<Staff>();
 
             return View(staffList);
         }

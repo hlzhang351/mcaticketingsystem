@@ -15,9 +15,49 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.3-servicing-35854")
+                .HasAnnotation("ProductVersion", "2.2.2-servicing-10034")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.AdmittedBy", b =>
+                {
+                    b.Property<int?>("AdmittedByID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("ApplicantID");
+
+                    b.Property<int?>("RecruiterID");
+
+                    b.HasKey("AdmittedByID");
+
+                    b.HasIndex("ApplicantID");
+
+                    b.HasIndex("RecruiterID");
+
+                    b.ToTable("AdmittedBys");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Applicant", b =>
+                {
+                    b.Property<int>("AppID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("AppAddress");
+
+                    b.Property<string>("AppFirstName");
+
+                    b.Property<string>("AppLastName");
+
+                    b.Property<int>("RecruiterID");
+
+                    b.HasKey("AppID");
+
+                    b.HasIndex("RecruiterID");
+
+                    b.ToTable("Applicants");
+                });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IssuedBy", b =>
                 {
@@ -35,7 +75,31 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
 
                     b.HasIndex("TicketID");
 
-                    b.ToTable("IssuedBy");
+                    b.ToTable("IssuedBys");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Mentor", b =>
+                {
+                    b.Property<int>("MentorID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.HasKey("MentorID");
+
+                    b.ToTable("Mentors");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Recruiter", b =>
+                {
+                    b.Property<int>("RecruiterID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("RecruiterCounty");
+
+                    b.HasKey("RecruiterID");
+
+                    b.ToTable("Recruiters");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Staff", b =>
@@ -46,15 +110,17 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
 
                     b.Property<string>("Email");
 
-                    b.Property<string>("Firstname");
+                    b.Property<string>("FirstName");
 
-                    b.Property<string>("Lastname");
+                    b.Property<string>("LastName");
+
+                    b.Property<int>("Phone");
 
                     b.Property<string>("StaffRole");
 
                     b.HasKey("StaffID");
 
-                    b.ToTable("Staff");
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
@@ -67,9 +133,7 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
 
                     b.Property<string>("IssueType");
 
-                    b.Property<string>("Note");
-
-                    b.Property<int>("StaffID");
+                    b.Property<int?>("StaffID");
 
                     b.Property<DateTime>("StartDate");
 
@@ -79,7 +143,26 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
 
                     b.HasIndex("StaffID");
 
-                    b.ToTable("Ticket");
+                    b.ToTable("Tickets");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.User", b =>
+                {
+                    b.Property<int>("UserID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Email");
+
+                    b.Property<string>("FirstName");
+
+                    b.Property<string>("LastName");
+
+                    b.Property<int>("Phone");
+
+                    b.HasKey("UserID");
+
+                    b.ToTable("Userss");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -247,6 +330,25 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.AdmittedBy", b =>
+                {
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Applicant", "Applicant")
+                        .WithMany()
+                        .HasForeignKey("ApplicantID");
+
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Recruiter", "Recruiter")
+                        .WithMany()
+                        .HasForeignKey("RecruiterID");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Applicant", b =>
+                {
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Recruiter", "Recruiter")
+                        .WithMany()
+                        .HasForeignKey("RecruiterID")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IssuedBy", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
@@ -264,8 +366,7 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
                         .WithMany("Ticket")
-                        .HasForeignKey("StaffID")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("StaffID");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
