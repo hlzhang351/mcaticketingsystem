@@ -78,13 +78,49 @@ namespace MVCWebAppSP2019Group6.Data
 
 
 			}
-            //everyone does initializer for their assigned class
-            //Nick -- Ticket
-            //Rachel -- Staff
-            //Helen -- Issue
-            //Grace -- IssuedBy
+            if (!database.Staffs.Any())
+            {
+                Staff staff
+                    = new Staff
+                    {
+                        StaffID = 1,
+                        StaffRole = "Mentor"
+                    };
+                database.Staffs.Add(staff);
 
-        }
+                staff
+                    = new Staff
+                    {
+                        StaffID = 2,
+                        StaffRole = "Recruiter"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
+                        StaffID = 3,
+                        StaffRole = "Recruiter"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
+                        StaffID = 4,
+                        StaffRole = "Mentor"
+                    };
+                database.Staffs.Add(staff);
+                database.SaveChanges();
+            }
+
+                //everyone does initializer for their assigned class
+                //Nick -- Ticket
+                //Rachel -- Staff
+                //Helen -- Issue
+                //Grace -- IssuedBy
+
+            }
 
     }
 }

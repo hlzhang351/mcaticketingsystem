@@ -10,7 +10,7 @@ namespace MVCWebAppSP2019Group6.Models
     {
         [Key]
         public int StaffID { get; set; }
-        public string StaffName { get; set; }
+        public string StaffRole { get; set; }
 
 
       
