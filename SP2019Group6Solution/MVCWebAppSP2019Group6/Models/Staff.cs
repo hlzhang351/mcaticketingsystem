@@ -7,5 +7,6 @@ namespace MVCWebAppSP2019Group6.Models
 {
     public class Staff
     {
+        //ijiji
     }
 }
