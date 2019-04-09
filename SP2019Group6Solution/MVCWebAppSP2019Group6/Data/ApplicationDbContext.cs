@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using MVCWebAppSP2019Group6.Models;
 
 namespace MVCWebAppSP2019Group6.Data
 {
