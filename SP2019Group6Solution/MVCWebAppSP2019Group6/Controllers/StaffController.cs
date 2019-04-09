@@ -17,20 +17,20 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             database = dbContext;
         }
-        public IActionResult ListAllStaffTickets()
-        {
-            List<Staff> staffList
-                = database.Staffs.Include(c => c.Ticket).ToList<Staff>();
+        //public IActionResult ListAllStaffTickets()
+        //{
+        //    List<Staff> staffList
+        //        = database.Staffs.Include(c => c.Ticket).ToList<Staff>();
 
-            return View(staffList);
-        }
-        public IActionResult CreateTicket()
-        {
-            List<Staff> staffList
-                = database.Staffs.Include(t => t.Ticket).ToList<Staff>();
+        //    return View(staffList);
+        //}
+        //public IActionResult CreateTicket()
+        //{
+        //    List<Staff> staffList
+        //        = database.Staffs.Include(t => t.Ticket).ToList<Staff>();
 
-            return View(staffList);
-        }
+        //    return View(staffList);
+        //}
         public IActionResult Index()
         {
             return View();

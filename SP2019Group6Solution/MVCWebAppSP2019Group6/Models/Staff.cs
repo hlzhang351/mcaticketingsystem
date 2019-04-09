@@ -23,8 +23,8 @@ namespace MVCWebAppSP2019Group6.Models
 		public string Phone { get; set; }
 		public string Email { get; set; }
 		public string StaffRole { get; set; }
-        public List<Ticket> Ticket { get; set; }
-        public List<IssuedBy> TicketsIssuedByList { get; set; }
+        //public List<Ticket> Ticket { get; set; }
+        //public List<IssuedBy> TicketsIssuedByList { get; set; }
     }
 
 
