@@ -59,7 +59,7 @@ namespace MVCWebAppSP2019Group6.Data
 						StartDate = new DateTime(2018, 12, 4),
 						EndDate = new DateTime(2019, 1, 4),
 						Note = "Hardware Issue - New Disk Reader",
-						StaffID = 5
+						StaffID = 2
 					};
 				database.Tickets.Add(ticket);
 
