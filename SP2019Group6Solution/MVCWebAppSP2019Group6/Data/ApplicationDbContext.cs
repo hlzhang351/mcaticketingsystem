@@ -12,5 +12,10 @@ namespace MVCWebAppSP2019Group6.Data
             : base(options)
         {
         }
+
+        DbSet<Staff> Staffs { get; set; }
+        DbSet<Ticket> Tickets { get; set; }
+        DbSet<IssuedBy> IssuedBys { get; set; }
+        DbSet<Issue> Issues { get; set; }
     }
 }
