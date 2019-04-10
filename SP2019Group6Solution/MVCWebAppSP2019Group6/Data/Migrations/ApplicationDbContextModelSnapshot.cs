@@ -69,7 +69,7 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("StaffName");
+                    b.Property<string>("StaffRole");
 
                     b.HasKey("StaffID");
 

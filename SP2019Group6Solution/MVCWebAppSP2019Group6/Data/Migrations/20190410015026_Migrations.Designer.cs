@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190409220125_AddedIssueandIssuedByandStaffandTicket")]
-    partial class AddedIssueandIssuedByandStaffandTicket
+    [Migration("20190410015026_Migrations")]
+    partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.1-servicing-10028")
+                .HasAnnotation("ProductVersion", "2.2.3-servicing-35854")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -288,7 +288,7 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
-                        .WithMany("Tickets")
+                        .WithMany()
                         .HasForeignKey("StaffID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });

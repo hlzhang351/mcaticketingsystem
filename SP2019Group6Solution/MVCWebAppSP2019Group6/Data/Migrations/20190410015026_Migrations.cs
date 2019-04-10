@@ -14,7 +14,7 @@ namespace MVCWebAppSP2019Group6.Data.Migrations
                 {
                     StaffID = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    StaffName = table.Column<string>(nullable: true)
+                    StaffRole = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
