@@ -11,7 +11,43 @@ namespace MVCWebAppSP2019Group6.Data
         public static void Initialize(ApplicationDbContext database)
         {
 
-			if (!database.Tickets.Any())
+            if (!database.Staffs.Any())
+            {
+                Staff staff
+                    = new Staff
+                    {
+                        StaffID = 1,
+                        StaffRole = "Mentor"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
+                        StaffID = 2,
+                        StaffRole = "Recruiter"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
+                        StaffID = 3,
+                        StaffRole = "Recruiter"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
+                        StaffID = 4,
+                        StaffRole = "Mentor"
+                    };
+                database.Staffs.Add(staff);
+                database.SaveChanges();
+            }
+
+            if (!database.Tickets.Any())
 			{
 				Ticket ticket
 					= new Ticket
@@ -78,41 +114,7 @@ namespace MVCWebAppSP2019Group6.Data
 
 
 			}
-            if (!database.Staffs.Any())
-            {
-                Staff staff
-                    = new Staff
-                    {
-                        StaffID = 1,
-                        StaffRole = "Mentor"
-                    };
-                database.Staffs.Add(staff);
 
-                staff
-                    = new Staff
-                    {
-                        StaffID = 2,
-                        StaffRole = "Recruiter"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-                        StaffID = 3,
-                        StaffRole = "Recruiter"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-                        StaffID = 4,
-                        StaffRole = "Mentor"
-                    };
-                database.Staffs.Add(staff);
-                database.SaveChanges();
-            }
 
                 //everyone does initializer for their assigned class
                 //Nick -- Ticket

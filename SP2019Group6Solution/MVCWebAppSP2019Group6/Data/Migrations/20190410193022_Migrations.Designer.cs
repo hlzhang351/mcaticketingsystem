@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190410015026_Migrations")]
+    [Migration("20190410193022_Migrations")]
     partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

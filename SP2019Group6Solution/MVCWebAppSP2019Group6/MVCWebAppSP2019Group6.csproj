@@ -7,8 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Data\Migrations\20190409220125_AddedIssueandIssuedByandStaffandTicket.cs" />
-    <Compile Remove="Data\Migrations\20190409220125_AddedIssueandIssuedByandStaffandTicket.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190409221903_Migrations.cs" />
+    <Compile Remove="Data\Migrations\20190409221903_Migrations.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410015026_Migrations.cs" />
+    <Compile Remove="Data\Migrations\20190410015026_Migrations.Designer.cs" />
   </ItemGroup>
 
 
