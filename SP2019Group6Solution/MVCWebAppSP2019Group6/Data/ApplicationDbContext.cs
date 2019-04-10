@@ -14,9 +14,9 @@ namespace MVCWebAppSP2019Group6.Data
         {
         }
 
-        DbSet<Staff> Staffs { get; set; }
-        DbSet<Ticket> Tickets { get; set; }
-        DbSet<IssuedBy> IssuedBys { get; set; }
-        DbSet<Issue> Issues { get; set; }
+        public DbSet<Staff> Staffs { get; set; }
+        public DbSet<Ticket> Tickets { get; set; }
+        public DbSet<IssuedBy> IssuedBys { get; set; }
+        public DbSet<Issue> Issues { get; set; }
     }
 }
