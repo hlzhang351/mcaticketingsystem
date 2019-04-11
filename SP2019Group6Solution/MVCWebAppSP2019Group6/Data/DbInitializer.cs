@@ -163,8 +163,8 @@ namespace MVCWebAppSP2019Group6.Data
 
 
             //    };
-            //    database.IssuedBys.Add(issuedBy);
-            //    database.SaveChanges();
+                //    database.IssuedBys.Add(issuedBy);
+                //    database.SaveChanges();
                 //everyone does initializer for their assigned class
                 //Nick -- Ticket
                 //Rachel -- Staff
