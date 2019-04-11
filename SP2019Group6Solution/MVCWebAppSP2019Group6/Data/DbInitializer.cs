@@ -16,7 +16,6 @@ namespace MVCWebAppSP2019Group6.Data
                 Staff staff
                     = new Staff
                     {
-                        StaffID = 1,
                         StaffRole = "Mentor"
                     };
                 database.Staffs.Add(staff);
@@ -24,7 +23,14 @@ namespace MVCWebAppSP2019Group6.Data
                 staff
                     = new Staff
                     {
-                        StaffID = 2,
+
+						StaffRole = "Recruiter"
+                    };
+                database.Staffs.Add(staff);
+
+                staff
+                    = new Staff
+                    {
                         StaffRole = "Recruiter"
                     };
                 database.Staffs.Add(staff);
@@ -32,15 +38,6 @@ namespace MVCWebAppSP2019Group6.Data
                 staff
                     = new Staff
                     {
-                        StaffID = 3,
-                        StaffRole = "Recruiter"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-                        StaffID = 4,
                         StaffRole = "Mentor"
                     };
                 database.Staffs.Add(staff);
