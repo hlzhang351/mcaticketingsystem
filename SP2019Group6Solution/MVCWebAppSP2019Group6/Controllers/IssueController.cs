@@ -3,14 +3,62 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using MVCWebAppSP2019Group6.Data;
+using MVCWebAppSP2019Group6.Models;
+using MVCWebAppSP2019Group6.ViewModels;
 
 namespace MVCWebAppSP2019Group6.Controllers
 {
     public class IssueController : Controller
     {
-        public IActionResult Index()
+
+        private readonly ApplicationDbContext database;
+
+        public IssueController(ApplicationDbContext dbContext)
         {
-            return View();
+            database = dbContext;
         }
+
+        [HttpGet]
+        public IActionResult SearchIssue()
+        {
+            ViewData["IssueList"]
+                = new SelectList(database.Issues, "IssueID");
+
+            SearchIssueViewModel
+            model = new SearchIssueViewModel();
+
+
+            return View();
+
+
+        }
+
+        [HttpPost]
+
+        public IActionResult SearchIssue(SearchIssueViewModel model)
+        {
+
+            ViewData["IssueList"]
+                = new SelectList(database.Issues, "IssueID");
+
+            IQueryable<Issue> IssueList =
+                database.Issues;
+
+            //if (model.Status != null)
+            //{
+            //    IssueList = IssueList
+            //    .Where(.Status
+            //    == model.Status);
+            //}
+
+            model.IssueList = IssueList.ToList<Issue>();
+
+            return View();
+
+        }
+
+
     }
 }
