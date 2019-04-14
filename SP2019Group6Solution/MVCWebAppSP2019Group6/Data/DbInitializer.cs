@@ -51,7 +51,7 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
-                        Note = "Ticket was resolved with ease",
+                        Note = "Computer is slow after installing McAfee software.",
                         StaffID = 1
                     };
                 database.Tickets.Add(ticket);
@@ -61,7 +61,7 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2019, 2, 17),
                         EndDate = new DateTime(2019, 2, 20),
-                        Note = "Ticket involved the new application - uninstalled the application",
+                        Note = "Application is being wonky and laggy.",
                         StaffID = 2
                     };
                 database.Tickets.Add(ticket);
@@ -71,7 +71,7 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2019, 1, 18),
                         EndDate = new DateTime(2019, 2, 2),
-                        Note = "Issue was difficult to resolve",
+                        Note = "Battery is not holding charge",
                         StaffID = 3
                     };
                 database.Tickets.Add(ticket);
@@ -81,7 +81,7 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 7),
-                        Note = "Database Issue - now fixed",
+                        Note = "Screen freezes ever so often",
                         StaffID = 4
                     };
                 database.Tickets.Add(ticket);
@@ -91,7 +91,7 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2018, 12, 4),
                         EndDate = new DateTime(2019, 1, 4),
-                        Note = "Hardware Issue - New Disk Reader",
+                        Note = "Water Damage. Spilled Coffee on it.",
                         StaffID = 2
                     };
                 database.Tickets.Add(ticket);
@@ -101,78 +101,156 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 9),
-                        Note = "Networking Issue - now fixed",
+                        Note = "Cannot connect to Wi-Fi",
                         StaffID = 4
                     };
                 database.Tickets.Add(ticket);
 
                 database.SaveChanges();
 
-
-
             }
 
-            //if (!database.IssuedBys.Any())
-            //{
+            if (!database.Issues.Any())
+            {
+                Issue issue
+                    = new Issue
+                    {
+                        IssueType = "Software",
+                        Status = "Finished",
+                        Complexity = "Easy",
+                        ActualTime = ,
+                        EstimatedTime = ,
+                        TicketID = 1
+                    };
+                database.Issues.Add(issue);
 
-            //    IssuedBy issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 3,
-            //        TicketID = 3,
+                issue
+                    = new Issue
+                    {
+                        IssueType = "Software",
+                        Status = "Finished",
+                        Complexity = "Easy",
+                        ActualTime = ,
+                        EstimatedTime = ,
+                        TicketID = 2
+                    };
+                database.Issues.Add(issue);
 
-            //    };
+                issue
+                    = new Issue
+                    {
+                        IssueType = "Hardware",
+                        Status = "In Progress",
+                        Complexity = "Easy",
+                        ActualTime = ,
+                        EstimatedTime = ,
+                        TicketID = 3
+                    };
+                database.Issues.Add(issue);
 
-            //    database.IssuedBys.Add(issuedBy);
+                issue
+                        = new Issue
+                        {
+                            IssueType = "Hardware",
+                            Status = "In Progress",
+                            Complexity = "Intermediate",
+                            ActualTime = ,
+                            EstimatedTime = ,
+                            TicketID = 4
+                        };
+                database.Issues.Add(issue);
 
-            //    issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 4,
-            //        TicketID = 2,
+                issue
+                    = new Issue
+                    {
+                        IssueType = "Hardware",
+                        Status = "In Progress",
+                        Complexity = "Ordering Part",
+                        ActualTime = ,
+                        EstimatedTime = ,
+                        TicketID = 5
+                    };
+                database.Issues.Add(issue);
 
-
-            //    };
-            //    database.IssuedBys.Add(issuedBy);
-            //    issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 1,
-            //        TicketID = 1,
-
-
-            //    };
-            //    database.IssuedBys.Add(issuedBy);
-            //    issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 2,
-            //        TicketID = 2,
-
-
-            //    };
-            //    database.IssuedBys.Add(issuedBy);
-            //    issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 1,
-            //        TicketID = 5,
-
-
-            //    };
-            //    database.IssuedBys.Add(issuedBy);
-            //    issuedBy = new IssuedBy
-            //    {
-            //        StaffID = 3,
-            //        TicketID = 4,
-
-
-            //    };
-                //    database.IssuedBys.Add(issuedBy);
-                //    database.SaveChanges();
-                //everyone does initializer for their assigned class
-                //Nick -- Ticket
-                //Rachel -- Staff
-                //Helen -- Issue
-                //Grace -- IssuedBy
-
+                issue
+                        = new Issue
+                        {
+                            IssueType = "Hardware",
+                            Status = "In Progress",
+                            Complexity = "Easy",
+                            ActualTime = ,
+                            EstimatedTime = ,
+                            TicketID = 6
+                        };
+                database.Issues.Add(issue);
+                database.SaveChanges();
             }
+
+            if (!database.IssuedBys.Any())
+            {
+
+                IssuedBy issuedBy = new IssuedBy
+                {
+                    StaffID = 3,
+                    TicketID = 3,
+
+                };
+
+                database.IssuedBys.Add(issuedBy);
+
+                issuedBy = new IssuedBy
+                {
+                    StaffID = 4,
+                    TicketID = 2,
+
+
+                };
+                database.IssuedBys.Add(issuedBy);
+                issuedBy = new IssuedBy
+                {
+                    StaffID = 1,
+                    TicketID = 1,
+
+
+                };
+                database.IssuedBys.Add(issuedBy);
+                issuedBy = new IssuedBy
+                {
+                    StaffID = 2,
+                    TicketID = 2,
+
+
+                };
+                database.IssuedBys.Add(issuedBy);
+                issuedBy = new IssuedBy
+                {
+                    StaffID = 1,
+                    TicketID = 5,
+
+
+                };
+                database.IssuedBys.Add(issuedBy);
+                issuedBy = new IssuedBy
+                {
+                    StaffID = 3,
+                    TicketID = 4,
+
+
+                };
+                database.IssuedBys.Add(issuedBy);
+                database.SaveChanges();
+            }
+
+
+
+            //everyone does initializer for their assigned class
+            //Nick -- Ticket
+            //Rachel -- Staff
+            //Helen -- Issue
+            //Grace -- IssuedBy
 
         }
+
+    
     }
 }
