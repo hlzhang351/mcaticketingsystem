@@ -7,10 +7,22 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.cs" />
+    <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.Designer.cs" />
     <Compile Remove="Data\Migrations\20190409221903_Migrations.cs" />
     <Compile Remove="Data\Migrations\20190409221903_Migrations.Designer.cs" />
     <Compile Remove="Data\Migrations\20190410015026_Migrations.cs" />
     <Compile Remove="Data\Migrations\20190410015026_Migrations.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410150642_addedIssue.cs" />
+    <Compile Remove="Data\Migrations\20190410150642_addedIssue.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410150832_AddedStaff.cs" />
+    <Compile Remove="Data\Migrations\20190410150832_AddedStaff.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410150907_AddedTicket.cs" />
+    <Compile Remove="Data\Migrations\20190410150907_AddedTicket.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410150924_AddedIssuedBy.cs" />
+    <Compile Remove="Data\Migrations\20190410150924_AddedIssuedBy.Designer.cs" />
+    <Compile Remove="Data\Migrations\20190410193022_Migrations.cs" />
+    <Compile Remove="Data\Migrations\20190410193022_Migrations.Designer.cs" />
   </ItemGroup>
 
 
@@ -18,6 +30,11 @@
     <PackageReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.2.0" PrivateAssets="All" />
     <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.2.0" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Data\Migrations\" />
   </ItemGroup>
 
 </Project>

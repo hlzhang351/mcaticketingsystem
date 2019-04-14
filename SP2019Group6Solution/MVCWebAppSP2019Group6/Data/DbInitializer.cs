@@ -118,8 +118,8 @@ namespace MVCWebAppSP2019Group6.Data
                         IssueType = "Software",
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = ,
-                        EstimatedTime = ,
+                        ActualTime = new TimeSpan(00,30,00),
+                        EstimatedTime = new TimeSpan(00,20,00),
                         TicketID = 1
                     };
                 database.Issues.Add(issue);
@@ -130,8 +130,8 @@ namespace MVCWebAppSP2019Group6.Data
                         IssueType = "Software",
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = ,
-                        EstimatedTime = ,
+                        ActualTime = new TimeSpan(00,30,00),
+                        EstimatedTime = new TimeSpan(00,20,00),
                         TicketID = 2
                     };
                 database.Issues.Add(issue);
@@ -142,8 +142,8 @@ namespace MVCWebAppSP2019Group6.Data
                         IssueType = "Hardware",
                         Status = "In Progress",
                         Complexity = "Easy",
-                        ActualTime = ,
-                        EstimatedTime = ,
+                        ActualTime = new TimeSpan(01,00,00),
+                        EstimatedTime = new TimeSpan(00,30,00),
                         TicketID = 3
                     };
                 database.Issues.Add(issue);
@@ -154,8 +154,8 @@ namespace MVCWebAppSP2019Group6.Data
                             IssueType = "Hardware",
                             Status = "In Progress",
                             Complexity = "Intermediate",
-                            ActualTime = ,
-                            EstimatedTime = ,
+                            ActualTime = new TimeSpan(01,00,00),
+                            EstimatedTime = new TimeSpan(00,30,00),
                             TicketID = 4
                         };
                 database.Issues.Add(issue);
@@ -166,8 +166,8 @@ namespace MVCWebAppSP2019Group6.Data
                         IssueType = "Hardware",
                         Status = "In Progress",
                         Complexity = "Ordering Part",
-                        ActualTime = ,
-                        EstimatedTime = ,
+                        ActualTime = new TimeSpan(01,00,00),
+                        EstimatedTime = new TimeSpan(02,00,00),
                         TicketID = 5
                     };
                 database.Issues.Add(issue);
@@ -178,8 +178,8 @@ namespace MVCWebAppSP2019Group6.Data
                             IssueType = "Hardware",
                             Status = "In Progress",
                             Complexity = "Easy",
-                            ActualTime = ,
-                            EstimatedTime = ,
+                            ActualTime = new TimeSpan (01,00,00),
+                            EstimatedTime = new TimeSpan(02,00,00),
                             TicketID = 6
                         };
                 database.Issues.Add(issue);
