@@ -46,14 +46,7 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             IQueryable<Issue> IssueList =
                 database.Issues.Include(t => t.TicketID);
-
-            if (model.TicketID != null)
-            {
-                IssueList = IssueList
-                .Where(
-                == model.Status);
-            }
-
+            
             model.IssueList = IssueList.ToList<Issue>();
 
             return View();
