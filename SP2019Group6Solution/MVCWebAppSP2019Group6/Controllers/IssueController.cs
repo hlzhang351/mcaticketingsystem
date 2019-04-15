@@ -52,10 +52,15 @@ namespace MVCWebAppSP2019Group6.Controllers
             //    .Where(.Status
             //    == model.Status);
             //}
+            //if (model.IssuedType != null)
+            //{
+            //    issuedList = issuedList
+            //       .Where(i=> i.Issue.IssueType
+            //      == model.IssueType);//
+            //}
+            //model.IssueList = IssueList.ToList<Issue>();
 
-            model.IssueList = IssueList.ToList<Issue>();
-
-            return View();
+            //return View();
 
         }
 
