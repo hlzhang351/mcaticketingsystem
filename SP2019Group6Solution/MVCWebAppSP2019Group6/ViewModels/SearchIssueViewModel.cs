@@ -9,7 +9,7 @@ namespace MVCWebAppSP2019Group6.ViewModels
 {
     public class SearchIssueViewModel
     {
-        public int? IssueID { get; set; }
+        public int? StaffID { get; set; }
         public int? TicketID { get; set; }
 
         [DataType(DataType.Date)]
