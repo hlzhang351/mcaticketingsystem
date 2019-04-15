@@ -28,15 +28,15 @@ namespace MVCWebAppSP2019Group6.Models
             this.SecurityStamp = Guid.NewGuid().ToString();
             this.UserName = email;
         }
-         public static List<ApplicationUser> PopulateUsers()
-        {
-            List<ApplicationUser> listUsers = new List<ApplicationUser>();
+        // public static List<ApplicationUser> PopulateUsers()
+        //{
+        //    List<ApplicationUser> listUsers = new List<ApplicationUser>();
 
-            ApplicationUser applicationUser = new ApplicationUser("", "", "", "", "");
-            listUsers.Add(applicationUser);
+        //    ApplicationUser applicationUser = new ApplicationUser("", "", "", "", "");
+        //    listUsers.Add(applicationUser);
 
-            return listUsers;
-        }
+        //    return listUsers;
+        //}
         
 
     }

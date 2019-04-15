@@ -1,6 +1,7 @@
 ﻿using MVCWebAppSP2019Group6.Models;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -8,9 +9,14 @@ namespace MVCWebAppSP2019Group6.ViewModels
 {
     public class SearchIssueViewModel
     {
-        public int IssueID { get; set; }
+        public int? IssueID { get; set; }
+        public int? TicketID { get; set; }
 
-        public string Status { get; set; }
+        [DataType(DataType.Date)]
+        public DateTime? StartSearchDate { get; set; }
+
+        [DataType(DataType.Date)]
+        public DateTime? EndSearchDate { get; set; }
 
         public List<Issue> IssueList { get; set; }
     }

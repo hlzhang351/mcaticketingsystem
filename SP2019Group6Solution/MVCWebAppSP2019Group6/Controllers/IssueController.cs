@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using MVCWebAppSP2019Group6.Data;
 using MVCWebAppSP2019Group6.Models;
 using MVCWebAppSP2019Group6.ViewModels;
@@ -37,33 +38,28 @@ namespace MVCWebAppSP2019Group6.Controllers
 
         [HttpPost]
 
-		public IActionResult SearchIssue(SearchIssueViewModel model)
-		{
+        public IActionResult SearchIssue(SearchIssueViewModel model)
+        {
 
-			ViewData["IssueList"]
-				= new SelectList(database.Issues, "IssueID");
+            ViewData["IssueList"]
+                = new SelectList(database.Issues, "IssueID");
 
-			IQueryable<Issue> IssueList =
-				database.Issues;
+            IQueryable<Issue> IssueList =
+                database.Issues.Include(t => t.TicketID);
 
-			//if (model.Status != null)
-			//{
-			//    IssueList = IssueList
-			//    .Where(.Status
-			//    == model.Status);
-			//}
-			//if (model.IssuedType != null)
-			//{
-			//    issuedList = issuedList
-			//       .Where(i=> i.Issue.IssueType
-			//      == model.IssueType);//
-			//}
-			//model.IssueList = IssueList.ToList<Issue>();
+            if (model.TicketID != null)
+            {
+                IssueList = IssueList
+                .Where(
+                == model.Status);
+            }
 
-			return View();
+            model.IssueList = IssueList.ToList<Issue>();
 
-		}
+            return View();
+
+        }
 
 
-	}
+    }
 }
