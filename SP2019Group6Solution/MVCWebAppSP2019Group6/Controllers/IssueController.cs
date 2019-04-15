@@ -19,7 +19,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             database = dbContext;
         }
-
+        
         [HttpGet]
         public IActionResult SearchIssue()
         {

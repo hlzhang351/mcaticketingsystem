@@ -164,8 +164,8 @@ namespace MVCWebAppSP2019Group6.Data
                     = new Issue
                     {
                         IssueType = "Hardware",
-                        Status = "In Progress",
-                        Complexity = "Ordering Part",
+                        Status = "Ordering Part",
+                        Complexity = "Easy",
                         ActualTime = new TimeSpan(01,00,00),
                         EstimatedTime = new TimeSpan(02,00,00),
                         TicketID = 5
