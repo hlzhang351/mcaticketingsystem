@@ -20,51 +20,99 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
 
-		[HttpGet]
-		public IActionResult SearchTickets()
-		{
-            ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
+//HEAD
+		//[HttpGet]
+		//public IActionResult SearchTickets()
+		//{
+  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
 
-            //SearchIssueViewModel model = new SearchIssueViewModel();
-            SearchIssueViewModel model = new SearchIssueViewModel();
-            return View(model);
-		}
+  //          //SearchIssueViewModel model = new SearchIssueViewModel();
+  //          SearchTicketViewModel model = new SearchTicketViewModel();
+  //          return View(model);
+		//}
 
-        [HttpPost]
-        public IActionResult SearchTickets(SearchIssueViewModel model)
-        {
+  //      [HttpPost]
+  //      public IActionResult SearchTicket(SearchIssueViewModel model)
+  //      {
 
 
-            ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
+  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
 
-            IQueryable<Ticket> ticketList = database.Tickets
-                .Include(t => t.Staff);
+  //          IQueryable<Ticket> ticketList = database.Tickets
+  //              .Include(t => t.Staff);
 
-            if (model.TicketID != null)
-            {
-                ticketList = ticketList
-                    .Where(t => t.Staff.StaffID
-                    == model.TicketID);
-            }
+  //          if (model.TicketID != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(t => t.Staff.StaffID
+  //                  == model.TicketID);
+  //          }
 
-            if (model.StartSearchDate != null)
-            {
-                ticketList = ticketList
-                    .Where(d => d.StartDate.Date
-                    >= model.StartSearchDate.Value.Date);
-            }
-            if (model.EndSearchDate != null)
-            {
-                ticketList = ticketList
-                    .Where(d => d.EndDate.Date
-                    >= model.EndSearchDate.Value.Date);
-            }
+  //          if (model.StartSearchDate != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(d => d.StartDate.Date
+  //                  >= model.StartSearchDate.Value.Date);
+  //          }
+  //          if (model.EndSearchDate != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(d => d.EndDate.Date
+  //                  >= model.EndSearchDate.Value.Date);
+  //          }
 
-            model.issueList
-                = IssueList.ToList<Issue>();
+  //          model.IssueList
+  //              = IssueList.ToList<Issue>();
 
-            return View(model);
-        }
+  //          return View(model);
+  //      }
+
+		//[HttpGet]
+		//public IActionResult SearchTickets()
+		//{
+  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
+
+  //          //SearchIssueViewModel model = new SearchIssueViewModel();
+  //          SearchIssueViewModel model = new SearchIssueViewModel();
+  //          return View(model);
+		//}
+
+  //      [HttpPost]
+  //      public IActionResult SearchTickets(SearchIssueViewModel model)
+  //      {
+
+
+  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
+
+  //          IQueryable<Ticket> ticketList = database.Tickets
+  //              .Include(t => t.Staff);
+
+  //          if (model.TicketID != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(t => t.Staff.StaffID
+  //                  == model.TicketID);
+  //          }
+
+  //          if (model.StartSearchDate != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(d => d.StartDate.Date
+  //                  >= model.StartSearchDate.Value.Date);
+  //          }
+  //          if (model.EndSearchDate != null)
+  //          {
+  //              ticketList = ticketList
+  //                  .Where(d => d.EndDate.Date
+  //                  >= model.EndSearchDate.Value.Date);
+  //          }
+
+  //          model.issueList
+  //              = IssueList.ToList<Issue>();
+
+  //          return View(model);
+  //      }
+
 
 
 		//public IActionResult ListAllTickets()
@@ -77,26 +125,26 @@ namespace MVCWebAppSP2019Group6.Controllers
 		//	return View(ticketList);
 
 		//}
-		private void PopulateDropDownLists()
-		{
-			ViewData["Tickets"] =
-				new SelectList(database.Tickets, "TicketID");
-		}
+		//private void PopulateDropDownLists()
+		//{
+		//	ViewData["Tickets"] =
+		//		new SelectList(database.Tickets, "TicketID");
+		//}
 
-		[HttpGet]
-		public IActionResult AddTicket()
-		{
-			PopulateDropDownLists();
-			return View();
-		}
-		[HttpPost]
-		public IActionResult AddTicket(Ticket Ticket)
-		{
-			database.Tickets.Add(Ticket);
-			database.SaveChanges();
+		//[HttpGet]
+		//public IActionResult AddTicket()
+		//{
+		//	PopulateDropDownLists();
+		//	return View();
+		//}
+		//[HttpPost]
+		//public IActionResult AddTicket(Ticket Ticket)
+		//{
+		//	database.Tickets.Add(Ticket);
+		//	database.SaveChanges();
 
-			return RedirectToAction("SearchTicket");
-		}
+		//	return RedirectToAction("SearchTicket");
+		//}
 
 
 

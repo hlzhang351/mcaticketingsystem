@@ -264,7 +264,7 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Tickets")
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany()
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -286,7 +286,7 @@ namespace MVCWebAppSP2019Group6.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
-                        .WithMany()
+                        .WithMany("Ticket")
                         .HasForeignKey("StaffID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });

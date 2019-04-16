@@ -21,6 +21,6 @@ namespace MVCWebAppSP2019Group6.Models
         public int TicketID { get; set; }
         [ForeignKey("TicketID")]
 
-        public Ticket Tickets { get; set; }
+        public Ticket Ticket { get; set; }
     }
 }
