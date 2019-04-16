@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Issue>
+@{
+    ViewData["Title"] = "ListIssues";
+}
+
+<h1>List Issues</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <td>Ticket ID</td>
+            <td>Issue ID</td>
+            <td>Issue Type</td>
+            <td>Complexity</td>
+            <td>Estimated Time</td>
+            <td>Actual Time</td>
+            <td>Status</td>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Issue eachIssue in Model)
+        {
+        <tr>
+            <td>eachIssue.TicketID</td>
+            <td>eachIssue.IssueID</td>
+            <td>eachIssue.IssueType</td>
+            <td>eachIssue.Complexity</td>
+            <td>eachIssue.EstimatedTime</td>
+            <td>eachIssue.ActualTime</td>
+            <td>eachIssue.Status</td>
+
+            <td>
+            </td>
+        </tr>
+        }
+    </tbody>
+
+</table>
+

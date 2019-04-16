@@ -82,7 +82,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<DateTime>("EndDate");
+                    b.Property<DateTime?>("EndDate");
 
                     b.Property<string>("Note");
 
@@ -285,7 +285,7 @@ namespace MVCWebAppSP2019Group6.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany()
+                        .WithMany("Issue")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
@@ -298,7 +298,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany()
+                        .WithMany("IssueByList")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });

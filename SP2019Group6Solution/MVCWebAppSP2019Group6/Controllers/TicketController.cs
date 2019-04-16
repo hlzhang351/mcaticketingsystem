@@ -20,20 +20,25 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
 
-//HEAD
-		//[HttpGet]
-		//public IActionResult SearchTickets()
-		//{
-  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
+        public IActionResult ListTicketIssues()
+        {
+            List<Ticket> ticketList = database.Tickets.Include(i => i.Issue).ToList<Ticket>();
 
-  //          //SearchIssueViewModel model = new SearchIssueViewModel();
-  //          SearchTicketViewModel model = new SearchTicketViewModel();
-  //          return View(model);
-		//}
+            return View(ticketList);
+        }
 
-  //      [HttpPost]
-  //      public IActionResult SearchTicket(SearchIssueViewModel model)
-  //      {
+        /*[HttpGet]
+		public IActionResult SearchTicket()
+        {
+            ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
+
+            SearchIssueViewModel model = new SearchIssueViewModel();
+            return View(model);
+        }
+
+        [HttpPost]
+        public IActionResult SearchTicket(SearchIssueViewModel model)
+        {
 
 
   //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
@@ -65,7 +70,7 @@ namespace MVCWebAppSP2019Group6.Controllers
   //              = IssueList.ToList<Issue>();
 
   //          return View(model);
-  //      }
+        }
 
 		//[HttpGet]
 		//public IActionResult SearchTickets()
@@ -191,6 +196,6 @@ namespace MVCWebAppSP2019Group6.Controllers
 		public IActionResult Index()
         {
             return View();
-        }
+        }*/
     }
 }

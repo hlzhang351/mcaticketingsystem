@@ -20,7 +20,16 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             database = dbContext;
         }
-        
+
+        public IActionResult ListIssues()
+        {
+            List<Issue> issueList = database.Issues
+                .Include(t => t.Ticket)
+                .ToList<Issue>();
+
+            return View(issueList);
+        }
+
         [HttpGet]
         public IActionResult SearchIssue()
         {
@@ -62,16 +71,15 @@ namespace MVCWebAppSP2019Group6.Controllers
                 issueList = issueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
             }
 
-            if (model.EndSearchDate.Value != null)
+            /*if (model.EndSearchDate.Value != null)
             {
                 issueList = issueList.Where(d => d.Ticket.EndDate.Date >= model.EndSearchDate.Value.Date);
-            }
+            }*/
             model.IssueList = issueList.ToList<Issue>();
 
             return View(model);
 
         }
-
 
     }
 }
