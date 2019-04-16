@@ -26,12 +26,12 @@ namespace MVCWebAppSP2019Group6.Controllers
             ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
 
             //SearchIssueViewModel model = new SearchIssueViewModel();
-            SearchTicketViewModel model = new SearchTicketViewModel();
+            SearchIssueViewModel model = new SearchIssueViewModel();
             return View(model);
 		}
 
         [HttpPost]
-        public IActionResult SearchTicket(SearchIssueViewModel model)
+        public IActionResult SearchTickets(SearchIssueViewModel model)
         {
 
 
@@ -67,80 +67,80 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
 
 
-        //public IActionResult ListAllTickets()
-        //{
-        //	List<Ticket> ticketList
-        //			= database.Tickets
-        //			.Include(t => t.Staff)
-        //			.ToList<Ticket>();
+		//public IActionResult ListAllTickets()
+		//{
+		//	List<Ticket> ticketList
+		//			= database.Tickets
+		//			.Include(t => t.Staff)
+		//			.ToList<Ticket>();
 
-        //	return View(ticketList);
+		//	return View(ticketList);
 
-        //}
-        //private void PopulateDropDownLists()
-        //{
-        //	ViewData["TicketList"] =
-        //		new SelectList(database.Tickets, "StaffID");
-        //}
+		//}
+		private void PopulateDropDownLists()
+		{
+			ViewData["Tickets"] =
+				new SelectList(database.Tickets, "TicketID");
+		}
 
-        //[HttpGet]
-        //public IActionResult AddTicket()
-        //{
-        //	PopulateDropDownLists();
-        //	return View();
-        //}
-        //[HttpPost]
-        //public IActionResult AddTicket(Ticket Ticket)
-        //{
-        //	database.Tickets.Add(Ticket);
-        //	database.SaveChanges();
+		[HttpGet]
+		public IActionResult AddTicket()
+		{
+			PopulateDropDownLists();
+			return View();
+		}
+		[HttpPost]
+		public IActionResult AddTicket(Ticket Ticket)
+		{
+			database.Tickets.Add(Ticket);
+			database.SaveChanges();
 
-        //	return RedirectToAction("SearchTicket");
-        //}
-
-
+			return RedirectToAction("SearchTicket");
+		}
 
 
-        //[HttpGet]
-        //      public IActionResult SearchTicketIssue()
-        //      {
-        //          ViewData["IssueList"]
-        //              = new SelectList(database.Issues, "IssueID");
-
-        //          SearchIssueViewModel
-        //          model = new SearchIssueViewModel();
 
 
-        //          return View();
+		//[HttpGet]
+		//      public IActionResult SearchTicketIssue()
+		//      {
+		//          ViewData["IssueList"]
+		//              = new SelectList(database.Issues, "IssueID");
+
+		//          SearchIssueViewModel
+		//          model = new SearchIssueViewModel();
 
 
-        //      }
+		//          return View();
 
-        //      [HttpPost]
 
-        //      public IActionResult SearchIssue(SearchIssueViewModel model)
-        //      {
+		//      }
 
-        //          ViewData["IssueList"]
-        //              = new SelectList(database.Issues, "IssueID");
+		//      [HttpPost]
 
-        //          IQueryable<Issue> IssueList =
-        //              database.Issues.Include(t => t.TicketID);
+		//      public IActionResult SearchIssue(SearchIssueViewModel model)
+		//      {
 
-        //          if (model.TicketID != null)
-        //          {
-        //              IssueList = IssueList
-        //              .Where(
-        //              == model.Status);
-        //          }
+		//          ViewData["IssueList"]
+		//              = new SelectList(database.Issues, "IssueID");
 
-        //          model.IssueList = IssueList.ToList<Issue>();
+		//          IQueryable<Issue> IssueList =
+		//              database.Issues.Include(t => t.TicketID);
 
-        //          return View();
+		//          if (model.TicketID != null)
+		//          {
+		//              IssueList = IssueList
+		//              .Where(
+		//              == model.Status);
+		//          }
 
-        //      }
+		//          model.IssueList = IssueList.ToList<Issue>();
 
-        public IActionResult Index()
+		//          return View();
+
+		//      }
+
+		public IActionResult Index()
         {
             return View();
         }
