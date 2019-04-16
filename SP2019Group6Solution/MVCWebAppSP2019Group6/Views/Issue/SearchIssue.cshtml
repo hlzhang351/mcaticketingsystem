@@ -6,12 +6,12 @@
 <h1>Search Issue</h1>
 
 
-<form asp-action="SearchCrops" method="post">
+<form asp-action="SearchIssue" method="post">
 
 
     <div class="form-group">
-        <label>Select ticket Status</label>
-        <select asp-for="Status" class="form-control">
+        <label>Select Status</label>
+        <select asp-for="IssueList.Status" class="form-control">
             <option value="0">None</option>
             <option value="Unaddressed">Unaddressed</option>
             <option value="In Progress">Working</option>
