@@ -13,6 +13,6 @@ namespace MVCWebAppSP2019Group6.Models
         public string StaffRole { get; set; }
 
         public List<Ticket> Ticket { get; set; }
-      
+        public List<ApplicationUser> ApplicationUser { get; set; }
     }
 }

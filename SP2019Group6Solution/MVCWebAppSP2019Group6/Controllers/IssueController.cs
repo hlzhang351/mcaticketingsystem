@@ -42,31 +42,31 @@ namespace MVCWebAppSP2019Group6.Controllers
             ViewData["IssueList"]
                 = new SelectList(database.Issues, "IssueID");
 
-            IQueryable<Issue> IssueList =
+            IQueryable<Issue> issueList =
                 database.Issues.Include(t => t.Ticket).ThenInclude(s => s.Staff);
             
-            model.IssueList = IssueList.ToList<Issue>();
+            model.IssueList = issueList.ToList<Issue>();
 
             if(model.StaffID != null)
             {
-                IssueList = IssueList.Where(t => t.Ticket.StaffID == model.StaffID);
+                issueList = issueList.Where(t => t.Ticket.StaffID == model.StaffID);
             }
 
             if(model.TicketID != null)
             {
-                IssueList = IssueList.Where(t => t.Ticket.TicketID == model.TicketID);
+                issueList = issueList.Where(t => t.Ticket.TicketID == model.TicketID);
             }
 
             if (model.StartSearchDate.Value != null)
             {
-                IssueList = IssueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
+                issueList = issueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
             }
 
             if (model.EndSearchDate.Value != null)
             {
-                IssueList = IssueList.Where(d => d.Ticket.EndDate.Date >= model.EndSearchDate.Value.Date);
+                issueList = issueList.Where(d => d.Ticket.EndDate.Date >= model.EndSearchDate.Value.Date);
             }
-            model.IssueList = IssueList.ToList<Issue>();
+            model.IssueList = issueList.ToList<Issue>();
 
             return View(model);
 

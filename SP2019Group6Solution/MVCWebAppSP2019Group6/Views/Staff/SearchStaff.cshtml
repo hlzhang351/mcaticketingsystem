@@ -1,0 +1,22 @@
+﻿@model MVCWebAppSP2019Group6.ViewModels.SearchIssueViewModel
+@{
+    ViewData["Title"] = "SearchStaff";
+}
+
+<h1>Search Staff</h1>
+
+<form asp-action="SearchStaff" method="post">
+    <div class="form-group">
+        <label>Select</label>
+        <select asp-for="StaffID" class="form-control">
+            <option value="0">None</option>
+            <option value="1">TestName1</option>
+            <option value="2">TestName2</option>
+            <option value="3">TestName3</option>
+        </select>
+    </div>
+
+
+
+
+</form>

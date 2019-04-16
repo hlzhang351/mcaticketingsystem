@@ -1,0 +1,32 @@
+﻿@model IEnumerable<Staff>
+@{
+    ViewData["Title"] = "ListAllStaff";
+}
+
+<h1>List All Staff</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Role</th>
+            <th>Phone Number</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (Staff eachStaff in Model)
+        {
+            <tr>
+                @*<td>@eachStaff.ApplicationUser.FirstName</td>
+                <td>@eachStaff.ApplicationUser.LastName</td>*@
+                <td>@eachStaff.StaffRole</td>
+                @*<td>@eachStaff.ApplicationUser.PhoneNumber</td>
+                <td>@eachStaff.ApplicationUser.Email</td>*@
+            </tr>
+        }
+   
+    </tbody>
+</table>
