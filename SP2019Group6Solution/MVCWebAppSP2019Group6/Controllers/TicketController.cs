@@ -70,7 +70,7 @@ namespace MVCWebAppSP2019Group6.Controllers
   //              = IssueList.ToList<Issue>();
 
   //          return View(model);
-        }
+        //}
 
 		//[HttpGet]
 		//public IActionResult SearchTickets()
@@ -193,9 +193,9 @@ namespace MVCWebAppSP2019Group6.Controllers
 
 		//      }
 
-		public IActionResult Index()
-        {
-            return View();
-        }
-    }
+		//public IActionResult Index()
+  //      {
+  //          return View();
+  //      }
+    //}
 }
