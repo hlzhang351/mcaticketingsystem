@@ -196,6 +196,6 @@ namespace MVCWebAppSP2019Group6.Controllers
 		public IActionResult Index()
         {
             return View();
-        }*/
+        }
     }
 }
