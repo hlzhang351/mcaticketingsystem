@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace MVCWebAppSP2019Group6.ViewModels
 {
-    public class SearchIssueViewModel
+    public class SearchDetailViewModel
     {
         public int? StaffID { get; set; }
         public int? TicketID { get; set; }
