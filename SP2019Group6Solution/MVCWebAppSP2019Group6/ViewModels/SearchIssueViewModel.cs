@@ -12,11 +12,11 @@ namespace MVCWebAppSP2019Group6.ViewModels
         public int? StaffID { get; set; }
         public int? TicketID { get; set; }
 
-        [DataType(DataType.Time)]
-        public TimeSpan? ActualSearchTime { get; set; }//ACTUAL time instead
+        [DataType(DataType.Date)]
+        public DateTime? StartSearchDate { get; set; }
 
-        [DataType(DataType.Time)]
-        public TimeSpan? EstimatedSearchTime { get; set; }//ESTIMATED time
+        [DataType(DataType.Date)]
+        public DateTime? EndSearchDate { get; set; }
         public List<Issue> IssueList { get; set; }
     }
 }

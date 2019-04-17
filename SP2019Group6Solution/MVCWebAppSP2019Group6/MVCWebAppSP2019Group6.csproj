@@ -33,6 +33,8 @@
     <Compile Remove="Migrations\20190416164609_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190416193112_Migrations.cs" />
     <Compile Remove="Migrations\20190416193112_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190416194754_Migrations.cs" />
+    <Compile Remove="Migrations\20190416194754_Migrations.Designer.cs" />
   </ItemGroup>
 
 
