@@ -14,5 +14,7 @@ namespace MVCWebAppSP2019Group6.Models
 
         public List<Ticket> Ticket { get; set; }
         public List<ApplicationUser> ApplicationUser { get; set; }
+
+        public List<IssuedBy> IssuedByList { get; set; }
     }
 }

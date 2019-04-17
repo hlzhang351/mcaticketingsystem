@@ -66,15 +66,15 @@ namespace MVCWebAppSP2019Group6.Controllers
                 issueList = issueList.Where(t => t.Ticket.TicketID == model.TicketID);
             }
 
-            if (model.StartSearchDate.Value != null)
+            if (model.ActualSearchTime.Value != null)
             {
-                issueList = issueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
+                issueList = issueList.Where(i => i.ActualTime >= model.ActualSearchTime.Value.Time);
             }
 
-            /*if (model.EndSearchDate.Value != null)
+            if (model.EstimatedSearchTime.Value != null)
             {
-                issueList = issueList.Where(d => d.Ticket.EndDate.Date >= model.EndSearchDate.Value.Date);
-            }*/
+                issueList = issueList.Where(i=> i.EstimatedTime >= model.EstimatedSearchTime.Value.Time);
+            }
             model.IssueList = issueList.ToList<Issue>();
 
             return View(model);

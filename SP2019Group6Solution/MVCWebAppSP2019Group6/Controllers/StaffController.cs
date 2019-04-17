@@ -38,5 +38,12 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(staffList);
         }
+
+        public IActionResult ListTicketsthatIssuedByStaff()
+        {
+            List<Staff> staffList
+                = database.Staffs.Include(s => s.IssuedByList).ThenInclude(s => s.Ticket).ToList<Staff>();
+            return View(staffList);
+        }
     }
 }
