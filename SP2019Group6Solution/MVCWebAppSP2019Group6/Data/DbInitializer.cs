@@ -52,7 +52,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
-                        StaffID = 1
+                        StaffID = 1,
+                        IssueID = 1
                     };
                 database.Tickets.Add(ticket);
 
@@ -62,7 +63,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 2, 17),
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
-                        StaffID = 2
+                        StaffID = 2,
+                        IssueID = 1
                     };
                 database.Tickets.Add(ticket);
 
@@ -72,7 +74,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 18),
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
-                        StaffID = 3
+                        StaffID = 3,
+                        IssueID = 2
                     };
                 database.Tickets.Add(ticket);
 
@@ -82,7 +85,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
-                        StaffID = 4
+                        StaffID = 4,
+                        IssueID = 2
                     };
                 database.Tickets.Add(ticket);
 
@@ -92,7 +96,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2018, 12, 4),
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
-                        StaffID = 2
+                        StaffID = 2,
+                        IssueID = 2
                     };
                 database.Tickets.Add(ticket);
 
@@ -102,7 +107,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
-                        StaffID = 4
+                        StaffID = 4,
+                        IssueID = 2
                     };
                 database.Tickets.Add(ticket);
 
@@ -115,74 +121,87 @@ namespace MVCWebAppSP2019Group6.Data
                 Issue issue
                     = new Issue
                     {
+
                         IssueType = "Software",
+                    };
+                database.Issues.Add(issue);
+
+                issue
+                    = new Issue
+                    {
+                        IssueType = "Hardware",
+                    };
+                database.Issues.Add(issue);
+                database.SaveChanges();
+            }
+
+            if (!database.Details.Any())
+            {
+                Detail detail
+                    = new Detail
+                    {
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(00,30,00),
-                        EstimatedTime = new TimeSpan(00,20,00),
+                        ActualTime = new TimeSpan(00, 30, 00),
+                        EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 1
                     };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
 
-                issue
-                    = new Issue
+                detail
+                    = new Detail
                     {
-                        IssueType = "Software",
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(00,30,00),
-                        EstimatedTime = new TimeSpan(00,20,00),
+                        ActualTime = new TimeSpan(00, 30, 00),
+                        EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 2
                     };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
 
-                issue
-                    = new Issue
+                detail
+                    = new Detail
                     {
-                        IssueType = "Hardware",
                         Status = "In Progress",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(01,00,00),
-                        EstimatedTime = new TimeSpan(00,30,00),
+                        ActualTime = new TimeSpan(01, 00, 00),
+                        EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 3
                     };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
 
-                issue
-                        = new Issue
-                        {
-                            IssueType = "Hardware",
+                detail
+                    = new Detail
+                    {
                             Status = "In Progress",
                             Complexity = "Intermediate",
-                            ActualTime = new TimeSpan(01,00,00),
-                            EstimatedTime = new TimeSpan(00,30,00),
+                            ActualTime = new TimeSpan(01, 00, 00),
+                            EstimatedTime = new TimeSpan(00, 30, 00),
                             TicketID = 4
                         };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
 
-                issue
-                    = new Issue
+                detail
+                    = new Detail
                     {
-                        IssueType = "Hardware",
                         Status = "Ordering Part",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(01,00,00),
-                        EstimatedTime = new TimeSpan(02,00,00),
+                        ActualTime = new TimeSpan(01, 00, 00),
+                        EstimatedTime = new TimeSpan(02, 00, 00),
                         TicketID = 5
                     };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
 
-                issue
-                        = new Issue
-                        {
-                            IssueType = "Hardware",
+                detail
+                    = new Detail
+                    {
                             Status = "In Progress",
                             Complexity = "Easy",
-                            ActualTime = new TimeSpan (01,00,00),
-                            EstimatedTime = new TimeSpan(02,00,00),
+                            ActualTime = new TimeSpan(01, 00, 00),
+                            EstimatedTime = new TimeSpan(02, 00, 00),
                             TicketID = 6
                         };
-                database.Issues.Add(issue);
+                database.Details.Add(detail);
                 database.SaveChanges();
             }
 

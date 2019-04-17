@@ -16,8 +16,11 @@ namespace MVCWebAppSP2019Group6.Models
         public int StaffID { get; set; }
         [ForeignKey("StaffID")]
         public Staff Staff { get; set; }
+        public int IssueID { get; set; }
+        [ForeignKey("IssueID")]
+        public Issue Issue { get; set; }
 
-        public List<Issue> Issue { get; set; }
+        public List<Detail> Detail { get; set; }
         public List<IssuedBy> IssueByList { get; set; }
     }
 }

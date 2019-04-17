@@ -23,6 +23,19 @@ namespace MVCWebAppSP2019Group6.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Issues",
+                columns: table => new
+                {
+                    IssueID = table.Column<int>(nullable: false)
+                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
+                    IssueType = table.Column<string>(nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Issues", x => x.IssueID);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Staffs",
                 columns: table => new
                 {
@@ -100,11 +113,18 @@ namespace MVCWebAppSP2019Group6.Migrations
                     Note = table.Column<string>(nullable: true),
                     StartDate = table.Column<DateTime>(nullable: false),
                     EndDate = table.Column<DateTime>(nullable: true),
-                    StaffID = table.Column<int>(nullable: false)
+                    StaffID = table.Column<int>(nullable: false),
+                    IssueID = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Tickets", x => x.TicketID);
+                    table.ForeignKey(
+                        name: "FK_Tickets_Issues_IssueID",
+                        column: x => x.IssueID,
+                        principalTable: "Issues",
+                        principalColumn: "IssueID",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Tickets_Staffs_StaffID",
                         column: x => x.StaffID,
@@ -199,6 +219,29 @@ namespace MVCWebAppSP2019Group6.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Details",
+                columns: table => new
+                {
+                    DetailID = table.Column<int>(nullable: false)
+                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
+                    Status = table.Column<string>(nullable: true),
+                    Complexity = table.Column<string>(nullable: true),
+                    ActualTime = table.Column<TimeSpan>(nullable: false),
+                    EstimatedTime = table.Column<TimeSpan>(nullable: false),
+                    TicketID = table.Column<int>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Details", x => x.DetailID);
+                    table.ForeignKey(
+                        name: "FK_Details_Tickets_TicketID",
+                        column: x => x.TicketID,
+                        principalTable: "Tickets",
+                        principalColumn: "TicketID",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "IssuedBys",
                 columns: table => new
                 {
@@ -218,30 +261,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_IssuedBys_Tickets_TicketID",
-                        column: x => x.TicketID,
-                        principalTable: "Tickets",
-                        principalColumn: "TicketID",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Issues",
-                columns: table => new
-                {
-                    IssueID = table.Column<int>(nullable: false)
-                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    IssueType = table.Column<string>(nullable: true),
-                    Status = table.Column<string>(nullable: true),
-                    Complexity = table.Column<string>(nullable: true),
-                    ActualTime = table.Column<TimeSpan>(nullable: false),
-                    EstimatedTime = table.Column<TimeSpan>(nullable: false),
-                    TicketID = table.Column<int>(nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Issues", x => x.IssueID);
-                    table.ForeignKey(
-                        name: "FK_Issues_Tickets_TicketID",
                         column: x => x.TicketID,
                         principalTable: "Tickets",
                         principalColumn: "TicketID",
@@ -293,6 +312,11 @@ namespace MVCWebAppSP2019Group6.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Details_TicketID",
+                table: "Details",
+                column: "TicketID");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_IssuedBys_StaffID",
                 table: "IssuedBys",
                 column: "StaffID");
@@ -303,9 +327,9 @@ namespace MVCWebAppSP2019Group6.Migrations
                 column: "TicketID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Issues_TicketID",
-                table: "Issues",
-                column: "TicketID");
+                name: "IX_Tickets_IssueID",
+                table: "Tickets",
+                column: "IssueID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tickets_StaffID",
@@ -331,10 +355,10 @@ namespace MVCWebAppSP2019Group6.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "IssuedBys");
+                name: "Details");
 
             migrationBuilder.DropTable(
-                name: "Issues");
+                name: "IssuedBys");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -344,6 +368,9 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             migrationBuilder.DropTable(
                 name: "Tickets");
+
+            migrationBuilder.DropTable(
+                name: "Issues");
 
             migrationBuilder.DropTable(
                 name: "Staffs");

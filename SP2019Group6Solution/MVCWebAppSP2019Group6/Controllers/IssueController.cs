@@ -30,55 +30,55 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(issueList);
         }
 
-        [HttpGet]
-        public IActionResult SearchIssue()
-        {
-            ViewData["IssueList"] = new SelectList(database.Issues, "IssueID");
+        //[HttpGet]
+        //public IActionResult SearchIssue()
+        //{
+        //    ViewData["IssueList"] = new SelectList(database.Issues, "IssueID");
 
-            SearchIssueViewModel model = new SearchIssueViewModel();
-
-
-            return View();
+        //    SearchIssueViewModel model = new SearchIssueViewModel();
 
 
-        }
+        //    return View();
 
-        [HttpPost]
 
-        public IActionResult SearchIssue(SearchIssueViewModel model)
-        {
+        //}
 
-            ViewData["IssueList"]
-                = new SelectList(database.Issues, "IssueID");
+        //[HttpPost]
 
-            IQueryable<Issue> issueList =
-                database.Issues.Include(t => t.Ticket).ThenInclude(s => s.Staff);
+        //public IActionResult SearchIssue(SearchIssueViewModel model)
+        //{
 
-            model.IssueList = issueList.ToList<Issue>();
+        //    ViewData["IssueList"]
+        //        = new SelectList(database.Issues, "IssueID");
 
-            if (model.StaffID != null)
-            {
-                issueList = issueList.Where(t => t.Ticket.StaffID == model.StaffID);
-            }
+        //    IQueryable<Issue> issueList =
+        //        database.Issues.Include(t => t.Ticket).ThenInclude(s => s.Staff);
 
-            if (model.TicketID != null)
-            {
-                issueList = issueList.Where(t => t.Ticket.TicketID == model.TicketID);
-            }
+        //    model.IssueList = issueList.ToList<Issue>();
 
-            if (model.StartSearchDate.Value != null)
-            {
-                issueList = issueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
-            }
+        //    if (model.StaffID != null)
+        //    {
+        //        issueList = issueList.Where(t => t.Ticket.StaffID == model.StaffID);
+        //    }
+
+        //    if (model.TicketID != null)
+        //    {
+        //        issueList = issueList.Where(t => t.Ticket.TicketID == model.TicketID);
+        //    }
+
+        //    if (model.StartSearchDate.Value != null)
+        //    {
+        //        issueList = issueList.Where(d => d.Ticket.StartDate.Date >= model.StartSearchDate.Value.Date);
+        //    }
 
             /*if (model.EndSearchDate.Value != null)
             {
                 issueList = issueList.Where(d => d.Ticket.EndDate.Date >= model.EndSearchDate.Value.Date);
             }*/
-            model.IssueList = issueList.ToList<Issue>();
+            //model.IssueList = issueList.ToList<Issue>();
 
-            return View(model);
+            //return View(model);
 
-        }
+        //}
     }
 }

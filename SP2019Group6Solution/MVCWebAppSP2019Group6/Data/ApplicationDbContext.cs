@@ -18,5 +18,6 @@ namespace MVCWebAppSP2019Group6.Data
         public DbSet<Ticket> Tickets { get; set; }
         public DbSet<IssuedBy> IssuedBys { get; set; }
         public DbSet<Issue> Issues { get; set; }
+        public DbSet<Detail> Details { get; set; }
     }
 }

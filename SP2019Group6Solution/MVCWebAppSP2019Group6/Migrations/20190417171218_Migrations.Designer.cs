@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190417135739_Migrations")]
+    [Migration("20190417171218_Migrations")]
     partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -21,9 +21,9 @@ namespace MVCWebAppSP2019Group6.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
-                    b.Property<int>("IssueID")
+                    b.Property<int>("DetailID")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -33,15 +33,26 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<TimeSpan>("EstimatedTime");
 
-                    b.Property<string>("IssueType");
-
                     b.Property<string>("Status");
 
                     b.Property<int>("TicketID");
 
-                    b.HasKey("IssueID");
+                    b.HasKey("DetailID");
 
                     b.HasIndex("TicketID");
+
+                    b.ToTable("Details");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
+                {
+                    b.Property<int>("IssueID")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("IssueType");
+
+                    b.HasKey("IssueID");
 
                     b.ToTable("Issues");
                 });
@@ -86,6 +97,8 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<DateTime?>("EndDate");
 
+                    b.Property<int>("IssueID");
+
                     b.Property<string>("Note");
 
                     b.Property<int>("StaffID");
@@ -93,6 +106,8 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.Property<DateTime>("StartDate");
 
                     b.HasKey("TicketID");
+
+                    b.HasIndex("IssueID");
 
                     b.HasIndex("StaffID");
 
@@ -284,10 +299,10 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasDiscriminator().HasValue("ApplicationUser");
                 });
 
-            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany("Issue")
+                        .WithMany("Detail")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
@@ -307,6 +322,11 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Issue", "Issue")
+                        .WithMany("Ticket")
+                        .HasForeignKey("IssueID")
+                        .OnDelete(DeleteBehavior.Cascade);
+
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
                         .WithMany("Ticket")
                         .HasForeignKey("StaffID")
