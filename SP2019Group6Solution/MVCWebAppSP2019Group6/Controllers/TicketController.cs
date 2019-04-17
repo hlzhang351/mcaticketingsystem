@@ -27,18 +27,18 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(ticketList);
         }
 
-        /*[HttpGet]
-		public IActionResult SearchTicket()
-        {
-            ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
+  //      [HttpGet]
+		//public IActionResult SearchTicket()
+  //      {
+  //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
 
-            SearchIssueViewModel model = new SearchIssueViewModel();
-            return View(model);
-        }
+  //          SearchIssueViewModel model = new SearchIssueViewModel();
+  //          return View(model);
+  //      }
 
-        [HttpPost]
-        public IActionResult SearchTicket(SearchIssueViewModel model)
-        {
+  //      [HttpPost]
+  //      public IActionResult SearchTicket(SearchIssueViewModel model)
+  //      {
 
 
   //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");

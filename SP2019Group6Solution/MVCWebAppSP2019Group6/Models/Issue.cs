@@ -11,9 +11,7 @@ namespace MVCWebAppSP2019Group6.Models
     {
         [Key]
         public int IssueID { get; set; }
-
         public string IssueType { get; set; }
-
         public string Status { get; set; }
         public string Complexity { get; set; }
         public TimeSpan ActualTime { get; set; }
