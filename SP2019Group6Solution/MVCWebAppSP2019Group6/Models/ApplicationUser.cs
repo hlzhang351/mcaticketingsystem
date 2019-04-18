@@ -12,7 +12,7 @@ namespace MVCWebAppSP2019Group6.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         
-        //public ApplicationUser() { }
+        
         public ApplicationUser(string firstname, string lastname, string email, string phoneNumber, string password)
         {
             this.FirstName = firstname;
@@ -29,7 +29,8 @@ namespace MVCWebAppSP2019Group6.Models
             this.SecurityStamp = Guid.NewGuid().ToString();
 
         }
-        // public static List<ApplicationUser> PopulateUsers()
+        public ApplicationUser() { }
+        //public static List<ApplicationUser> PopulateUsers()
         //{
         //    List<ApplicationUser> listUsers = new List<ApplicationUser>();
 

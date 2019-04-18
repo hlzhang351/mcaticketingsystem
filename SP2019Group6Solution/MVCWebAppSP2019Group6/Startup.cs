@@ -13,6 +13,7 @@ using Microsoft.EntityFrameworkCore;
 using MVCWebAppSP2019Group6.Data;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MVCWebAppSP2019Group6.Models;
 
 namespace MVCWebAppSP2019Group6
 {
@@ -38,7 +39,8 @@ namespace MVCWebAppSP2019Group6
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("DefaultConnection")));
-            services.AddDefaultIdentity<IdentityUser>()
+            services.AddDefaultIdentity<ApplicationUser>()
+                .AddRoles<IdentityRole>()
                 .AddDefaultUI(UIFramework.Bootstrap4)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
