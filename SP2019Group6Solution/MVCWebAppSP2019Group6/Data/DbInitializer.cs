@@ -1,4 +1,5 @@
-﻿using MVCWebAppSP2019Group6.Models;
+﻿using Microsoft.AspNetCore.Identity;
+using MVCWebAppSP2019Group6.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,17 @@ namespace MVCWebAppSP2019Group6.Data
     {
         public static void Initialize(ApplicationDbContext database)
         {
+            //ApplicationDbContext database = services.GetRequiredService < ApplicationDbContext();
+            /*UserManager<ApplicationUser> = userManager = services.GetRequiredService
+               <UserManager<ApplicationUser>>();
+            RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+
+            if (!database.ApplicationUsers.Any())
+            {
+                ApplicationUser applicationUser = new ApplicationUser("Test", "Analyst1", "TestAnalyst1@wvu.edu", "304-000-0001", "TestAnalyst1")
+            }
+            database.ApplicationUsers.Add(applicationUser);
+            database.SaveChanges();*/
 
             if (!database.Staffs.Any())
             {
