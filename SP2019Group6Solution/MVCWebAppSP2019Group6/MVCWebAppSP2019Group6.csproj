@@ -41,6 +41,8 @@
     <Compile Remove="Migrations\20190418150426_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190418152103_Migrations.cs" />
     <Compile Remove="Migrations\20190418152103_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190418174457_Migrations.cs" />
+    <Compile Remove="Migrations\20190418174457_Migrations.Designer.cs" />
   </ItemGroup>
 
 
@@ -53,6 +55,8 @@
 
   <ItemGroup>
     <Folder Include="Data\Migrations\" />
+    <Folder Include="Views\Detail\" />
+    <Folder Include="Views\Issue\" />
   </ItemGroup>
 
 </Project>

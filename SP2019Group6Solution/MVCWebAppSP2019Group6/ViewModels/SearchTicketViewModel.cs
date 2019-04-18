@@ -7,15 +7,11 @@ using System.Threading.Tasks;
 
 namespace MVCWebAppSP2019Group6.ViewModels
 {
-    public class SearchDetailViewModel
+    public class SearchTicketViewModel
     {
-        
         public int? TicketID { get; set; }
-        public int? IssueID { get; set; }
         public int? StaffID { get; set; }
-        public string Complexity { get; set; }
-        public string Status { get; set; }
-        public string Note { get; set; }
+        public int? IssueID { get; set; }
 
         [DataType(DataType.Date)]
         public DateTime? StartSearchDate { get; set; }
@@ -23,9 +19,9 @@ namespace MVCWebAppSP2019Group6.ViewModels
         [DataType(DataType.Date)]
         public DateTime? EndSearchDate { get; set; }
 
-        [DataType(DataType.Time)]
-        public TimeSpan EstimatedTime { get; set; }
-        [DataType(DataType.Time)]
-        public TimeSpan ActualTime { get; set; }
+        public List<Detail> DetailList { get; set; }
+        public List<Ticket> TicketList { get; set; }
+
+
     }
 }

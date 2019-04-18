@@ -1,4 +1,4 @@
-﻿@*model MVCWebAppSP2019Group6.ViewModels.SearchIssueViewModel
+﻿@model MVCWebAppSP2019Group6.ViewModels.SearchTicketViewModel
     @{
         ViewData["Title"] = "SearchTickets";
     }
@@ -7,19 +7,38 @@
     <form asp-action="SearchTickets" method="get">
 
         <div class="form-group">
-            <label>Start Date: </label>
-            <input asp-for="StartDate" class="form-control" />
+            <label>Select Ticket ID</label>
+            <input asp-for="TicketID" class="form-control" />
         </div>
-        @*<div class="form-group">
-            <label>End Date: </label>
-            <input asp-for="EndDate" class="form-control" />
-        </div>*@
 
-@*<button type="submit" class="btn btn-default">Search</button>
+        <div class="form-group">
+            <label>Select Staff Member</label>
+            <input asp-for="StaffID" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label>Select Issue Type</label>
+            <select asp-for="IssueID" class="form-control">
+                <option value=null>Unknown</option>
+                <option value="1">Software</option>
+                <option value="2">Hardware</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label>Search Start Date</label>
+            <input asp-for="StartSearchDate" class="form-control" />
+        </div>
+
+        <div class="form-group">
+            <label>Search End Date</label>
+            <input asp-for="EndSearchDate" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-outline-primary">Search</button>
 
     </form>
 
-    @if (Model.TicketList != null)
+    @*@if (Model.TicketList != null)
     {
         if (Model.TicketList.Count == 0)
         {
@@ -53,6 +72,6 @@
 
         <a class="btn btn-primary" asp-action="AddTicket" asp-controller="Ticket">
             Add New Ticket
-        </a>
+        </a>*@
 
-    }*@
+    }

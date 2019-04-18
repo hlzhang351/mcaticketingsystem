@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Ticket>
+@{
+    ViewData["Title"] = "ListTicketDetails";
+}
+
+<h1>List Ticket Details</h1>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <td>Ticket ID</td>
+            <td>Start Date</td>
+            <td>End Date</td>
+            <td>Notes</td>
+            <td>Issue Type</td>
+            <td>Status</td>
+            <td>Complexity</td>
+            <td>Estimated Time</td>
+            <td>Actual Time</td>
+
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Ticket eachTicket in Model)
+        {
+            <tr>
+                <td>eachTicket.TicketID</td>
+                <td>eachTicket.StartDate</td>
+                <td>eachTicket.EndDate</td>
+                <td>eachTicket.Notes</td>
+                <td></td>
+
+                @foreach(Detail eachDetail in eachTicket.Detail)
+                {
+                    <tr>
+                        <td>@eachDetail.Status</td>
+                        <td>@eachDetail.Complexity</td>
+                        <td>@eachDetail.EstimatedTime</td>
+                        <td>@eachDetail.ActualTime</td>
+                    </tr>
+                }
+             </tr>
+         }
+    </tbody>
+</table>

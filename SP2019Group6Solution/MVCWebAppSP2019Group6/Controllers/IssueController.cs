@@ -21,15 +21,6 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
 
-        public IActionResult ListIssues()
-        {
-            List<Issue> issueList = database.Issues
-                .Include(t => t.Ticket)
-                .ToList<Issue>();
-
-            return View(issueList);
-        }
-
         //[HttpGet]
         //public IActionResult SearchIssue()
         //{

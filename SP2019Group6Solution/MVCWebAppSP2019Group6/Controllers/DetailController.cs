@@ -17,15 +17,6 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             database = dbContext;
         }
-
-        public IActionResult ListDetails()
-        {
-            List<Detail> detailList = database.Details
-                .Include(t => t.Ticket)
-                .ToList<Detail>();
-
-            return View(detailList);
-        }
         public IActionResult Index()
         {
             return View();
