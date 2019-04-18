@@ -13,12 +13,12 @@ namespace MVCWebAppSP2019Group6.Models
         public string LastName { get; set; }
         
         
-        public ApplicationUser(string firstname, string lastname, string email, string phoneNumber, string password)
+        public ApplicationUser(string firstname, string lastname, string email, string phone, string password)
         {
             this.FirstName = firstname;
             this.LastName = lastname;
             this.Email = email;
-            this.PhoneNumber = phoneNumber;
+            this.PhoneNumber = phone;
             this.UserName = email;
 
             //does not store passwords in plain text

@@ -1,16 +1,14 @@
-﻿@model IEnumerable<Issue>
+﻿@model IEnumerable<Detail>
 @{
-    ViewData["Title"] = "ListIssues";
+    ViewData["Title"] = "ListDetails";
 }
 
-<h1>List Issues</h1>
+<h1>List Details</h1>
 
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
             <td>Ticket ID</td>
-            <td>Issue ID</td>
-            <td>Issue Type</td>
             <td>Complexity</td>
             <td>Estimated Time</td>
             <td>Actual Time</td>
@@ -18,12 +16,10 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (Issue eachIssue in Model)
+        @foreach (Detail eachDetail in Model)
         {
             <tr>
                 <td>eachIssue.TicketID</td>
-                <td>eachIssue.IssueID</td>
-                <td>eachIssue.IssueType</td>
                 <td>eachIssue.Complexity</td>
                 <td>eachIssue.EstimatedTime</td>
                 <td>eachIssue.ActualTime</td>
