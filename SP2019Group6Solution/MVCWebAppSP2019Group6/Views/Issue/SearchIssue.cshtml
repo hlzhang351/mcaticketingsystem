@@ -1,4 +1,4 @@
-﻿@model MVCWebAppSP2019Group6.ViewModels.SearchIssueViewModel
+﻿@model MVCWebAppSP2019Group6.ViewModels.SearchDetailViewModel
 @{
     ViewData["Title"] = "SearchIssue";
 }
@@ -7,17 +7,18 @@
 
 
 <form asp-action="SearchIssue" method="post">
-    <div class="form-group">
-        <label>Select Staff</label>
-        <select asp-for="StaffID" class="form-control" asp-items="ViewBag.StaffList"></select>
-    </div>
+    
     <div class="form-group">
         <label>Select Ticket</label>
         <input asp-for="TicketID" class="form-control" />
     </div>
     <div class="form-group">
+    <label>Select Issue</label>
+    <select asp-for="IssueID" class="form-control" asp-items="ViewBag.IssueList"></select>
+</div>
+    <div class="form-group">
         <label>Select Status</label>
-        <select asp-for="IssueList" class="form-control">
+        <select asp-for="DetailList" class="form-control">
             <option value="0">None</option>
             <option value="Unaddressed">Unaddressed</option>
             <option value="Ordering Part">Ordering Parts</option>
