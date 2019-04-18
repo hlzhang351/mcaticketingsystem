@@ -19,6 +19,8 @@ namespace MVCWebAppSP2019Group6.ViewModels
         [DataType(DataType.Date)]
         public DateTime? EndSearchDate { get; set; }
 
+        public string Status { get; set; }
+
         public List<Detail> DetailList { get; set; }
         public List<Ticket> TicketList { get; set; }
 

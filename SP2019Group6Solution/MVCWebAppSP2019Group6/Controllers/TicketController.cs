@@ -20,6 +20,11 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
 
+        private void PopulateDropDownLists()
+        {
+            ViewData["Tickets"] =
+                new SelectList(database.Tickets, "TicketID");
+        }
 
         [HttpGet]
 
@@ -39,9 +44,8 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
         public IActionResult ListTicketDetails()
         {
-            List<Ticket> ticketList = database.Tickets
-                .Include(d => d.Detail)
-                .ToList<Ticket>();
+            IQueryable<Ticket> ticketList = database.Tickets
+                .Include(d => d.Detail);
 
             return View(ticketList);
         }
@@ -61,13 +65,17 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
             IQueryable<Ticket> ticketList =
-                database.Tickets
-                .Include(t => t.TicketID);
+                database.Tickets.Include(d => d.Detail);
             
             if (model.TicketID != null)
             {
 
                 ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
+            }
+
+            if(model.IssueID != null)
+            {
+                ticketList = ticketList.Where(i => i.IssueID == model.IssueID);
             }
 
             if (model.StaffID != null)
@@ -84,14 +92,35 @@ namespace MVCWebAppSP2019Group6.Controllers
             {
                 ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
             }
+
+            /*if(model.Status != null)
+            {
+                ticketList = ticketList.Where(t => t.Status >= model.Status);
+            }*/
+
+
             model.TicketList = ticketList.ToList<Ticket>();
 
             return View(model);
+        }
+        [HttpGet]
+        public IActionResult EditTicketDetails(int ticketID)
+        {
+            Ticket ticket =
+                database.Tickets.Find(ticketID);
 
-
-
+            PopulateDropDownLists();
+            return View(ticket);
         }
 
+        [HttpPost]
+        public IActionResult EditTicketDetail([Bind("IssueID", "TicketID", "Note", "EndDate", "Status", "Complexity", "EstimatedTime", "ActualTime")]Ticket ticket)
+        {
+            database.Tickets.Update(ticket);
+            database.SaveChanges();
+
+            return RedirectToAction("SearchTickets");
+        }
     }
         /*public IActionResult ListTicketIssues()
         {
