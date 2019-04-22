@@ -313,7 +313,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .OnDelete(DeleteBehavior.Cascade);
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany("IssueByList")
+                        .WithMany("StaffThatIssueList")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });

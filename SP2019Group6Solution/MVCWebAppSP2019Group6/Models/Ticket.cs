@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Threading.Tasks;
@@ -21,6 +22,6 @@ namespace MVCWebAppSP2019Group6.Models
         public Issue Issue { get; set; }
 
         public List<Detail> Detail { get; set; }
-        public List<IssuedBy> IssueByList { get; set; }
+        public List<IssuedBy> StaffThatIssueList { get; set; }
     }
 }

@@ -17,17 +17,6 @@ namespace MVCWebAppSP2019Group6.Controllers
         {
             database = dbContext;
         }
-        [HttpGet]
-        public IActionResult SearchStaff()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public IActionResult SearchStaff(int ticketID)
-        {
-            return View();
-        }
         
         public IActionResult ListAllStaff()
         {
