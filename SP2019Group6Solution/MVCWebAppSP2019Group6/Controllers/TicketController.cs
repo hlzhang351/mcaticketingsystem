@@ -49,6 +49,18 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(ticketList);
         }
+
+        [HttpGet]
+        public IActionResult DeleteTicket(int ticketID)
+        {
+            Ticket ticket = database.Tickets.Find(ticketID);
+
+            database.Tickets.Remove(ticket);
+            database.SaveChanges();
+
+            return RedirectToAction("SearchTickets");
+        }
+
         [HttpGet]
         public IActionResult SearchTickets()
         {
@@ -95,9 +107,13 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             /*if(model.Status != null)
             {
-                ticketList = ticketList.Where(t => t.Status >= model.Status);
-            }*/
+                ticketList = ticketList.Where(s => s.Detail.Status >= model.Status);
+            }
 
+            if (model.Complexity != null)
+            {
+                ticketList = ticketList.Where(t = t.Complexity >= model.Complexity);
+            }*/
 
             model.TicketList = ticketList.ToList<Ticket>();
 
@@ -122,182 +138,4 @@ namespace MVCWebAppSP2019Group6.Controllers
             return RedirectToAction("SearchTickets");
         } 
     }
-        /*public IActionResult ListTicketIssues()
-        {
-            List<Ticket> ticketList = database.Tickets.Include(i => i.Issue).ToList<Ticket>();
-
-            return View(ticketList);
-        }*/
-
-        //      [HttpGet]
-        //public IActionResult SearchTicket()
-        //      {
-        //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
-
-        //          SearchIssueViewModel model = new SearchIssueViewModel();
-        //          return View(model);
-        //      }
-
-        //      [HttpPost]
-        //      public IActionResult SearchTicket(SearchIssueViewModel model)
-        //      {
-
-
-        //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
-
-        //          IQueryable<Ticket> ticketList = database.Tickets
-        //              .Include(t => t.Staff);
-
-        //          if (model.TicketID != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(t => t.Staff.StaffID
-        //                  == model.TicketID);
-        //          }
-
-        //          if (model.StartSearchDate != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(d => d.StartDate.Date
-        //                  >= model.StartSearchDate.Value.Date);
-        //          }
-        //          if (model.EndSearchDate != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(d => d.EndDate.Date
-        //                  >= model.EndSearchDate.Value.Date);
-        //          }
-
-        //          model.IssueList
-        //              = IssueList.ToList<Issue>();
-
-        //          return View(model);
-        //}
-
-        //[HttpGet]
-        //public IActionResult SearchTickets()
-        //{
-        //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "StartDate");
-
-        //          //SearchIssueViewModel model = new SearchIssueViewModel();
-        //          SearchIssueViewModel model = new SearchIssueViewModel();
-        //          return View(model);
-        //}
-
-        //      [HttpPost]
-        //      public IActionResult SearchTickets(SearchIssueViewModel model)
-        //      {
-
-
-        //          ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
-
-        //          IQueryable<Ticket> ticketList = database.Tickets
-        //              .Include(t => t.Staff);
-
-        //          if (model.TicketID != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(t => t.Staff.StaffID
-        //                  == model.TicketID);
-        //          }
-
-        //          if (model.StartSearchDate != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(d => d.StartDate.Date
-        //                  >= model.StartSearchDate.Value.Date);
-        //          }
-        //          if (model.EndSearchDate != null)
-        //          {
-        //              ticketList = ticketList
-        //                  .Where(d => d.EndDate.Date
-        //                  >= model.EndSearchDate.Value.Date);
-        //          }
-
-        //          model.issueList
-        //              = IssueList.ToList<Issue>();
-
-        //          return View(model);
-        //      }
-
-
-
-        //public IActionResult ListAllTickets()
-        //{
-        //	List<Ticket> ticketList
-        //			= database.Tickets
-        //			.Include(t => t.Staff)
-        //			.ToList<Ticket>();
-
-        //	return View(ticketList);
-
-        //}
-        //private void PopulateDropDownLists()
-        //{
-        //	ViewData["Tickets"] =
-        //		new SelectList(database.Tickets, "TicketID");
-        //}
-
-        //[HttpGet]
-        //public IActionResult AddTicket()
-        //{
-        //	PopulateDropDownLists();
-        //	return View();
-        //}
-        //[HttpPost]
-        //public IActionResult AddTicket(Ticket Ticket)
-        //{
-        //	database.Tickets.Add(Ticket);
-        //	database.SaveChanges();
-
-        //	return RedirectToAction("SearchTicket");
-        //}
-
-
-
-
-        //[HttpGet]
-        //      public IActionResult SearchTicketIssue()
-        //      {
-        //          ViewData["IssueList"]
-        //              = new SelectList(database.Issues, "IssueID");
-
-        //          SearchIssueViewModel
-        //          model = new SearchIssueViewModel();
-
-
-        //          return View();
-
-
-        //      }
-
-        //      [HttpPost]
-
-        //      public IActionResult SearchIssue(SearchIssueViewModel model)
-        //      {
-
-        //          ViewData["IssueList"]
-        //              = new SelectList(database.Issues, "IssueID");
-
-        //          IQueryable<Issue> IssueList =
-        //              database.Issues.Include(t => t.TicketID);
-
-        //          if (model.TicketID != null)
-        //          {
-        //              IssueList = IssueList
-        //              .Where(
-        //              == model.Status);
-        //          }
-
-        //          model.IssueList = IssueList.ToList<Issue>();
-
-        //          return View();
-
-        //      }
-
-        //public IActionResult Index()
-        //      {
-        //          return View();
-        //      }
-    //}
 }

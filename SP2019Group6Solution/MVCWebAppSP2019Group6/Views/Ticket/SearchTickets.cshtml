@@ -1,118 +1,131 @@
 ﻿@model MVCWebAppSP2019Group6.ViewModels.SearchTicketViewModel
-    @{
-        ViewData["Title"] = "SearchTickets";
-    }
+@{
+    ViewData["Title"] = "Search Tickets";
+}
 
-    <h4>@ViewData["Title"]</h4>
-    <form asp-action="SearchTickets" method="get">
+<h4>@ViewData["Title"]</h4>
 
-        <div class="form-group">
-            <label>Select Ticket ID</label>
-            <input asp-for="TicketID" class="form-control" />
-        </div>
+<form asp-action="SearchTickets" method="get">
 
-        <div class="form-group">
+    <div class="form-group">
+        <label>Select Ticket ID</label>
+        <input asp-for="TicketID" class="form-control" />
+    </div>
+
+    @*<div class="form-group">
             <label>Select Staff Member</label>
             <input asp-for="StaffID" class="form-control" />
-        </div>
-        <div class="form-group">
-            <label>Select Issue Type</label>
-            <select asp-for="IssueID" class="form-control">
-                <option value=null>Unknown</option>
-                <option value="1">Software</option>
-                <option value="2">Hardware</option>
-            </select>
-        </div>
+        </div>*@
+    <div class="form-group">
+        <label>Select Issue Type</label>
+        <select asp-for="IssueID" class="form-control">
+            <option value=null>Unknown</option>
+            <option value="1">Software</option>
+            <option value="2">Hardware</option>
+        </select>
+    </div>
 
-        <div class="form-group">
-            <label>Select Status</label>
-            <select asp-for="Status" class="form-control">
-                <option value=null>Unaddressed</option>
-                <option value="Ordering Part">Ordering Part</option>
-                <option value="In Progress">In Progress</option>
-                <option value="Finished">Finished</option>
-            </select>
-        </div>
+    <div class="form-group">
+        <label>Select Status</label>
+        <select asp-for="Status" class="form-control">
+            <option value=null>Unaddressed</option>
+            <option value="Ordering Part">Ordering Part</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Finished">Finished</option>
+        </select>
+    </div>
 
-        <div class="form-group">
-            <label>Select Complexity</label>
-            <select asp-for="Complexity" class="form-control">
-                <option value=null>Unknown</option>
-                <option value="Easy">Easy</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Difficult">Difficult</option>
-            </select>
-        </div>
+    <div class="form-group">
+        <label>Select Complexity</label>
+        <select asp-for="Complexity" class="form-control">
+            <option value=null>Unknown</option>
+            <option value="Easy">Easy</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Difficult">Difficult</option>
+        </select>
+    </div>
 
-        <div class="form-group">
-            <label>Search Start Date</label>
-            <input asp-for="StartSearchDate" class="form-control" />
-        </div>
+    <div class="form-group">
+        <label>Search Start Date</label>
+        <input asp-for="StartSearchDate" class="form-control" />
+    </div>
 
-        <div class="form-group">
-            <label>Search End Date</label>
-            <input asp-for="EndSearchDate" class="form-control" />
-        </div>
+    <div class="form-group">
+        <label>Search End Date</label>
+        <input asp-for="EndSearchDate" class="form-control" />
+    </div>
+    
+    <button type="submit" class="btn btn-outline-primary"> Search</button>
 
-        <button type="submit" class="btn btn-outline-primary">Search</button>
+</form>
 
-    </form>
-
-    @if (Model.TicketList != null)
+@if (Model.TicketList != null)
+{
+    if (Model.TicketList.Count == 0)
     {
-        if (Model.TicketList.Count == 0)
+        <h2>There are no results</h2>
+    }
+    else
+    {
+        @if (Model.TicketList != null)
         {
-            <h2>There are no results</h2>
-        }
-        else
-        {
-            @if (Model.TicketList != null)
-            {
-                <table class="table table-bordered table-striped">
-                    <thead>
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Notes</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Issue Type</th>
+                        <th>Status</th>
+                        <th>Complexity</th>
+                        <th>Estimated Time</th>
+                        <th>Actual Time</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (Ticket eachTicket in Model.TicketList)
+                    {
                         <tr>
-                            <th>Ticket ID</th>
-                            <th>Start Date</th>
-                            <th>End Date</th>
-                            <th>Note</th>
-                            <th>Issue Type</th>
-                            <th>Status</th>
-                            <th>Complexity</th>
-                            <th>Estimated Time</th>
-                            <th>Actual Time</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach (Ticket eachTicket in Model.TicketList)
-                        {
+                            <td>@eachTicket.TicketID</td>
+                            <td>@eachTicket.Note</td>
+                            <td>@eachTicket.StartDate.ToShortDateString()</td>
+                            <td>@eachTicket.EndDate.ToShortDateString()</td>
+                            <td>@eachTicket.IssueID</td>
+
+
+                            @foreach (Detail eachDetail in eachTicket.Detail)
+                            {
                             <tr>
-                                <td>@eachTicket.TicketID</td>
-                                <td>@eachTicket.StartDate.ToShortDateString()</td>
-                                <td>@eachTicket.EndDate.ToShortDateString()</td>
-                                <td>@eachTicket.Note</td>
+                                <td>@eachDetail.Status</td>
+                                <td>@eachDetail.Complexity</td>
+                                <td>@eachDetail.EstimatedTime</td>
+                                <td>@eachDetail.ActualTime</td>
+                                <td>
+                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditDTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
+                                        Edit
+                                    </a>
+                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                        Delete
+                                    </a>
+                                </td>
 
-                                @foreach (Detail eachDetail in eachTicket.Detail)
-                                {
-                                <tr>
-                                    <td>@eachDetail.Status</td>
-                                    <td>@eachDetail.Complexity</td>
-                                    <td>@eachDetail.EstimatedTime</td>
-                                    <td>@eachDetail.ActualTime</td>
-                                </tr>
-                                }
-                                <a class="btn btn-primary" asp-action="AddTicket" asp-controller="Ticket">
-                                    Create New Ticket
-                                </a>
-
-                                </tr>
+                            </tr>
                         }
-                    </tbody>
-                </table>
-            }
+
+
+                            </tr>
+                        }
+                </tbody>
+            </table>
         }
     }
 
-        <a class="btn btn-primary" asp-action="AddTicket" asp-controller="Ticket">
-            Create New Ticket
-        </a>
+}
+
+<a class="btn btn-primary" asp-action="CreateTicket" asp-controller="Ticket">
+    Create New Ticket
+</a>
 
