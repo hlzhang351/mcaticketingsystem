@@ -10,19 +10,41 @@ namespace MVCWebAppSP2019Group6.Data
 {
     public class DbInitializer
     {
-        public static void Initialize(IServiceProvider services)
+        public async static Task Initialize(IServiceProvider services)
         {
             ApplicationDbContext database = services.GetRequiredService<ApplicationDbContext>();
             UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
-            if (!database.ApplicationUsers.Any())
+            string roleIT = "IT";
+            string roleStaff = "Staff";
+
+            if (!database.Roles.Any())
             {
-                ApplicationUser applicationUser = new ApplicationUser("Test", "Analyst1", "TestAnalyst@wvu.edu", "304-000-0001", "TestAnalyst1");
-                userManager.CreateAsync(applicationUser);
-                //database.ApplicationUsers.Add(applicationUser);
+                IdentityRole role = new IdentityRole(roleIT);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
+                role = new IdentityRole(roleStaff);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
                 database.SaveChanges();
             }
+
+            if (!database.ApplicationUsers.Any())
+            {
+                ApplicationUser applicationUser = new ApplicationUser("Test", "IT1", "MCAIT@gmail.com", "304-000-0001", "TestIT1");
+                await userManager.CreateAsync(applicationUser);
+
+                await userManager.AddToRoleAsync(applicationUser, roleIT);
+
+                //database.ApplicationUsers.Add(applicationUser);
+                //database.SaveChanges();
+
+
+            }
+
 
             if (!database.Staffs.Any())
             {
