@@ -120,7 +120,7 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.SaveChanges();
 
             return RedirectToAction("SearchTickets");
-        }
+        } 
     }
         /*public IActionResult ListTicketIssues()
         {
