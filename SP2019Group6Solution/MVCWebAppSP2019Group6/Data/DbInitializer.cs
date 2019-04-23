@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.DependencyInjection;
 using MVCWebAppSP2019Group6.Models;
 using System;
 using System.Collections.Generic;
@@ -9,19 +10,19 @@ namespace MVCWebAppSP2019Group6.Data
 {
     public class DbInitializer
     {
-        public static void Initialize(ApplicationDbContext database)
+        public static void Initialize(IServiceProvider services)
         {
-            //ApplicationDbContext database = services.GetRequiredService < ApplicationDbContext();
-            /*UserManager<ApplicationUser> = userManager = services.GetRequiredService
-               <UserManager<ApplicationUser>>();
+            ApplicationDbContext database = services.GetRequiredService<ApplicationDbContext>();
+            UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
             if (!database.ApplicationUsers.Any())
             {
-                ApplicationUser applicationUser = new ApplicationUser("Test", "Analyst1", "TestAnalyst1@wvu.edu", "304-000-0001", "TestAnalyst1")
+                ApplicationUser applicationUser = new ApplicationUser("Test", "Analyst1", "TestAnalyst@wvu.edu", "304-000-0001", "TestAnalyst1");
+                userManager.CreateAsync(applicationUser);
+                //database.ApplicationUsers.Add(applicationUser);
+                database.SaveChanges();
             }
-            database.ApplicationUsers.Add(applicationUser);
-            database.SaveChanges();*/
 
             if (!database.Staffs.Any())
             {

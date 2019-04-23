@@ -26,7 +26,7 @@ namespace MVCWebAppSP2019Group6
                 try
                 {
                     var context = services.GetRequiredService<ApplicationDbContext>();
-                    DbInitializer.Initialize(context);
+                    DbInitializer.Initialize(services);
                 }
                 catch (Exception ex)
                 {

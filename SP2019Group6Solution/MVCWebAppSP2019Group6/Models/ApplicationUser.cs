@@ -29,7 +29,10 @@ namespace MVCWebAppSP2019Group6.Models
             this.SecurityStamp = Guid.NewGuid().ToString();
 
         }
-        public ApplicationUser() { }
+        public ApplicationUser()
+        {
+
+        }
         //public static List<ApplicationUser> PopulateUsers()
         //{
         //    List<ApplicationUser> listUsers = new List<ApplicationUser>();
