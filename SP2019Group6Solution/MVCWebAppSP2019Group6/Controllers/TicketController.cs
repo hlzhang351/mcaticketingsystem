@@ -42,10 +42,11 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return RedirectToAction("SearchTicket");
         }
+
         public IActionResult ListTicketDetails()
         {
-            IQueryable<Ticket> ticketList = database.Tickets
-                .Include(d => d.Detail);
+            List<Ticket> ticketList = database.Tickets
+                .Include(d => d.Detail).ToList<Ticket>();
 
             return View(ticketList);
         }

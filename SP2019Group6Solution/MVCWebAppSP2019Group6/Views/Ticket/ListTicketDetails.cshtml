@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Ticket>
+﻿@model IEnumerable<Detail>
 @{
     ViewData["Title"] = "ListTicketDetails";
 }
@@ -21,18 +21,40 @@
         </tr>
     </thead>
     <tbody>
-        @foreach (Ticket eachTicket in Model)
+        @foreach (Detail eachDetail in Model)
         {
             <tr>
-                <td>eachTicket.TicketID</td>
-                <td>eachTicket.StartDate</td>
-                <td>eachTicket.EndDate</td>
-                <td>eachTicket.Notes</td>
-                <td></td>
+                <td>@eachDetail.Status</td>
+                <td>@eachDetail.Complexity</td>
+                <td>@eachDetail.EstimatedTime</td>
+                <td>@eachDetail.ActualTime</td>
 
-                @foreach(Detail eachDetail in eachTicket.Detail)
+                @foreach (Ticket eachTicket in eachTicket.Details)
                 {
                     <tr>
+                        <td>@eachTicket.TicketID</td>
+                        <td>@eachTicket.StartDate</td>
+                        <td>@eachTicket.EndDate</td>
+                        <td>@eachTicket.Note</td>
+                        <td>@eachTicket.IssueID</td>
+                    </tr>
+                }
+                </tr>
+            }
+
+        @*foreach (Ticket eachTicket in Model)
+        {
+        <tr>
+            <td>@eachTicket.TicketID</td>
+            <td>@eachTicket.StartDate</td>
+            <td>@eachTicket.EndDate</td>
+            <td>@eachTicket.Note</td>
+            <td>@eachTicket.IssueID</td>
+
+            @foreach (Detail eachDetail in eachDetail.Tickets)
+            {
+                    <tr>
+                        <td></td>
                         <td>@eachDetail.Status</td>
                         <td>@eachDetail.Complexity</td>
                         <td>@eachDetail.EstimatedTime</td>
@@ -40,6 +62,6 @@
                     </tr>
                 }
              </tr>
-         }
+         }*@
     </tbody>
 </table>
