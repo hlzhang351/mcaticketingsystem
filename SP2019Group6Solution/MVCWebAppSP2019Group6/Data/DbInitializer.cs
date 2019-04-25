@@ -79,6 +79,26 @@ namespace MVCWebAppSP2019Group6.Data
                 database.SaveChanges();
             }
 
+            if (!database.Issues.Any())
+            {
+                Issue issue
+                    = new Issue
+                    {
+
+                        IssueType = "Software",
+                    };
+                database.Issues.Add(issue);
+
+                issue
+                    = new Issue
+                    {
+                        IssueType = "Hardware",
+                    };
+                database.Issues.Add(issue);
+                database.SaveChanges();
+            }
+
+
             if (!database.Tickets.Any())
             {
                 Ticket ticket
@@ -151,24 +171,6 @@ namespace MVCWebAppSP2019Group6.Data
 
             }
 
-            if (!database.Issues.Any())
-            {
-                Issue issue
-                    = new Issue
-                    {
-
-                        IssueType = "Software",
-                    };
-                database.Issues.Add(issue);
-
-                issue
-                    = new Issue
-                    {
-                        IssueType = "Hardware",
-                    };
-                database.Issues.Add(issue);
-                database.SaveChanges();
-            }
 
             if (!database.Details.Any())
             {
@@ -294,7 +296,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.IssuedBys.Add(issuedBy);
                 database.SaveChanges();
             }
-
 
 
             //everyone does initializer for their assigned class

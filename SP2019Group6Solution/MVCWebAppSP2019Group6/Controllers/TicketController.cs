@@ -35,14 +35,14 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View();
         }
         [HttpPost]
-        public IActionResult CreateTicket([Bind("IssueID", "TicketID", "Note")]Ticket ticket)
+        public IActionResult CreateTicket([Bind("IssueID", "TicketID", "Note", "StaffID")]Ticket ticket)
         {
             database.Tickets.Add(ticket);
             database.SaveChanges();
 
-            return RedirectToAction("SearchTicket");
+            return RedirectToAction("SearchTickets");
         }
-
+        
         public IActionResult ListTicketDetails()
         {
             List<Ticket> ticketList = database.Tickets

@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Detail>
+﻿@model IEnumerable<Ticket>
 @{
     ViewData["Title"] = "ListTicketDetails";
 }
@@ -8,41 +8,21 @@
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
-            <td>Ticket ID</td>
-            <td>Start Date</td>
-            <td>End Date</td>
-            <td>Notes</td>
-            <td>Issue Type</td>
-            <td>Status</td>
-            <td>Complexity</td>
-            <td>Estimated Time</td>
-            <td>Actual Time</td>
+            <th>Ticket ID</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Notes</th>
+            <th>Issue Type</th>
+            <th>Status</th>
+            <th>Complexity</th>
+            <th>Estimated Time</th>
+            <th>Actual Time</th>
 
         </tr>
     </thead>
     <tbody>
-        @foreach (Detail eachDetail in Model)
-        {
-            <tr>
-                <td>@eachDetail.Status</td>
-                <td>@eachDetail.Complexity</td>
-                <td>@eachDetail.EstimatedTime</td>
-                <td>@eachDetail.ActualTime</td>
 
-                @foreach (Ticket eachTicket in eachTicket.Details)
-                {
-                    <tr>
-                        <td>@eachTicket.TicketID</td>
-                        <td>@eachTicket.StartDate</td>
-                        <td>@eachTicket.EndDate</td>
-                        <td>@eachTicket.Note</td>
-                        <td>@eachTicket.IssueID</td>
-                    </tr>
-                }
-                </tr>
-            }
-
-        @*foreach (Ticket eachTicket in Model)
+        @foreach (Ticket eachTicket in Model)
         {
         <tr>
             <td>@eachTicket.TicketID</td>
@@ -51,17 +31,15 @@
             <td>@eachTicket.Note</td>
             <td>@eachTicket.IssueID</td>
 
-            @foreach (Detail eachDetail in eachDetail.Tickets)
+            @foreach (Detail eachDetail in eachTicket.Detail)
             {
-                    <tr>
-                        <td></td>
-                        <td>@eachDetail.Status</td>
-                        <td>@eachDetail.Complexity</td>
-                        <td>@eachDetail.EstimatedTime</td>
-                        <td>@eachDetail.ActualTime</td>
-                    </tr>
-                }
-             </tr>
-         }*@
+                
+                <td>@eachDetail.Status</td>
+                <td>@eachDetail.Complexity</td>
+                <td>@eachDetail.EstimatedTime</td>
+                <td>@eachDetail.ActualTime</td>
+            }
+        </tr>
+         }
     </tbody>
 </table>
