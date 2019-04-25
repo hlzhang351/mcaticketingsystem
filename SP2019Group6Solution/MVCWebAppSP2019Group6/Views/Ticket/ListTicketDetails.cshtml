@@ -29,9 +29,9 @@
             <td>@eachTicket.StartDate</td>
             <td>@eachTicket.EndDate</td>
             <td>@eachTicket.Note</td>
-            <td>@eachTicket.IssueID</td>
+            <td>@eachTicket.IssueType</td>
 
-            @foreach (Detail eachDetail in eachTicket.Detail)
+            @foreach (Detail eachDetail in eachTicket.DetailList)
             {
                 
                 <td>@eachDetail.Status</td>

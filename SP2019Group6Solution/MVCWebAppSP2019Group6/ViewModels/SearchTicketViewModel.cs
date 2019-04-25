@@ -10,17 +10,13 @@ namespace MVCWebAppSP2019Group6.ViewModels
     public class SearchTicketViewModel
     {
         public int? TicketID { get; set; }
-        public int? StaffID { get; set; }
-        public int? IssueID { get; set; }
-
+        public string IssueType { get; set; }
         [DataType(DataType.Date)]
         public DateTime? StartSearchDate { get; set; }
-
         [DataType(DataType.Date)]
         public DateTime? EndSearchDate { get; set; }
         public string Status { get; set; }
         public string Complexity { get; set; }
-        public List<Detail> DetailList { get; set; }
         public List<Ticket> TicketList { get; set; }
 
 

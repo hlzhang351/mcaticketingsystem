@@ -32,11 +32,11 @@ namespace MVCWebAppSP2019Group6.Controllers
         public IActionResult CreateTicket()
         {
             ViewData["Issues"] =
-                new SelectList(database.Issues, "IssueID", "IssueType");
+                new SelectList(database.Tickets);
             return View();
         }
         [HttpPost]
-        public IActionResult CreateTicket([Bind("IssueID", "TicketID", "Note", "StaffID")]Ticket ticket)
+        public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "StaffID")]Ticket ticket)
         {
             database.Tickets.Add(ticket);
             database.SaveChanges();
@@ -47,7 +47,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         public IActionResult ListTicketDetails()
         {
             List<Ticket> ticketList = database.Tickets
-                .Include(d => d.Detail).ToList<Ticket>();
+                .Include(d => d.DetailList).ToList<Ticket>();
 
             return View(ticketList);
         }
@@ -78,46 +78,56 @@ namespace MVCWebAppSP2019Group6.Controllers
      (SearchTicketViewModel model)
         {
             ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
-            IQueryable<Ticket> ticketList =
-                database.Tickets.Include(d => d.Detail);
-            IQueryable<Detail> detailList =
-                database.Details;
 
-            if (model.TicketID != null)
+            List<Ticket> ticketList =
+                database.Tickets.Include(d => d.DetailList).ToList();
+
+            if (model.TicketID != 0)
             {
 
-                ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
+                ticketList = ticketList.Where(t => t.TicketID == model.TicketID).ToList();
             }
 
-            if(model.IssueID != null)
+            if(model.IssueType != null)
             {
-                ticketList = ticketList.Where(i => i.IssueID == model.IssueID);
+                ticketList = ticketList.Where(i => i.IssueType == model.IssueType).ToList();
             }
 
-            if (model.StaffID != null)
-            {
-                ticketList = ticketList.Where(s => s.Staff.StaffID == model.StaffID);
-            }
                  
-            if (model.StartSearchDate.Value != null)
-            {
-                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
-            }
+            //if (model.StartSearchDate.Value != null)
+            //{
+                //ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date).ToList();
+            //}
 
-            if (model.EndSearchDate.Value != null)
-            {
-                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
-            }
+            //if (model.EndSearchDate.Value != null)
+            //{
+            //    ticketList = ticketList.Where(d => d.EndDate.Value.Date >= model.EndSearchDate.Value.Date).ToList();
+            //}
 
-            if(model.Status != null)
-            {
-                detailList = detailList.Where(s => s.Status == model.Status);
-            }
+            //if(model.Status != null)
+            //{
+            //    List<Ticket> newticketlist = null;
 
-            /*if (model.Complexity != null)
-            {
-                detailList = detailList.Where(d = d.Complexity == model.Complexity);
-            }*/
+            //    foreach (Ticket eachTicket in ticketList)
+            //    {
+            //        foreach(Detail eachDetail in eachTicket.DetailList)
+            //            if(eachDetail.Status == model.Status)
+            //            {
+            //                newticketlist.Add(eachTicket);
+            //            }
+            //    }
+                //foreach (Ticket eachTicket in ticketList)
+                //{
+                //    foreach (Detail eachDetail in eachTicket.DetailList)
+                //        if (eachDetail.Complexity == model.Complexity)
+                //        {
+                //            newticketlist.Add(eachTicket);
+                //        }
+                //}
+
+                //ticketList = newticketlist;
+
+            //}
 
             model.TicketList = ticketList.ToList<Ticket>();
 

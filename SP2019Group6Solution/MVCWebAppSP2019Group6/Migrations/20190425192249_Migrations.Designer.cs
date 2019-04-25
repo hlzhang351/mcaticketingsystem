@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190425044414_Migrations")]
+    [Migration("20190425192249_Migrations")]
     partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -42,19 +42,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasIndex("TicketID");
 
                     b.ToTable("Details");
-                });
-
-            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Issue", b =>
-                {
-                    b.Property<int>("IssueID")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("IssueType");
-
-                    b.HasKey("IssueID");
-
-                    b.ToTable("Issues");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IssuedBy", b =>
@@ -95,19 +82,17 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<DateTime>("EndDate");
+                    b.Property<DateTime?>("EndDate");
 
-                    b.Property<int>("IssueID");
+                    b.Property<string>("IssueType");
 
                     b.Property<string>("Note");
 
                     b.Property<int>("StaffID");
 
-                    b.Property<DateTime>("StartDate");
+                    b.Property<DateTime?>("StartDate");
 
                     b.HasKey("TicketID");
-
-                    b.HasIndex("IssueID");
 
                     b.HasIndex("StaffID");
 
@@ -302,7 +287,7 @@ namespace MVCWebAppSP2019Group6.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany("Detail")
+                        .WithMany("DetailList")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
@@ -322,11 +307,6 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.Issue", "Issue")
-                        .WithMany("Ticket")
-                        .HasForeignKey("IssueID")
-                        .OnDelete(DeleteBehavior.Cascade);
-
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
                         .WithMany("Ticket")
                         .HasForeignKey("StaffID")
