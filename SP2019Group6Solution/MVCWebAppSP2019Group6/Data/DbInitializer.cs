@@ -39,6 +39,11 @@ namespace MVCWebAppSP2019Group6.Data
 
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
+                applicationUser = new ApplicationUser("Test", "Staff1", "MCAStaff@gmail.com", "304-000-0002", "TestStaff1");
+                await userManager.CreateAsync(applicationUser);
+
+                await userManager.AddToRoleAsync(applicationUser, roleStaff);
+
                 //database.ApplicationUsers.Add(applicationUser);
                 //database.SaveChanges();
 

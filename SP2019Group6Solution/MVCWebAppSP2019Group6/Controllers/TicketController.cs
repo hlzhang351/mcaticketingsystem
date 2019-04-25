@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -79,7 +80,9 @@ namespace MVCWebAppSP2019Group6.Controllers
             ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID");
             IQueryable<Ticket> ticketList =
                 database.Tickets.Include(d => d.Detail);
-            
+            IQueryable<Detail> detailList =
+                database.Details;
+
             if (model.TicketID != null)
             {
 
@@ -106,14 +109,14 @@ namespace MVCWebAppSP2019Group6.Controllers
                 ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
             }
 
-            /*if(model.Status != null)
+            if(model.Status != null)
             {
-                ticketList = ticketList.Where(s => s.Detail.Status >= model.Status);
+                detailList = detailList.Where(s => s.Status == model.Status);
             }
 
-            if (model.Complexity != null)
+            /*if (model.Complexity != null)
             {
-                ticketList = ticketList.Where(t = t.Complexity >= model.Complexity);
+                detailList = detailList.Where(d = d.Complexity == model.Complexity);
             }*/
 
             model.TicketList = ticketList.ToList<Ticket>();

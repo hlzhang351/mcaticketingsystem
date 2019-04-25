@@ -12,10 +12,10 @@
         <input asp-for="TicketID" class="form-control" />
     </div>
 
-    @*<div class="form-group">
+    <div class="form-group">
             <label>Select Staff Member</label>
             <input asp-for="StaffID" class="form-control" />
-        </div>*@
+        </div>
     <div class="form-group">
         <label>Select Issue Type</label>
         <select asp-for="IssueID" class="form-control">
@@ -35,7 +35,7 @@
         </select>
     </div>
 
-    <div class="form-group">
+    @*<div class="form-group">
         <label>Select Complexity</label>
         <select asp-for="Complexity" class="form-control">
             <option value=null>Unknown</option>
@@ -43,7 +43,7 @@
             <option value="Intermediate">Intermediate</option>
             <option value="Difficult">Difficult</option>
         </select>
-    </div>
+    </div>*@
 
     <div class="form-group">
         <label>Search Start Date</label>
@@ -78,7 +78,7 @@
                         <th>End Date</th>
                         <th>Issue Type</th>
                         <th>Status</th>
-                        <th>Complexity</th>
+                        @*<th>Complexity</th>*@
                         <th>Estimated Time</th>
                         <th>Actual Time</th>
                         <th></th>
@@ -90,42 +90,43 @@
                     {
                         <tr>
                             <td>@eachTicket.TicketID</td>
+                            <td>@eachTicket.StaffID</td>
                             <td>@eachTicket.Note</td>
                             <td>@eachTicket.StartDate.ToShortDateString()</td>
                             <td>@eachTicket.EndDate.ToShortDateString()</td>
                             <td>@eachTicket.IssueID</td>
 
 
-                            @foreach (Detail eachDetail in eachTicket.Detail)
+                           @foreach (Detail eachDetail in Model.DetailList)
                             {
-                            <tr>
-                                <td>@eachDetail.Status</td>
-                                <td>@eachDetail.Complexity</td>
-                                <td>@eachDetail.EstimatedTime</td>
-                                <td>@eachDetail.ActualTime</td>
-                                <td>
-                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditDTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
-                                        Edit
-                                    </a>
-                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
-                                        Delete
-                                    </a>
-                                </td>
+                        <tr>
+                            <td>@eachDetail.Status</td>
+                            @*<td>@eachDetail.Complexity</td>*@
+                            <td>@eachDetail.EstimatedTime</td>
+                            <td>@eachDetail.ActualTime</td>
+                            <td>
+                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditDTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
+                                    Edit
+                                </a>
+                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                    Delete
+                                </a>
+                            </td>
 
                             </tr>
-                        }
+                            }
 
 
-                            </tr>
+                        </tr>
                         }
                 </tbody>
             </table>
         }
     }
-
+            <a class="btn btn-primary" asp-action="CreateTicket" asp-controller="Ticket">
+                Create New Ticket
+            </a>
 }
 
-<a class="btn btn-primary" asp-action="CreateTicket" asp-controller="Ticket">
-    Create New Ticket
-</a>
+
 
