@@ -18,15 +18,15 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
         
-        public IActionResult ListAllStaff()
-        {
-            List<Staff> staffList
-                  = database.Staffs
-                  .Include(a => a.ApplicationUser)
-                  .ToList<Staff>();
+        //public IActionResult ListAllStaff()
+        //{
+        //    List<Staff> staffList
+        //          = database.Staffs
+        //          .Include(a => a.ApplicationUser)
+        //          .ToList<Staff>();
 
-            return View(staffList);
-        }
+        //    return View(staffList);
+        //}
 
     }
 }

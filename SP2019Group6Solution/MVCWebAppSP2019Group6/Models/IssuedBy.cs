@@ -13,13 +13,7 @@ namespace MVCWebAppSP2019Group6.Models
 
         public int IssuedByID { get; set; }
 
-        public int StaffID { get; set; }
-
         public int TicketID { get; set; }
-
-        [ForeignKey("StaffID")]
-
-        public Staff Staff { get; set; }
 
         [ForeignKey("TicketID")]
 

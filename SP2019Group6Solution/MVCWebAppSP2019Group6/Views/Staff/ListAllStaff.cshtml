@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Staff>
+﻿@*@model IEnumerable<Staff>
     @{
     ViewData["Title"] = "ListAllStaff";
     }
@@ -24,25 +24,25 @@
                     <td></td>
                     @*
                 <td>@eachStaff.ApplicationUser.FirstName</td>
-                <td>@eachStaff.ApplicationUser.LastName</td>*@
-                    <td>@eachStaff.StaffRole</td>
-                    @*
-                <td>@eachStaff.ApplicationUser.PhoneNumber</td>
-                <td>@eachStaff.ApplicationUser.Email</td>*@
+                <td>@eachStaff.ApplicationUser.LastName</td>
+<td>@eachStaff.StaffRole</td>*@
+@*
+    <td>@eachStaff.ApplicationUser.PhoneNumber</td>
+    <td>@eachStaff.ApplicationUser.Email</td>*@
 
-                    @*foreach (ApplicationUser eachApplicationUser in eachStaff.ApplicationUser)
-                    {
-                        <tr>
-                            <td>@eachStaff.ApplicationUser.FirstName</td>
-                            <td>@eachStaff.ApplicationUser.LastName</td>
-                            <td>@eachStaff.ApplicationUser.PhoneNumber</td>
-                            <td>@eachStaff.ApplicationUser.Email</td>
-                    
-                        </tr>
-                    }*@
+@*foreach (ApplicationUser eachApplicationUser in eachStaff.ApplicationUser)
+    {
+        <tr>
+            <td>@eachStaff.ApplicationUser.FirstName</td>
+            <td>@eachStaff.ApplicationUser.LastName</td>
+            <td>@eachStaff.ApplicationUser.PhoneNumber</td>
+            <td>@eachStaff.ApplicationUser.Email</td>
 
-                    </tr>
+        </tr>
+    }*@
+
+@*</tr>
                 }
 
         </tbody>
-    </table>
+    </table>*@

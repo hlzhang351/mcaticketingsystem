@@ -51,38 +51,7 @@ namespace MVCWebAppSP2019Group6.Data
             }
 
 
-            if (!database.Staffs.Any())
-            {
-                Staff staff
-                    = new Staff
-                    {
-                        StaffRole = "Mentor"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-
-                        StaffRole = "Recruiter"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-                        StaffRole = "Recruiter"
-                    };
-                database.Staffs.Add(staff);
-
-                staff
-                    = new Staff
-                    {
-                        StaffRole = "Mentor"
-                    };
-                database.Staffs.Add(staff);
-                database.SaveChanges();
-            }
+            
 
             if (!database.Tickets.Any())
             {
@@ -92,7 +61,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
-                        StaffID = 1,
                         IssueType = "1"
                     };
                 database.Tickets.Add(ticket);
@@ -103,7 +71,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 2, 17),
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
-                        StaffID = 2,
                         IssueType = "1"
                     };
                 database.Tickets.Add(ticket);
@@ -114,7 +81,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 18),
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
-                        StaffID = 3,
                         IssueType = "2"
                     };
                 database.Tickets.Add(ticket);
@@ -125,7 +91,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
-                        StaffID = 4,
                         IssueType = "2"
                     };
                 database.Tickets.Add(ticket);
@@ -136,7 +101,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2018, 12, 4),
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
-                        StaffID = 2,
                         IssueType = "2"
                     };
                 database.Tickets.Add(ticket);
@@ -147,7 +111,6 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
-                        StaffID = 4,
                         IssueType = "2"
                     };
                 database.Tickets.Add(ticket);
@@ -232,7 +195,6 @@ namespace MVCWebAppSP2019Group6.Data
 
                 IssuedBy issuedBy = new IssuedBy
                 {
-                    StaffID = 3,
                     TicketID = 3,
 
                 };
@@ -241,7 +203,6 @@ namespace MVCWebAppSP2019Group6.Data
 
                 issuedBy = new IssuedBy
                 {
-                    StaffID = 4,
                     TicketID = 2,
 
 
@@ -249,7 +210,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
-                    StaffID = 1,
                     TicketID = 1,
 
 
@@ -257,7 +217,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
-                    StaffID = 2,
                     TicketID = 2,
 
 
@@ -265,7 +224,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
-                    StaffID = 1,
                     TicketID = 5,
 
 
@@ -273,7 +231,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
-                    StaffID = 3,
                     TicketID = 4,
 
 
