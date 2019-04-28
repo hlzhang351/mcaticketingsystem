@@ -75,5 +75,7 @@ namespace MVCWebAppSP2019Group6
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
         }
+
     }
+    
 }

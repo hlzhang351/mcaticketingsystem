@@ -16,12 +16,18 @@ namespace MVCWebAppSP2019Group6.Data
             UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
 
+            string roleAdmin = "Admin";
             string roleIT = "IT";
             string roleStaff = "Staff";
 
+
             if (!database.Roles.Any())
             {
-                IdentityRole role = new IdentityRole(roleIT);
+               IdentityRole  role = new IdentityRole(roleAdmin);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
+                role = new IdentityRole(roleIT);
                 //database.Roles.Add(role); Don't do this
                 await roleManager.CreateAsync(role);
 
@@ -29,28 +35,33 @@ namespace MVCWebAppSP2019Group6.Data
                 //database.Roles.Add(role); Don't do this
                 await roleManager.CreateAsync(role);
 
-                database.SaveChanges();
+
+
             }
 
             if (!database.ApplicationUsers.Any())
             {
-                ApplicationUser applicationUser = new ApplicationUser("TestITFirstName", "TestITLastName", "MCAIT@gmail.com", "304-000-0001", "TestIT1");
+                ApplicationUser applicationUser = new ApplicationUser("TestAdminFirstName", "TestAdminLastName", "MCAAdmin@gmail.com", "304-000-0001", "TestAdmin1");
+                await userManager.CreateAsync(applicationUser);
+
+                await userManager.AddToRoleAsync(applicationUser, roleAdmin);
+
+                applicationUser = new ApplicationUser("TestITFirstName", "TestITLastName", "MCAIT@gmail.com", "304-000-0002", "TestIT1");
                 await userManager.CreateAsync(applicationUser);
 
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
-                applicationUser = new ApplicationUser("TestStaffFirstName", "TestStaffLastName", "MCAStaff@gmail.com", "304-000-0002", "TestStaff1");
+                applicationUser = new ApplicationUser("TestStaffFirstName", "TestStaffLastName", "MCAStaff@gmail.com", "304-000-0003", "TestStaff1");
                 await userManager.CreateAsync(applicationUser);
 
                 await userManager.AddToRoleAsync(applicationUser, roleStaff);
+
 
                 //database.ApplicationUsers.Add(applicationUser);
                 //database.SaveChanges();
 
 
             }
-
-
             
 
             if (!database.Tickets.Any())
@@ -61,7 +72,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
-                        IssueType = "1"
+                        IssueType = "Software"
                     };
                 database.Tickets.Add(ticket);
 
@@ -71,7 +82,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 2, 17),
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
-                        IssueType = "1"
+                        IssueType = "Software"
                     };
                 database.Tickets.Add(ticket);
 
@@ -81,7 +92,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 18),
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
-                        IssueType = "2"
+                        IssueType = "Hardware"
                     };
                 database.Tickets.Add(ticket);
 
@@ -91,7 +102,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
-                        IssueType = "2"
+                        IssueType = "Hardware"
                     };
                 database.Tickets.Add(ticket);
 
@@ -101,7 +112,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2018, 12, 4),
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
-                        IssueType = "2"
+                        IssueType = "Hardware"
                     };
                 database.Tickets.Add(ticket);
 
@@ -111,7 +122,7 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
-                        IssueType = "2"
+                        IssueType = "Hardware"
                     };
                 database.Tickets.Add(ticket);
 
@@ -125,67 +136,79 @@ namespace MVCWebAppSP2019Group6.Data
                 Detail detail
                     = new Detail
                     {
+                        DetailNote = "Finished",
                         Status = "Finished",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
-                        TicketID = 1
+                        TicketID = 1,
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
                 detail
                     = new Detail
                     {
+                        DetailNote = "Finished",
                         Status = "Finished",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
-                        TicketID = 2
+                        TicketID = 2,
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
                 detail
                     = new Detail
                     {
+                        DetailNote = "Took more time than needed",
                         Status = "In Progress",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
-                        TicketID = 3
+                        TicketID = 3,
+                        ITID = null
                     };
                 database.Details.Add(detail);
 
                 detail
                     = new Detail
                     {
-                            Status = "In Progress",
-                            Complexity = "Intermediate",
-                            ActualTime = new TimeSpan(01, 00, 00),
-                            EstimatedTime = new TimeSpan(00, 30, 00),
-                            TicketID = 4
-                        };
+                        DetailNote = "Took more time than needed",
+                        Status = "In Progress",
+                        Complexity = "Intermediate",
+                        ActualTime = new TimeSpan(01, 00, 00),
+                        EstimatedTime = new TimeSpan(00, 30, 00),
+                        TicketID = 4,
+                        ITID = null
+                    };
                 database.Details.Add(detail);
 
                 detail
                     = new Detail
                     {
+                        DetailNote = "Ordered part on Newegg",
                         Status = "Ordering Part",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(02, 00, 00),
-                        TicketID = 5
+                        TicketID = 5,
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
                 detail
                     = new Detail
                     {
-                            Status = "In Progress",
-                            Complexity = "Easy",
-                            ActualTime = new TimeSpan(01, 00, 00),
-                            EstimatedTime = new TimeSpan(02, 00, 00),
-                            TicketID = 6
-                        };
+                         DetailNote = "Taking less time than needed. Will finish soon.",
+                         Status = "In Progress",
+                         Complexity = "Easy",
+                         ActualTime = new TimeSpan(01, 00, 00),
+                         EstimatedTime = new TimeSpan(02, 00, 00),
+                         TicketID = 6,
+                         ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                    };
                 database.Details.Add(detail);
                 database.SaveChanges();
             }
@@ -196,6 +219,7 @@ namespace MVCWebAppSP2019Group6.Data
                 IssuedBy issuedBy = new IssuedBy
                 {
                     TicketID = 3,
+                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
 
                 };
 
@@ -204,35 +228,35 @@ namespace MVCWebAppSP2019Group6.Data
                 issuedBy = new IssuedBy
                 {
                     TicketID = 2,
-
+                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
 
                 };
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
                     TicketID = 1,
-
+                    UserID = null
 
                 };
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
                     TicketID = 2,
-
+                    UserID = null
 
                 };
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
                     TicketID = 5,
-
+                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
 
                 };
                 database.IssuedBys.Add(issuedBy);
                 issuedBy = new IssuedBy
                 {
                     TicketID = 4,
-
+                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
 
                 };
                 database.IssuedBys.Add(issuedBy);

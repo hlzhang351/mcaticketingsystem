@@ -21,22 +21,17 @@ namespace MVCWebAppSP2019Group6.Controllers
             database = dbContext;
         }
 
-        private void PopulateDropDownLists()
-        {
-            ViewData["Tickets"] =
-                new SelectList(database.Tickets, "TicketID");
-        }
 
         [HttpGet]
 
         public IActionResult CreateTicket()
         {
-            ViewData["Issues"] =
+            ViewData["Ticket"] =
                 new SelectList(database.Tickets);
             return View();
         }
         [HttpPost]
-        public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "StaffID")]Ticket ticket)
+        public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
         {
             database.Tickets.Add(ticket);
             database.SaveChanges();
@@ -139,7 +134,6 @@ namespace MVCWebAppSP2019Group6.Controllers
             Ticket ticket =
                 database.Tickets.Find(ticketID);
 
-            PopulateDropDownLists();
             return View(ticket);
         }
 
