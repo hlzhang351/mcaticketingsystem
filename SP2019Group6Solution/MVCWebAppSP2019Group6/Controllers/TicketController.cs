@@ -89,15 +89,15 @@ namespace MVCWebAppSP2019Group6.Controllers
             }
 
                  
-            //if (model.StartSearchDate.Value != null)
-            //{
-                //ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date).ToList();
-            //}
+            if (model.StartSearchDate.Value != null)
+            {
+                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date).ToList();
+            }
 
-            //if (model.EndSearchDate.Value != null)
-            //{
-            //    ticketList = ticketList.Where(d => d.EndDate.Value.Date >= model.EndSearchDate.Value.Date).ToList();
-            //}
+            if (model.EndSearchDate.Value != null)
+            {
+                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date).ToList();
+            }
 
             //if(model.Status != null)
             //{
