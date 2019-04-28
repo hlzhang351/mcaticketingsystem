@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Identity;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -18,9 +19,9 @@ namespace MVCWebAppSP2019Group6.Models
         public DateTime StartDate { get; set; }
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
-        /*public string UserID { get; set; }
-        [ForeignKey("UserID")]
-        public ApplicationUser ApplicationUser { get; set; }*/
+        [Required]
+        public string UserID { get; set; }
+        public ApplicationUser ApplicationUser { get; set; }
         public List<Detail> DetailList { get; set; }
 
 

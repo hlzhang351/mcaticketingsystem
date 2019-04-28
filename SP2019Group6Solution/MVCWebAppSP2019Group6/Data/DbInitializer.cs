@@ -71,7 +71,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
                         IssueType = "Software",
-                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
+                        UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -82,7 +82,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
                         IssueType = "Software",
-                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
+                        UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -93,7 +93,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
                         IssueType = "Hardware",
-                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
+                        UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -104,7 +104,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
                         IssueType = "Hardware",
-                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
+                        UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -115,7 +115,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
                         IssueType = "Hardware",
-                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
+                        UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -126,7 +126,7 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
                         IssueType = "Hardware",
-                        //UserID = null
+                        UserID = null
                     };
                 database.Tickets.Add(ticket);
 
@@ -145,7 +145,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 1,
-                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -157,7 +157,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 2,
-                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -169,7 +169,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 3,
-                        //ITID = null
+                        ITID = null
                     };
                 database.Details.Add(detail);
 
@@ -181,7 +181,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 4,
-                        //ITID = null
+                        ITID = null
                     };
                 database.Details.Add(detail);
 
@@ -193,7 +193,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(02, 00, 00),
                         TicketID = 5,
-                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -205,7 +205,7 @@ namespace MVCWebAppSP2019Group6.Data
                          ActualTime = new TimeSpan(01, 00, 00),
                          EstimatedTime = new TimeSpan(02, 00, 00),
                          TicketID = 6,
-                         //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                         ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
                 database.SaveChanges();

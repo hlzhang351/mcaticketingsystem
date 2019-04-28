@@ -9,5 +9,6 @@ namespace MVCWebAppSP2019Group6.Models
     public class IT : ApplicationUser
     {
         public string ITID { get; set; }
+
     }
 }
