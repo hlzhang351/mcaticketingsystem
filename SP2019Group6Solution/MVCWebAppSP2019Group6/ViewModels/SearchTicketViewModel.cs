@@ -19,6 +19,5 @@ namespace MVCWebAppSP2019Group6.ViewModels
         public string Complexity { get; set; }
         public List<Ticket> TicketList { get; set; }
 
-
     }
 }

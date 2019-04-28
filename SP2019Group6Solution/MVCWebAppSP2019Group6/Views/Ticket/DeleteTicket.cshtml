@@ -1,0 +1,15 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = "DeleteTicket";
+}
+
+<h1>Delete Ticket</h1>
+
+<form asp-action="DeleteTicket" method="post">
+    <div>
+        <h4>Please confirm delete ticket?</h4>
+    </div>
+    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket">
+        Delete
+    </a>
+</form>

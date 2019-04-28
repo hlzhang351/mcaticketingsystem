@@ -195,32 +195,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                         onDelete: ReferentialAction.Restrict);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "IssuedBys",
-                columns: table => new
-                {
-                    IssuedByID = table.Column<int>(nullable: false)
-                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    TicketID = table.Column<int>(nullable: false),
-                    UserID = table.Column<string>(nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_IssuedBys", x => x.IssuedByID);
-                    table.ForeignKey(
-                        name: "FK_IssuedBys_Tickets_TicketID",
-                        column: x => x.TicketID,
-                        principalTable: "Tickets",
-                        principalColumn: "TicketID",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_IssuedBys_AspNetUsers_UserID",
-                        column: x => x.UserID,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 table: "AspNetRoleClaims",
@@ -264,16 +238,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                 name: "IX_Details_TicketID",
                 table: "Details",
                 column: "TicketID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_IssuedBys_TicketID",
-                table: "IssuedBys",
-                column: "TicketID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_IssuedBys_UserID",
-                table: "IssuedBys",
-                column: "UserID");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -297,16 +261,13 @@ namespace MVCWebAppSP2019Group6.Migrations
                 name: "Details");
 
             migrationBuilder.DropTable(
-                name: "IssuedBys");
-
-            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "Tickets");
+                name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "AspNetUsers");
+                name: "Tickets");
         }
     }
 }

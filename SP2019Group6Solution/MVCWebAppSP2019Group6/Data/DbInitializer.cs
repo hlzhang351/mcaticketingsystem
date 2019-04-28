@@ -35,8 +35,6 @@ namespace MVCWebAppSP2019Group6.Data
                 //database.Roles.Add(role); Don't do this
                 await roleManager.CreateAsync(role);
 
-
-
             }
 
             if (!database.ApplicationUsers.Any())
@@ -72,7 +70,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
-                        IssueType = "Software"
+                        IssueType = "Software",
+                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -82,7 +81,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 2, 17),
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
-                        IssueType = "Software"
+                        IssueType = "Software",
+                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -92,7 +92,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 1, 18),
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
-                        IssueType = "Hardware"
+                        IssueType = "Hardware",
+                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -102,7 +103,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
-                        IssueType = "Hardware"
+                        IssueType = "Hardware",
+                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -112,7 +114,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2018, 12, 4),
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
-                        IssueType = "Hardware"
+                        IssueType = "Hardware",
+                        //UserID = "333f1c1b-5467-4ba5-a814-52fc09bb8c5b"
                     };
                 database.Tickets.Add(ticket);
 
@@ -122,7 +125,8 @@ namespace MVCWebAppSP2019Group6.Data
                         StartDate = new DateTime(2019, 3, 1),
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
-                        IssueType = "Hardware"
+                        IssueType = "Hardware",
+                        //UserID = null
                     };
                 database.Tickets.Add(ticket);
 
@@ -207,55 +211,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.SaveChanges();
             }
 
-            if (!database.IssuedBys.Any())
-            {
-
-                IssuedBy issuedBy = new IssuedBy
-                {
-                    TicketID = 3,
-                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
-
-                };
-
-                database.IssuedBys.Add(issuedBy);
-
-                issuedBy = new IssuedBy
-                {
-                    TicketID = 2,
-                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
-
-                };
-                database.IssuedBys.Add(issuedBy);
-                issuedBy = new IssuedBy
-                {
-                    TicketID = 1,
-                    UserID = null
-
-                };
-                database.IssuedBys.Add(issuedBy);
-                issuedBy = new IssuedBy
-                {
-                    TicketID = 2,
-                    UserID = null
-
-                };
-                database.IssuedBys.Add(issuedBy);
-                issuedBy = new IssuedBy
-                {
-                    TicketID = 5,
-                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
-
-                };
-                database.IssuedBys.Add(issuedBy);
-                issuedBy = new IssuedBy
-                {
-                    TicketID = 4,
-                    UserID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
-
-                };
-                database.IssuedBys.Add(issuedBy);
-                database.SaveChanges();
-            }
 
 
             //everyone does initializer for their assigned class

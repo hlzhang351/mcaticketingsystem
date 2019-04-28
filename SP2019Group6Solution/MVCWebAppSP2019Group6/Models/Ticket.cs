@@ -16,11 +16,13 @@ namespace MVCWebAppSP2019Group6.Models
         public string Note { get; set; }
         [DataType(DataType.Date)]
         public DateTime StartDate { get; set; }
-        [Required(ErrorMessage = "Need to select a start date")]
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
-        [Required(ErrorMessage = "Need to select a end date")]
+        /*public string UserID { get; set; }
+        [ForeignKey("UserID")]
+        public ApplicationUser ApplicationUser { get; set; }*/
         public List<Detail> DetailList { get; set; }
-        public List<IssuedBy> StaffThatIssueList { get; set; }
+
+
     }
 }

@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190428154304_Migrations")]
+    [Migration("20190428183953_Migrations")]
     partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.3-servicing-35854")
+                .HasAnnotation("ProductVersion", "2.2.1-servicing-10028")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -42,25 +42,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasIndex("TicketID");
 
                     b.ToTable("Details");
-                });
-
-            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IssuedBy", b =>
-                {
-                    b.Property<int>("IssuedByID")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("TicketID");
-
-                    b.Property<string>("UserID");
-
-                    b.HasKey("IssuedByID");
-
-                    b.HasIndex("TicketID");
-
-                    b.HasIndex("UserID");
-
-                    b.ToTable("IssuedBys");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
@@ -270,18 +251,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .WithMany("DetailList")
                         .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
-                });
-
-            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IssuedBy", b =>
-                {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
-                        .WithMany("StaffThatIssueList")
-                        .HasForeignKey("TicketID")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany()
-                        .HasForeignKey("UserID");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

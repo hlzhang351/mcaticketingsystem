@@ -13,6 +13,7 @@
             <th>End Date</th>
             <th>Notes</th>
             <th>Issue Type</th>
+            @*<th>IT Assigned</th>*@
             <th>Status</th>
             <th>Complexity</th>
             <th>Estimated Time</th>
@@ -33,12 +34,21 @@
 
             @foreach (Detail eachDetail in eachTicket.DetailList)
             {
-                
+                @*<td>@eachDetail.ITID</td>*@
                 <td>@eachDetail.Status</td>
                 <td>@eachDetail.Complexity</td>
                 <td>@eachDetail.EstimatedTime</td>
                 <td>@eachDetail.ActualTime</td>
+
             }
+            <td>
+                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-id="@eachTicket.TicketID">
+                    Delete
+                </a>
+                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-id="@eachTicket.TicketID">
+                    Edit
+                </a>
+            </td>
         </tr>
          }
     </tbody>
