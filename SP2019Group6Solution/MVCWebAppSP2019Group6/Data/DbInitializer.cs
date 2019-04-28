@@ -136,7 +136,6 @@ namespace MVCWebAppSP2019Group6.Data
                 Detail detail
                     = new Detail
                     {
-                        DetailNote = "Finished",
                         Status = "Finished",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(00, 30, 00),
@@ -149,7 +148,6 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                        DetailNote = "Finished",
                         Status = "Finished",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(00, 30, 00),
@@ -162,7 +160,6 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                        DetailNote = "Took more time than needed",
                         Status = "In Progress",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(01, 00, 00),
@@ -175,7 +172,6 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                        DetailNote = "Took more time than needed",
                         Status = "In Progress",
                         Complexity = "Intermediate",
                         ActualTime = new TimeSpan(01, 00, 00),
@@ -188,7 +184,6 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                        DetailNote = "Ordered part on Newegg",
                         Status = "Ordering Part",
                         Complexity = "Easy",
                         ActualTime = new TimeSpan(01, 00, 00),
@@ -201,7 +196,6 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                         DetailNote = "Taking less time than needed. Will finish soon.",
                          Status = "In Progress",
                          Complexity = "Easy",
                          ActualTime = new TimeSpan(01, 00, 00),

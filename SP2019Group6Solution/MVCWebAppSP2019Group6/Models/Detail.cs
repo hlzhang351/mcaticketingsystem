@@ -11,7 +11,6 @@ namespace MVCWebAppSP2019Group6.Models
     {
         [Key]
         public int DetailID { get; set; }
-        public string DetailNote { get; set; }
         public string Status { get; set; }
         public string Complexity { get; set; }
         public TimeSpan ActualTime { get; set; }
