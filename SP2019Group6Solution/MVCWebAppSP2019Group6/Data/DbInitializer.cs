@@ -141,7 +141,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 1,
-                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -153,7 +153,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 2,
-                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -165,7 +165,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 3,
-                        ITID = null
+                        //ITID = null
                     };
                 database.Details.Add(detail);
 
@@ -177,7 +177,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 4,
-                        ITID = null
+                        //ITID = null
                     };
                 database.Details.Add(detail);
 
@@ -189,7 +189,7 @@ namespace MVCWebAppSP2019Group6.Data
                         ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(02, 00, 00),
                         TicketID = 5,
-                        ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                        //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
 
@@ -201,7 +201,7 @@ namespace MVCWebAppSP2019Group6.Data
                          ActualTime = new TimeSpan(01, 00, 00),
                          EstimatedTime = new TimeSpan(02, 00, 00),
                          TicketID = 6,
-                         ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
+                         //ITID = "5f9d1f3a-c951-44c5-a347-8be6732a1232"
                     };
                 database.Details.Add(detail);
                 database.SaveChanges();

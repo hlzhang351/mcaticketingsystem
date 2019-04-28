@@ -43,8 +43,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                     AccessFailedCount = table.Column<int>(nullable: false),
                     Discriminator = table.Column<string>(nullable: false),
                     FirstName = table.Column<string>(nullable: true),
-                    LastName = table.Column<string>(nullable: true),
-                    ITID = table.Column<string>(nullable: true)
+                    LastName = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -179,23 +178,15 @@ namespace MVCWebAppSP2019Group6.Migrations
                 {
                     DetailID = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    DetailNote = table.Column<string>(nullable: true),
                     Status = table.Column<string>(nullable: true),
                     Complexity = table.Column<string>(nullable: true),
                     ActualTime = table.Column<TimeSpan>(nullable: false),
                     EstimatedTime = table.Column<TimeSpan>(nullable: false),
-                    TicketID = table.Column<int>(nullable: false),
-                    ITID = table.Column<string>(nullable: true)
+                    TicketID = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Details", x => x.DetailID);
-                    table.ForeignKey(
-                        name: "FK_Details_AspNetUsers_ITID",
-                        column: x => x.ITID,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Details_Tickets_TicketID",
                         column: x => x.TicketID,
@@ -270,11 +261,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Details_ITID",
-                table: "Details",
-                column: "ITID");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Details_TicketID",
                 table: "Details",
                 column: "TicketID");
@@ -288,6 +274,39 @@ namespace MVCWebAppSP2019Group6.Migrations
                 name: "IX_IssuedBys_UserID",
                 table: "IssuedBys",
                 column: "UserID");
+        }
+
+        protected override void Down(MigrationBuilder migrationBuilder)
+        {
+            migrationBuilder.DropTable(
+                name: "AspNetRoleClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserClaims");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserLogins");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserRoles");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUserTokens");
+
+            migrationBuilder.DropTable(
+                name: "Details");
+
+            migrationBuilder.DropTable(
+                name: "IssuedBys");
+
+            migrationBuilder.DropTable(
+                name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "Tickets");
+
+            migrationBuilder.DropTable(
+                name: "AspNetUsers");
         }
     }
 }
