@@ -115,22 +115,22 @@ namespace MVCWebAppSP2019Group6.Controllers
                 ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
             }
 
-            //if (model.Status != null)
-            //{
-            //    List<Ticket> newticketlist = null;
+            if (model.Status != null)
+            {
+                List<Ticket> newticketlist = null;
 
-            //    foreach (Ticket eachTicket in ticketList)
-            //    {
-            //        foreach (Detail eachDetail in eachTicket.DetailList)
-            //            if (eachDetail.Status == model.Status)
-            //            {
-            //                newticketlist.Add(eachTicket);
-            //            }
-            //    }
+                foreach (Ticket eachTicket in ticketList)
+                {
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Status == model.Status)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
+                }
 
-            //    ticketList = newticketlist;
+                //ticketList = newticketlist;
 
-            //}
+            }
 
             //if (model.Complexity != null)
             //{
