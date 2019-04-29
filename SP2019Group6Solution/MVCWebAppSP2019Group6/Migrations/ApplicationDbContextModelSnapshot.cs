@@ -263,7 +263,7 @@ namespace MVCWebAppSP2019Group6.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.IT", "IT")
-                        .WithMany()
+                        .WithMany("DetailList")
                         .HasForeignKey("ITID");
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")

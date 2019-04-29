@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190429040139_Migrations")]
+    [Migration("20190429135031_Migrations")]
     partial class Migrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -265,7 +265,7 @@ namespace MVCWebAppSP2019Group6.Migrations
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.IT", "IT")
-                        .WithMany()
+                        .WithMany("DetailList")
                         .HasForeignKey("ITID");
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")

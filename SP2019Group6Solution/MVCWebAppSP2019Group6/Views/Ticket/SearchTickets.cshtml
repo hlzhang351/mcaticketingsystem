@@ -31,7 +31,7 @@
         </select>
     </div>
 
-    @*<div class="form-group">
+    <div class="form-group">
             <label>Select Complexity</label>
             <select asp-for="Complexity" class="form-control">
                 <option value=null>Unknown</option>
@@ -39,7 +39,7 @@
                 <option value="Intermediate">Intermediate</option>
                 <option value="Difficult">Difficult</option>
             </select>
-        </div>*@
+        </div>
 
     <div class="form-group">
         <label>Search Start Date</label>
@@ -91,6 +91,14 @@
                         <td>@eachTicket.Note</td>
                         <td>@eachTicket.IssueType</td>
 
+                        <td>
+                            <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
+                                Edit
+                            </a>
+                            <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                Delete
+                            </a>
+                        </td>
 
                         @foreach (Detail eachDetail in eachTicket.DetailList)
                         {
@@ -99,7 +107,7 @@
                             <td>@eachDetail.EstimatedTime</td>
                             <td>@eachDetail.ActualTime</td>
                             <td>
-                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditDTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
+                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
                                     Edit
                                 </a>
                                 <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">

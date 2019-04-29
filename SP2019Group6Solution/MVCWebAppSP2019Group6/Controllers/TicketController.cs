@@ -52,29 +52,17 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(ticketList);
         }
 
-        /*[HttpGet]
-        public IActionResult DeleteTicket(int ticketID)
+        [HttpGet]
+        public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
         {
-            Ticket ticket = database.Tickets.Find(ticketID);
+            ticket = database.Tickets.Find(TicketID);
 
-            //database.Tickets.Remove(ticket);
-            //database.SaveChanges();
-
-            return View(ticket);
-        }
-        [HttpPost]
-        public IActionResult DeleteTicket(int? ticketID, string useless)
-        {
-            Ticket ticket = database.Tickets.Find(ticketID);
-            if (ticket == null)
-            {
-                return View(ticket);
-            }
             database.Tickets.Remove(ticket);
             database.SaveChanges();
 
             return RedirectToAction("ListTicketDetails");
-        }*/
+        }
+
         [HttpGet]
         public IActionResult SearchTickets()
         {
@@ -132,36 +120,35 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             }
 
-            //if (model.Complexity != null)
-            //{
-            //    List<Ticket> newticketlist = null;
+            if (model.Complexity != null)
+            {
+                List<Ticket> newticketlist = null;
 
-            //    foreach (Ticket eachTicket in ticketList)
-            //    {
-            //        foreach (Detail eachDetail in eachTicket.DetailList)
-            //            if (eachDetail.Complexity == model.Complexity)
-            //            {
-            //                newticketlist.Add(eachTicket);
-            //            }
-            //    }
+                foreach (Ticket eachTicket in ticketList)
+                {
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Complexity == model.Complexity)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
+                }
 
-            //}
+            }
             model.TicketList = ticketList.ToList<Ticket>();
 
             return View(model);
         }
         [HttpGet]
-        public IActionResult EditTicketDetails(int? ticketID)
+        public IActionResult EditTicketDetails(int? detailID, Detail detail)
         {
-            Ticket ticket =
-                database.Tickets.Find(ticketID);
+            detail =
+                database.Details.Find(detailID);
 
-            PopulateDropDownLists();
-            return View(ticket);
+            return View(detail);
         }
 
         [HttpPost]
-        public IActionResult EditTicketDetail([Bind("IssueType", "TicketID", "Note", "EndDate", "Status", "Complexity", "EstimatedTime", "ActualTime")]Ticket ticket)
+        public IActionResult EditTicketDetail(Ticket ticket)
         {
             database.Tickets.Update(ticket);
             database.SaveChanges();

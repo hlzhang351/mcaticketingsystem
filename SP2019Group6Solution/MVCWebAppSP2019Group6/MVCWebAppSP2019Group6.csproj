@@ -102,6 +102,8 @@
     <Compile Remove="Migrations\20190429035522_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190429035913_Migrations.cs" />
     <Compile Remove="Migrations\20190429035913_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429040139_Migrations.cs" />
+    <Compile Remove="Migrations\20190429040139_Migrations.Designer.cs" />
   </ItemGroup>
 
 
