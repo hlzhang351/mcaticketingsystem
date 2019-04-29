@@ -7,6 +7,17 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Views\Detail\**" />
+    <Compile Remove="Views\Issue\**" />
+    <Content Remove="Views\Detail\**" />
+    <Content Remove="Views\Issue\**" />
+    <EmbeddedResource Remove="Views\Detail\**" />
+    <EmbeddedResource Remove="Views\Issue\**" />
+    <None Remove="Views\Detail\**" />
+    <None Remove="Views\Issue\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.cs" />
     <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.Designer.cs" />
     <Compile Remove="Data\Migrations\20190409221903_Migrations.cs" />
@@ -103,8 +114,6 @@
 
   <ItemGroup>
     <Folder Include="Data\Migrations\" />
-    <Folder Include="Views\Detail\" />
-    <Folder Include="Views\Issue\" />
   </ItemGroup>
 
 </Project>

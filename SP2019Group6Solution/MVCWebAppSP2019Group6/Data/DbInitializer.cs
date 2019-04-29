@@ -141,6 +141,8 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 1
                     };
                 database.Details.Add(detail);
+                Ticket ticket = database.Tickets.Find(1);
+                ticket.DetailList.Add(detail);
 
                 detail
                     = new Detail
@@ -152,6 +154,8 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 2
                     };
                 database.Details.Add(detail);
+                ticket = database.Tickets.Find(2);
+                ticket.DetailList.Add(detail);
 
                 detail
                     = new Detail
@@ -163,6 +167,8 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 3
                     };
                 database.Details.Add(detail);
+                ticket = database.Tickets.Find(2);
+                ticket.DetailList.Add(detail);
 
                 detail
                     = new Detail
@@ -174,6 +180,8 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 4
                     };
                 database.Details.Add(detail);
+                ticket = database.Tickets.Find(4);
+                ticket.DetailList.Add(detail);
 
                 detail
                     = new Detail
@@ -185,6 +193,8 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 5
                     };
                 database.Details.Add(detail);
+                ticket = database.Tickets.Find(4);
+                ticket.DetailList.Add(detail);
 
                 detail
                     = new Detail
@@ -196,6 +206,8 @@ namespace MVCWebAppSP2019Group6.Data
                          TicketID = 6
                     };
                 database.Details.Add(detail);
+                ticket = database.Tickets.Find(5);
+                ticket.DetailList.Add(detail);
                 database.SaveChanges();
             }
 

@@ -23,8 +23,8 @@ namespace MVCWebAppSP2019Group6.Controllers
 
         private void PopulateDropDownLists()
         {
-            ViewData["TicketDetails"] =
-                new SelectList(database.Tickets,database.Details);
+            ViewData["TicketList"] =
+                new SelectList(database.Tickets,"TicketID");
         }
 
         [HttpGet]
@@ -52,7 +52,7 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(ticketList);
         }
 
-        [HttpGet]
+        /*[HttpGet]
         public IActionResult DeleteTicket(int ticketID)
         {
             Ticket ticket = database.Tickets.Find(ticketID);
@@ -74,11 +74,10 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.SaveChanges();
 
             return RedirectToAction("ListTicketDetails");
-        }
+        }*/
         [HttpGet]
         public IActionResult SearchTickets()
         {
-            ViewData["DetailList"] = new SelectList(database.Details, "S");
 
             SearchTicketViewModel model = new SearchTicketViewModel();
 
@@ -94,13 +93,13 @@ namespace MVCWebAppSP2019Group6.Controllers
             IQueryable<Ticket> ticketList =
                 database.Tickets.Include(d => d.DetailList);
 
-            if (model.TicketID != 0)
+            if (model.TicketID != null)
             {
 
                 ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
             }
 
-            if(model.IssueType != null)
+            if(model.IssueType != "null")
             {
                 ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
             }
