@@ -139,18 +139,18 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(model);
         }
         [HttpGet]
-        public IActionResult EditTicketDetails(int? detailID, Detail detail)
+        public IActionResult EditTicketDetails(int? ticketID, Detail detail)
         {
             detail =
-                database.Details.Find(detailID);
+                database.Details.Find(ticketID);
 
             return View(detail);
         }
 
         [HttpPost]
-        public IActionResult EditTicketDetail(Ticket ticket)
+        public IActionResult EditTicketDetails(Detail detail)
         {
-            database.Tickets.Update(ticket);
+            database.Details.Update(detail);
             database.SaveChanges();
 
             return RedirectToAction("ListTicketDetails");
