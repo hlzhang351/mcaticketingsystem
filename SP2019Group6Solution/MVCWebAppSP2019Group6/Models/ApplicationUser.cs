@@ -11,8 +11,7 @@ namespace MVCWebAppSP2019Group6.Models
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public List<Ticket> Tickets { get; set; }
-        public List<Detail> Details { get; set; }
+        public List<Ticket> TicketList { get; set; }
 
 
         public ApplicationUser(string firstname, string lastname, string email, string phone, string password)

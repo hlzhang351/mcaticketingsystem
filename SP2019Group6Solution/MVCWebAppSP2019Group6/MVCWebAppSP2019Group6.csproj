@@ -77,6 +77,20 @@
     <Compile Remove="Migrations\20190428221046_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190428232859_Migrations.cs" />
     <Compile Remove="Migrations\20190428232859_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190428233214_Migrations.cs" />
+    <Compile Remove="Migrations\20190428233214_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429002008_Migrations.cs" />
+    <Compile Remove="Migrations\20190429002008_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429032707_Migrations.cs" />
+    <Compile Remove="Migrations\20190429032707_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429034237_Migrations.cs" />
+    <Compile Remove="Migrations\20190429034237_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429034902_Migrations.cs" />
+    <Compile Remove="Migrations\20190429034902_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429035522_Migrations.cs" />
+    <Compile Remove="Migrations\20190429035522_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20190429035913_Migrations.cs" />
+    <Compile Remove="Migrations\20190429035913_Migrations.Designer.cs" />
   </ItemGroup>
 
 

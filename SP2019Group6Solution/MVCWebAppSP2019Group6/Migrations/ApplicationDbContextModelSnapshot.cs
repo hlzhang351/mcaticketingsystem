@@ -27,14 +27,11 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<TimeSpan>("ActualTime");
 
-                    b.Property<string>("ApplicationUserId");
-
                     b.Property<string>("Complexity");
 
                     b.Property<TimeSpan>("EstimatedTime");
 
-                    b.Property<string>("ITID")
-                        .IsRequired();
+                    b.Property<string>("ITID");
 
                     b.Property<string>("Status");
 
@@ -42,7 +39,7 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.HasKey("DetailID");
 
-                    b.HasIndex("ApplicationUserId");
+                    b.HasIndex("ITID");
 
                     b.HasIndex("TicketID");
 
@@ -55,8 +52,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("ApplicationUserId");
-
                     b.Property<DateTime>("EndDate");
 
                     b.Property<string>("IssueType");
@@ -66,12 +61,11 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<DateTime>("StartDate");
 
-                    b.Property<string>("UserID")
-                        .IsRequired();
+                    b.Property<string>("UserProfileId");
 
                     b.HasKey("TicketID");
 
-                    b.HasIndex("ApplicationUserId");
+                    b.HasIndex("UserProfileId");
 
                     b.ToTable("Tickets");
                 });
@@ -257,11 +251,20 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasDiscriminator().HasValue("ApplicationUser");
                 });
 
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IT", b =>
+                {
+                    b.HasBaseType("MVCWebAppSP2019Group6.Models.ApplicationUser");
+
+                    b.Property<string>("ITID");
+
+                    b.HasDiscriminator().HasValue("IT");
+                });
+
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany("Details")
-                        .HasForeignKey("ApplicationUserId");
+                    b.HasOne("MVCWebAppSP2019Group6.Models.IT", "IT")
+                        .WithMany()
+                        .HasForeignKey("ITID");
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany("DetailList")
@@ -271,9 +274,9 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany("Tickets")
-                        .HasForeignKey("ApplicationUserId");
+                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "UserProfile")
+                        .WithMany("TicketList")
+                        .HasForeignKey("UserProfileId");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

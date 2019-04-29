@@ -43,7 +43,8 @@ namespace MVCWebAppSP2019Group6.Migrations
                     AccessFailedCount = table.Column<int>(nullable: false),
                     Discriminator = table.Column<string>(nullable: false),
                     FirstName = table.Column<string>(nullable: true),
-                    LastName = table.Column<string>(nullable: true)
+                    LastName = table.Column<string>(nullable: true),
+                    ITID = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -166,15 +167,14 @@ namespace MVCWebAppSP2019Group6.Migrations
                     Note = table.Column<string>(nullable: false),
                     StartDate = table.Column<DateTime>(nullable: false),
                     EndDate = table.Column<DateTime>(nullable: false),
-                    UserID = table.Column<string>(nullable: false),
-                    ApplicationUserId = table.Column<string>(nullable: true)
+                    UserProfileId = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Tickets", x => x.TicketID);
                     table.ForeignKey(
-                        name: "FK_Tickets_AspNetUsers_ApplicationUserId",
-                        column: x => x.ApplicationUserId,
+                        name: "FK_Tickets_AspNetUsers_UserProfileId",
+                        column: x => x.UserProfileId,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -191,15 +191,14 @@ namespace MVCWebAppSP2019Group6.Migrations
                     ActualTime = table.Column<TimeSpan>(nullable: false),
                     EstimatedTime = table.Column<TimeSpan>(nullable: false),
                     TicketID = table.Column<int>(nullable: false),
-                    ITID = table.Column<string>(nullable: false),
-                    ApplicationUserId = table.Column<string>(nullable: true)
+                    ITID = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Details", x => x.DetailID);
                     table.ForeignKey(
-                        name: "FK_Details_AspNetUsers_ApplicationUserId",
-                        column: x => x.ApplicationUserId,
+                        name: "FK_Details_AspNetUsers_ITID",
+                        column: x => x.ITID,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -251,9 +250,9 @@ namespace MVCWebAppSP2019Group6.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Details_ApplicationUserId",
+                name: "IX_Details_ITID",
                 table: "Details",
-                column: "ApplicationUserId");
+                column: "ITID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Details_TicketID",
@@ -261,9 +260,9 @@ namespace MVCWebAppSP2019Group6.Migrations
                 column: "TicketID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Tickets_ApplicationUserId",
+                name: "IX_Tickets_UserProfileId",
                 table: "Tickets",
-                column: "ApplicationUserId");
+                column: "UserProfileId");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
