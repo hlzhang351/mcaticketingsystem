@@ -167,7 +167,7 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 3
                     };
                 database.Details.Add(detail);
-                ticket = database.Tickets.Find(2);
+                ticket = database.Tickets.Find(3);
                 ticket.DetailList.Add(detail);
 
                 detail
@@ -193,7 +193,7 @@ namespace MVCWebAppSP2019Group6.Data
                         TicketID = 5
                     };
                 database.Details.Add(detail);
-                ticket = database.Tickets.Find(4);
+                ticket = database.Tickets.Find(5);
                 ticket.DetailList.Add(detail);
 
                 detail
@@ -206,7 +206,7 @@ namespace MVCWebAppSP2019Group6.Data
                          TicketID = 6
                     };
                 database.Details.Add(detail);
-                ticket = database.Tickets.Find(5);
+                ticket = database.Tickets.Find(6);
                 ticket.DetailList.Add(detail);
                 database.SaveChanges();
             }
