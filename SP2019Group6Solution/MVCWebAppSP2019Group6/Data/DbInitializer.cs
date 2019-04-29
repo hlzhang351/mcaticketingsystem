@@ -213,12 +213,6 @@ namespace MVCWebAppSP2019Group6.Data
 
 
 
-            //everyone does initializer for their assigned class
-            //Nick -- Ticket
-            //Rachel -- Staff
-            //Helen -- Issue
-            //Grace -- IssuedBy
-
         }
 
     
