@@ -8,60 +8,73 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using MVCWebAppSP2019Group6.Data;
 using MVCWebAppSP2019Group6.Models;
+using MVCWebAppSP2019Group6.Models.TicketModel;
 using MVCWebAppSP2019Group6.ViewModels;
 
 namespace MVCWebAppSP2019Group6.Controllers
 {
     public class TicketController : Controller
     {
-        private ApplicationDbContext database;
+        //private ApplicationDbContext database;
 
-        public TicketController(ApplicationDbContext dbContext)
+
+        //public TicketController(ApplicationDbContext dbContext)
+        //{
+        //    database = dbContext;
+        //}
+
+        private ITicketRepo ticketRepoInterface;
+
+        public TicketController(ITicketRepo ticketRepoInterface)
         {
-            database = dbContext;
+            this.ticketRepoInterface = ticketRepoInterface;
+
+
         }
 
-        private void PopulateDropDownLists()
-        {
-            ViewData["TicketList"] =
-                new SelectList(database.Tickets,"TicketID");
-        }
+
+
+        //private void PopulateDropDownLists()
+        //{
+        //    ViewData["TicketList"] =
+        //        new SelectList(database.Tickets,"TicketID");
+        //}
 
         [HttpGet]
 
-        public IActionResult CreateTicket()
-        {
-            ViewData["Ticket"] =
-                new SelectList(database.Tickets);
-            return View();
-        }
+        //public IActionResult CreateTicket()
+        //{
+        //    ViewData["Ticket"] =
+        //        new SelectList(database.Tickets);
+        //    return View();
+        //}
         [HttpPost]
-        public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
-        {
-            database.Tickets.Add(ticket);
-            database.SaveChanges();
+        //public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
+        //{
+        //    database.Tickets.Add(ticket);
+        //    database.SaveChanges();
 
-            return RedirectToAction("SearchTickets");
-        }
+        //    return RedirectToAction("SearchTickets");
+        //}
         
         public IActionResult ListTicketDetails()
         {
-            List<Ticket> ticketList = database.Tickets
-                .Include(d => d.DetailList).ToList<Ticket>();
+            List<Ticket> ticketList
+                = ticketRepoInterface.ListTicketDetails();
 
             return View(ticketList);
         }
 
-        [HttpGet]
-        public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
-        {
-            ticket = database.Tickets.Find(TicketID);
+        //[HttpGet]
+        //public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
+        //{
+        //    ticket = database.Tickets.Find(TicketID);
 
-            database.Tickets.Remove(ticket);
-            database.SaveChanges();
+        //    database.Tickets.Remove(ticket);
+        //    database.SaveChanges();
 
-            return RedirectToAction("ListTicketDetails");
-        }
+        //    return RedirectToAction("ListTicketDetails");
+        //}
 
         [HttpGet]
         public IActionResult SearchTickets()
@@ -72,88 +85,88 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(model);
         }
 
-        [HttpPost]
-        public IActionResult SearchTickets
-     (SearchTicketViewModel model)
-        {
+     //   [HttpPost]
+     //   public IActionResult SearchTickets
+     //(SearchTicketViewModel model)
+     //   {
 
 
-            IQueryable<Ticket> ticketList =
-                database.Tickets.Include(d => d.DetailList);
+     //       IQueryable<Ticket> ticketList =
+     //           database.Tickets.Include(d => d.DetailList);
 
-            if (model.TicketID != null)
-            {
+     //       if (model.TicketID != null)
+     //       {
 
-                ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
-            }
+     //           ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
+     //       }
 
-            if(model.IssueType != "null")
-            {
-                ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
-            }
+     //       if(model.IssueType != "null")
+     //       {
+     //           ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
+     //       }
 
                  
-            if (model.StartSearchDate != null)
-            {
-                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
-            }
+     //       if (model.StartSearchDate != null)
+     //       {
+     //           ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
+     //       }
 
-            if (model.EndSearchDate != null)
-            {
-                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
-            }
+     //       if (model.EndSearchDate != null)
+     //       {
+     //           ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
+     //       }
 
-            if (model.Status != null)
-            {
-                List<Ticket> newticketlist = null;
+     //       if (model.Status != null)
+     //       {
+     //           List<Ticket> newticketlist = null;
 
-                foreach (Ticket eachTicket in ticketList)
-                {
-                    foreach (Detail eachDetail in eachTicket.DetailList)
-                        if (eachDetail.Status == model.Status)
-                        {
-                            newticketlist.Add(eachTicket);
-                        }
-                }
+     //           foreach (Ticket eachTicket in ticketList)
+     //           {
+     //               foreach (Detail eachDetail in eachTicket.DetailList)
+     //                   if (eachDetail.Status == model.Status)
+     //                   {
+     //                       newticketlist.Add(eachTicket);
+     //                   }
+     //           }
 
-                //ticketList = newticketlist;
+     //           //ticketList = newticketlist;
 
-            }
+     //       }
 
-            if (model.Complexity != null)
-            {
-                List<Ticket> newticketlist = null;
+     //       if (model.Complexity != null)
+     //       {
+     //           List<Ticket> newticketlist = null;
 
-                foreach (Ticket eachTicket in ticketList)
-                {
-                    foreach (Detail eachDetail in eachTicket.DetailList)
-                        if (eachDetail.Complexity == model.Complexity)
-                        {
-                            newticketlist.Add(eachTicket);
-                        }
-                }
+     //           foreach (Ticket eachTicket in ticketList)
+     //           {
+     //               foreach (Detail eachDetail in eachTicket.DetailList)
+     //                   if (eachDetail.Complexity == model.Complexity)
+     //                   {
+     //                       newticketlist.Add(eachTicket);
+     //                   }
+     //           }
 
-            }
-            model.TicketList = ticketList.ToList<Ticket>();
+     //       }
+     //       model.TicketList = ticketList.ToList<Ticket>();
 
-            return View(model);
-        }
-        [HttpGet]
-        public IActionResult EditTicketDetails(int? ticketID, Detail detail)
-        {
-            detail =
-                database.Details.Find(ticketID);
+     //       return View(model);
+     //   }
+     //   [HttpGet]
+     //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
+     //   {
+     //       detail =
+     //           database.Details.Find(ticketID);
 
-            return View(detail);
-        }
+     //       return View(detail);
+     //   }
 
-        [HttpPost]
-        public IActionResult EditTicketDetails(Detail detail)
-        {
-            database.Details.Update(detail);
-            database.SaveChanges();
+     //   [HttpPost]
+     //   public IActionResult EditTicketDetails(Detail detail)
+     //   {
+     //       database.Details.Update(detail);
+     //       database.SaveChanges();
 
-            return RedirectToAction("ListTicketDetails");
-        } 
+     //       return RedirectToAction("ListTicketDetails");
+     //   } 
     }
 } 

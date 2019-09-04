@@ -14,6 +14,7 @@ using MVCWebAppSP2019Group6.Data;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MVCWebAppSP2019Group6.Models;
+using MVCWebAppSP2019Group6.Models.TicketModel;
 
 namespace MVCWebAppSP2019Group6
 {
@@ -45,6 +46,8 @@ namespace MVCWebAppSP2019Group6
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
             services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+
+            services.AddTransient<ITicketRepo, TicketRepo>();
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
