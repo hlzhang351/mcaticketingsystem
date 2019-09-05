@@ -33,5 +33,15 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
 
             return ticketList;
         }
+
+        public List<Ticket> SearchTickets(int? ticketID)
+        {
+            List<Ticket> ticketList
+                = database.Tickets
+                .Include(d => d.DetailList)
+                .ToList<Ticket>();
+
+            return ticketList;
+        }
     }
 }

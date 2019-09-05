@@ -9,6 +9,6 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
     {
         List<Ticket> ListTicketDetails();
 
-
+        List<Ticket> SearchTickets(int? ticketID);
     }
 }

@@ -30,6 +30,34 @@ namespace UnitTestProjectGroup6
 
             IActionResult result =
                 ticketController.ListTicketDetails();
+
+            ViewResult viewResult
+                = Assert.IsType<ViewResult>(result);
+
+            List<Ticket> viewResultModel
+                = viewResult.Model as List<Ticket>;
+
+            int actualNumberOfTickets = viewResultModel.Count;
+            int expectedNumberOfTickets = mockTicketList.Count;
+
+            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
+
+            string expectedIssueType = "Software";
+            string actualIssueType = viewResultModel
+                .Find(m => m.TicketID == 1)
+                .IssueType;
+
+            Assert.Equal(expectedIssueType, actualIssueType);
+
+            expectedIssueType = "Hardware";
+            actualIssueType = viewResultModel
+                .Find(m => m.TicketID == 3)
+                .IssueType;
+
+            Assert.Equal(expectedIssueType, actualIssueType);
+
+            Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
+
         }
 
         private List<Ticket> PopulateTickets()
@@ -39,6 +67,7 @@ namespace UnitTestProjectGroup6
             Ticket ticket
                     = new Ticket
                     {
+                        TicketID = 1,
                         StartDate = new DateTime(2019, 1, 1),
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
@@ -49,6 +78,7 @@ namespace UnitTestProjectGroup6
             ticket
                 = new Ticket
                 {
+                    TicketID = 2,
                     StartDate = new DateTime(2019, 2, 17),
                     EndDate = new DateTime(2019, 2, 20),
                     Note = "Application is being wonky and laggy.",
@@ -59,6 +89,7 @@ namespace UnitTestProjectGroup6
             ticket
                 = new Ticket
                 {
+                    TicketID = 3,
                     StartDate = new DateTime(2019, 1, 18),
                     EndDate = new DateTime(2019, 2, 2),
                     Note = "Battery is not holding charge",
@@ -67,6 +98,43 @@ namespace UnitTestProjectGroup6
             ticketList.Add(ticket);
 
             return ticketList;
+        }
+
+        [Fact] //What helps application decide this a test
+        public void ShouldReturnViewSearchTickets()
+        {
+
+            Mock<ITicketRepo> mockTicketRepo =
+                new Mock<ITicketRepo>();
+
+            List<Ticket> mockTicketList =
+                PopulateTickets();
+
+            int? ticketID = 2;
+
+            mockTicketRepo
+                .Setup(m => m.SearchTickets(It.IsAny<Int32?>()))
+                .Returns(mockTicketList.FindAll(t => t.TicketID == ticketID));
+
+            TicketController ticketController
+                = new TicketController(mockTicketRepo.Object); //Constructing a TicketController object
+
+            IActionResult result =
+                ticketController.SearchTickets();
+
+            ViewResult viewResult
+                = Assert.IsType<ViewResult>(result);
+
+            List<Ticket> viewResultModel
+                = viewResult.Model as List<Ticket>; //Casting - telling .NET that this model is going to be a list of Ticket
+
+            int actualNumberOfTickets = viewResultModel.Count;
+            int expectedNumberOfTickets = mockTicketList.Count;
+
+            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
+
+            Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
+
         }
 
     }
