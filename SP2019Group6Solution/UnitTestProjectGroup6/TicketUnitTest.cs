@@ -42,19 +42,68 @@ namespace UnitTestProjectGroup6
 
             Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
 
-            string expectedIssueType = "Software";
-            string actualIssueType = viewResultModel
-                .Find(m => m.TicketID == 1)
-                .IssueType;
+            int expectedTicketID = 1;
+            int actualTicketID = viewResultModel
+                .Find(m => m.TicketID == 1).TicketID;
 
-            Assert.Equal(expectedIssueType, actualIssueType);
+            Assert.Equal(expectedTicketID, actualTicketID);
 
-            expectedIssueType = "Hardware";
-            actualIssueType = viewResultModel
-                .Find(m => m.TicketID == 3)
-                .IssueType;
+            expectedTicketID = 2;
+            actualTicketID = viewResultModel
+                .Find(m => m.TicketID == 2).TicketID;
 
-            Assert.Equal(expectedIssueType, actualIssueType);
+            Assert.Equal(expectedTicketID, actualTicketID);
+
+            Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
+
+        }
+
+       
+
+        [Fact] //What helps application decide this a test
+        public void ShouldReturnViewSearchTickets()
+        {
+
+            Mock<ITicketRepo> mockTicketRepo =
+                new Mock<ITicketRepo>();
+
+            List<Ticket> mockTicketList =
+                PopulateTickets();
+
+            int? ticketID = 2;
+
+            mockTicketRepo
+                .Setup(m => m.SearchTickets(It.IsAny<Int32?>()))
+                .Returns(mockTicketList.FindAll(t => t.TicketID == ticketID));
+
+            TicketController ticketController
+                = new TicketController(mockTicketRepo.Object); //Constructing a TicketController object
+
+            IActionResult result =
+                    ticketController.ListTicketDetails();
+
+            ViewResult viewResult
+                = Assert.IsType<ViewResult>(result);
+
+            List<Ticket> viewResultModel
+                = viewResult.Model as List<Ticket>; //Casting - telling .NET that this model is going to be a list of Ticket
+
+            int actualNumberOfTickets = viewResultModel.Count;
+            int expectedNumberOfTickets = mockTicketList.Count;
+
+            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
+
+            int expectedTicketID = 1;
+            int actualTicketID = viewResultModel
+                .Find(m => m.TicketID == 1).TicketID;
+
+            Assert.Equal(expectedTicketID, actualTicketID);
+
+            expectedTicketID = 2;
+            actualTicketID = viewResultModel
+                .Find(m => m.TicketID == 2).TicketID;
+
+            Assert.Equal(expectedTicketID, actualTicketID);
 
             Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
 
@@ -98,43 +147,6 @@ namespace UnitTestProjectGroup6
             ticketList.Add(ticket);
 
             return ticketList;
-        }
-
-        [Fact] //What helps application decide this a test
-        public void ShouldReturnViewSearchTickets()
-        {
-
-            Mock<ITicketRepo> mockTicketRepo =
-                new Mock<ITicketRepo>();
-
-            List<Ticket> mockTicketList =
-                PopulateTickets();
-
-            int? ticketID = 2;
-
-            mockTicketRepo
-                .Setup(m => m.SearchTickets(It.IsAny<Int32?>()))
-                .Returns(mockTicketList.FindAll(t => t.TicketID == ticketID));
-
-            TicketController ticketController
-                = new TicketController(mockTicketRepo.Object); //Constructing a TicketController object
-
-            IActionResult result =
-                ticketController.SearchTickets();
-
-            ViewResult viewResult
-                = Assert.IsType<ViewResult>(result);
-
-            List<Ticket> viewResultModel
-                = viewResult.Model as List<Ticket>; //Casting - telling .NET that this model is going to be a list of Ticket
-
-            int actualNumberOfTickets = viewResultModel.Count;
-            int expectedNumberOfTickets = mockTicketList.Count;
-
-            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
-
-            Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
-
         }
 
     }

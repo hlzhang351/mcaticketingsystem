@@ -40,7 +40,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         //        new SelectList(database.Tickets,"TicketID");
         //}
 
-        [HttpGet]
+        //[HttpGet]
 
         //public IActionResult CreateTicket()
         //{
@@ -48,7 +48,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         //        new SelectList(database.Tickets);
         //    return View();
         //}
-        [HttpPost]
+        //[HttpPost]
         //public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
         //{
         //    database.Tickets.Add(ticket);
@@ -85,72 +85,72 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(model);
         }
 
-     //   [HttpPost]
-     //   public IActionResult SearchTickets
-     //(SearchTicketViewModel model)
-     //   {
+        /*[HttpPost]
+        public IActionResult SearchTickets
+     (SearchTicketViewModel model)
+        {
 
 
-     //       IQueryable<Ticket> ticketList =
-     //           database.Tickets.Include(d => d.DetailList);
+            IQueryable<Ticket> ticketList =
+                database.Tickets.Include(d => d.DetailList);
 
-     //       if (model.TicketID != null)
-     //       {
+            if (model.TicketID != null)
+            {
 
-     //           ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
-     //       }
+                ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
+            }
 
-     //       if(model.IssueType != "null")
-     //       {
-     //           ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
-     //       }
+            if(model.IssueType != "null")
+            {
+                ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
+            }
 
                  
-     //       if (model.StartSearchDate != null)
-     //       {
-     //           ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
-     //       }
+            if (model.StartSearchDate != null)
+            {
+                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
+            }
 
-     //       if (model.EndSearchDate != null)
-     //       {
-     //           ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
-     //       }
+            if (model.EndSearchDate != null)
+            {
+                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
+            }
 
-     //       if (model.Status != null)
-     //       {
-     //           List<Ticket> newticketlist = null;
+            if (model.Status != null)
+            {
+                List<Ticket> newticketlist = null;
 
-     //           foreach (Ticket eachTicket in ticketList)
-     //           {
-     //               foreach (Detail eachDetail in eachTicket.DetailList)
-     //                   if (eachDetail.Status == model.Status)
-     //                   {
-     //                       newticketlist.Add(eachTicket);
-     //                   }
-     //           }
+                foreach (Ticket eachTicket in ticketList)
+                {
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Status == model.Status)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
+                }
 
-     //           //ticketList = newticketlist;
+                ticketList = newticketlist;
 
-     //       }
+            }
 
-     //       if (model.Complexity != null)
-     //       {
-     //           List<Ticket> newticketlist = null;
+            if (model.Complexity != null)
+            {
+                List<Ticket> newticketlist = null;
 
-     //           foreach (Ticket eachTicket in ticketList)
-     //           {
-     //               foreach (Detail eachDetail in eachTicket.DetailList)
-     //                   if (eachDetail.Complexity == model.Complexity)
-     //                   {
-     //                       newticketlist.Add(eachTicket);
-     //                   }
-     //           }
+                foreach (Ticket eachTicket in ticketList)
+                {
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Complexity == model.Complexity)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
+                }
 
-     //       }
-     //       model.TicketList = ticketList.ToList<Ticket>();
+            }
+            model.TicketList = ticketList.ToList<Ticket>();
 
-     //       return View(model);
-     //   }
+            return View(model);
+        }*/
      //   [HttpGet]
      //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
      //   {
@@ -167,6 +167,13 @@ namespace MVCWebAppSP2019Group6.Controllers
      //       database.SaveChanges();
 
      //       return RedirectToAction("ListTicketDetails");
-     //   } 
+     //   }
+     
+        public IActionResult SearchTickets(int? ticketID)
+        {
+            List<Ticket> ticketList = ticketRepoInterface.SearchTickets(ticketID);
+
+            return View(ticketList);
+        }
     }
 } 
