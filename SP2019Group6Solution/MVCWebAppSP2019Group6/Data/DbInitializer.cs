@@ -15,7 +15,7 @@ namespace MVCWebAppSP2019Group6.Data
             ApplicationDbContext database = services.GetRequiredService<ApplicationDbContext>();
             UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-
+           
             string roleAdmin = "Admin";
             string roleIT = "IT";
             string roleStaff = "Staff";
