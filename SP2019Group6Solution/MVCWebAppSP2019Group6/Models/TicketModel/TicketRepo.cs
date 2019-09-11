@@ -23,6 +23,26 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
 
 
         //}
+        public Task AddTicket(Ticket ticket)
+        {
+            database.Tickets.AddAsync(ticket);
+            return database.SaveChangesAsync();
+        }
+
+        public Task EditTicket(Ticket ticket)
+        {
+            database.Tickets.Update(ticket);
+            return database.SaveChangesAsync();
+        }
+
+        public Task DeleteTicket(int ticketID)
+        {
+            //Why not?
+            //database.Crops.FindAsync(cropID);
+            Ticket ticket = database.Tickets.Find(ticketID);//will complain if use FindAsync
+            database.Tickets.Remove(ticket);
+            return database.SaveChangesAsync();
+        }
 
         public List<Ticket> ListTicketDetails()
         {
@@ -38,6 +58,7 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
         {
             List<Ticket> ticketList
                 = database.Tickets
+                .Where(t => t.TicketID == ticketID)
                 .Include(d => d.DetailList)
                 .ToList<Ticket>();
 

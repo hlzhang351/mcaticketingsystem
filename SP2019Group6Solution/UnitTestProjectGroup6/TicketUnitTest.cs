@@ -5,12 +5,46 @@ using MVCWebAppSP2019Group6.Models;
 using MVCWebAppSP2019Group6.Models.TicketModel;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using Xunit;
 
 namespace UnitTestProjectGroup6
 {
     public class TicketUnitTest
     {
+        [Fact]
+        public void ShouldAddATicket()
+        {
+            //1.Arrange
+            Mock<ITicketRepo> mockTicketRepo = new Mock<ITicketRepo>();
+
+            Ticket ticket
+                    = new Ticket
+                    {
+                        TicketID = 1,
+                        StartDate = new DateTime(2019, 1, 1),
+                        EndDate = new DateTime(2019, 1, 2),
+                        Note = "Computer is slow after installing McAfee software.",
+                        IssueType = "Software"
+                    };
+
+            Ticket addedTicket = null;
+
+            mockTicketRepo.Setup(m => m.AddTicket(It.IsAny<Ticket>()))
+                .Returns(Task.CompletedTask)
+                .Callback<Ticket>(m => addedTicket = m);
+
+            //2. Act
+            TicketController ticketController
+                = new TicketController(mockTicketRepo.Object);
+
+            var result = ticketController.AddTicket(ticket);
+            Ticket expectedTicket = ticket;
+            //3. Assert
+            Assert.Equal(expectedTicket.TicketID, addedTicket.TicketID);
+            Assert.Equal(expectedTicket, addedTicket);
+        }
+
         [Fact]
         public void ShouldReturnViewListAllTickets()
         {

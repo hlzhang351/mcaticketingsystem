@@ -151,24 +151,38 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(model);
         }*/
-     //   [HttpGet]
-     //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
-     //   {
-     //       detail =
-     //           database.Details.Find(ticketID);
 
-     //       return View(detail);
-     //   }
+        [HttpGet]
+        public IActionResult AddTicket()
+        {
+            return View();
+        }
 
-     //   [HttpPost]
-     //   public IActionResult EditTicketDetails(Detail detail)
-     //   {
-     //       database.Details.Update(detail);
-     //       database.SaveChanges();
+        [HttpPost]
+        public async Task<ActionResult> AddTicket(Ticket ticket)
+        {
+            await ticketRepoInterface.AddTicket(ticket); //await = async method
 
-     //       return RedirectToAction("ListTicketDetails");
-     //   }
-     
+            return RedirectToAction("ListTicketDetails");
+        }
+        //   [HttpGet]
+        //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
+        //   {
+        //       detail =
+        //           database.Details.Find(ticketID);
+
+        //       return View(detail);
+        //   }
+
+        //   [HttpPost]
+        //   public IActionResult EditTicketDetails(Detail detail)
+        //   {
+        //       database.Details.Update(detail);
+        //       database.SaveChanges();
+
+        //       return RedirectToAction("ListTicketDetails");
+        //   }
+
         public IActionResult SearchTickets(int? ticketID)
         {
             List<Ticket> ticketList = ticketRepoInterface.SearchTickets(ticketID);
