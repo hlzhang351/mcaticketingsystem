@@ -114,7 +114,7 @@ namespace UnitTestProjectGroup6
                 = new TicketController(mockTicketRepo.Object); //Constructing a TicketController object
 
             IActionResult result =
-                    ticketController.ListTicketDetails();
+                    ticketController.SearchTickets(ticketID);
 
             ViewResult viewResult
                 = Assert.IsType<ViewResult>(result);
@@ -124,8 +124,6 @@ namespace UnitTestProjectGroup6
 
             int actualNumberOfTickets = viewResultModel.Count;
             int expectedNumberOfTickets = mockTicketList.Count;
-
-            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
 
             /*int expectedTicketID = 1;
             int actualTicketID = viewResultModel
@@ -139,7 +137,10 @@ namespace UnitTestProjectGroup6
 
             Assert.Equal(expectedTicketID, actualTicketID);*/
 
-            Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
+            List<Ticket> expectedTicketList = mockTicketList.FindAll(t => t.TicketID == ticketID);
+
+            Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
+            Assert.Equal<List<Ticket>>(expectedTicketList, viewResultModel);
 
         }
 

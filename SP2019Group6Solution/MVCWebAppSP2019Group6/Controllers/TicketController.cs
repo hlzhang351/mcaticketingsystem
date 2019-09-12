@@ -85,8 +85,14 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(model);
         }
 
-        /*[HttpPost]
-        public IActionResult SearchTickets
+        [HttpPost]
+        public IActionResult SearchTickets(int? ticketID)
+        {
+            List<Ticket> ticketList = ticketRepoInterface.SearchTickets(ticketID);
+
+            return View(ticketList);
+        }
+        /*public IActionResult SearchTickets
      (SearchTicketViewModel model)
         {
 
@@ -183,11 +189,5 @@ namespace MVCWebAppSP2019Group6.Controllers
         //       return RedirectToAction("ListTicketDetails");
         //   }
 
-        public IActionResult SearchTickets(int? ticketID)
-        {
-            List<Ticket> ticketList = ticketRepoInterface.SearchTickets(ticketID);
-
-            return View(ticketList);
-        }
     }
 } 
