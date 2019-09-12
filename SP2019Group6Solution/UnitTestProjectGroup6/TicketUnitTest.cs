@@ -127,7 +127,7 @@ namespace UnitTestProjectGroup6
 
             Assert.Equal(expectedNumberOfTickets, actualNumberOfTickets);
 
-            int expectedTicketID = 1;
+            /*int expectedTicketID = 1;
             int actualTicketID = viewResultModel
                 .Find(m => m.TicketID == 1).TicketID;
 
@@ -137,7 +137,7 @@ namespace UnitTestProjectGroup6
             actualTicketID = viewResultModel
                 .Find(m => m.TicketID == 2).TicketID;
 
-            Assert.Equal(expectedTicketID, actualTicketID);
+            Assert.Equal(expectedTicketID, actualTicketID);*/
 
             Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
 
