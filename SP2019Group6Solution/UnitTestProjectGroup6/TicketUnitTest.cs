@@ -118,11 +118,11 @@ namespace UnitTestProjectGroup6
 
             Assert.Equal(expectedTicketID, actualTicketID);
 
-            expectedTicketID = 2;
-            actualTicketID = viewResultModel
-                .Find(m => m.TicketID == 2).TicketID;
+            //expectedTicketID = 2;
+            //actualTicketID = viewResultModel
+            //    .Find(m => m.TicketID == 2).TicketID;
 
-            Assert.Equal(expectedTicketID, actualTicketID);
+            //Assert.Equal(expectedTicketID, actualTicketID);
 
             Assert.StrictEqual<List<Ticket>>(mockTicketList, viewResultModel);
 
@@ -140,7 +140,7 @@ namespace UnitTestProjectGroup6
             List<Ticket> mockTicketList =
                 PopulateTickets();
 
-            int? ticketID = 2;
+            int? ticketID = 1;
 
             mockTicketRepo
                 .Setup(m => m.SearchTickets(It.IsAny<Int32?>()))
@@ -160,18 +160,6 @@ namespace UnitTestProjectGroup6
 
             int actualNumberOfTickets = viewResultModel.Count;
             int expectedNumberOfTickets = mockTicketList.Count;
-
-            /*int expectedTicketID = 1;
-            int actualTicketID = viewResultModel
-                .Find(m => m.TicketID == 1).TicketID;
-
-            Assert.Equal(expectedTicketID, actualTicketID);
-
-            expectedTicketID = 2;
-            actualTicketID = viewResultModel
-                .Find(m => m.TicketID == 2).TicketID;
-
-            Assert.Equal(expectedTicketID, actualTicketID);*/
 
             List<Ticket> expectedTicketList = mockTicketList.FindAll(t => t.TicketID == ticketID);
 
@@ -195,27 +183,27 @@ namespace UnitTestProjectGroup6
                     };
             ticketList.Add(ticket);
 
-            ticket
-                = new Ticket
-                {
-                    TicketID = 2,
-                    StartDate = new DateTime(2019, 2, 17),
-                    EndDate = new DateTime(2019, 2, 20),
-                    Note = "Application is being wonky and laggy.",
-                    IssueType = "Software"
-                };
-            ticketList.Add(ticket);
+            //ticket
+            //    = new Ticket
+            //    {
+            //        TicketID = 2,
+            //        StartDate = new DateTime(2019, 2, 17),
+            //        EndDate = new DateTime(2019, 2, 20),
+            //        Note = "Application is being wonky and laggy.",
+            //        IssueType = "Software"
+            //    };
+            //ticketList.Add(ticket);
 
-            ticket
-                = new Ticket
-                {
-                    TicketID = 3,
-                    StartDate = new DateTime(2019, 1, 18),
-                    EndDate = new DateTime(2019, 2, 2),
-                    Note = "Battery is not holding charge",
-                    IssueType = "Hardware"
-                };
-            ticketList.Add(ticket);
+            //ticket
+            //    = new Ticket
+            //    {
+            //        TicketID = 3,
+            //        StartDate = new DateTime(2019, 1, 18),
+            //        EndDate = new DateTime(2019, 2, 2),
+            //        Note = "Battery is not holding charge",
+            //        IssueType = "Hardware"
+            //    };
+            //ticketList.Add(ticket);
 
             return ticketList;
         }

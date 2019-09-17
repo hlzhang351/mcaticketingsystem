@@ -1,0 +1,19 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace MVCWebAppSP2019Group6.Models.DetailModel
+{
+    public interface IDetailRepo
+    {
+        List<Detail> ListAllDetails();
+        List<Detail> SearchDetails(int? detailID);
+
+        Task AddDetail(Detail detail);
+
+        Task EditDetail(Detail detail);
+
+        Task DeleteDetail(int detailID);
+    }
+}
