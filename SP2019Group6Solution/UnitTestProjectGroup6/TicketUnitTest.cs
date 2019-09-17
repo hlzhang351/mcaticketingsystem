@@ -10,6 +10,9 @@ using Xunit;
 
 namespace UnitTestProjectGroup6
 {
+    //Nick = Search 
+    //Helen = Add
+    //Rachel = Edit
     public class TicketUnitTest
     {
         [Fact]
@@ -43,6 +46,39 @@ namespace UnitTestProjectGroup6
             //3. Assert
             Assert.Equal(expectedTicket.TicketID, addedTicket.TicketID);
             Assert.Equal(expectedTicket, addedTicket);
+        }
+
+        [Fact]
+        public void ShouldEditTicket()
+        {
+            //1.Arrange
+            Mock<ITicketRepo> mockTicketRepo = new Mock<ITicketRepo>();
+
+            Ticket ticket
+                    = new Ticket
+                    {
+                        TicketID = 1,
+                        StartDate = new DateTime(2019, 1, 1),
+                        EndDate = new DateTime(2019, 1, 2),
+                        Note = "Computer is slow after installing McAfee software.",
+                        IssueType = "Software"
+                    };
+
+            Ticket editedTicket = null;
+
+            mockTicketRepo.Setup(m => m.EditTicket(It.IsAny<Ticket>()))
+                .Returns(Task.CompletedTask)
+                .Callback<Ticket>(m => editedTicket = m);
+
+            //2. Act
+            TicketController ticketController
+                = new TicketController(mockTicketRepo.Object);
+
+            var result = ticketController.EditTicket(ticket);
+            Ticket expectedTicket = ticket;
+            //3. Assert
+            Assert.Equal(expectedTicket.TicketID, editedTicket.TicketID);
+            Assert.Equal(expectedTicket, editedTicket);
         }
 
         [Fact]

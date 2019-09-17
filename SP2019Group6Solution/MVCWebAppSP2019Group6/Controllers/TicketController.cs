@@ -171,6 +171,21 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return RedirectToAction("ListTicketDetails");
         }
+
+        [HttpGet]
+        public IActionResult EditTicket()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public async Task<ActionResult> EditTicket(Ticket ticket)
+        {
+            await ticketRepoInterface.EditTicket(ticket); 
+            return RedirectToAction("ListTicketDetails");
+        }
+
+
         //   [HttpGet]
         //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
         //   {
