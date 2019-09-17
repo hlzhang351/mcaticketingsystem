@@ -31,7 +31,7 @@
             <td>@eachTicket.EndDate</td>
             <td>@eachTicket.Note</td>
             <td>@eachTicket.IssueType</td>
-
+        <tr>
             @foreach (Detail eachDetail in eachTicket.DetailList)
             {
                 @*<td>@eachDetail.ITID</td>*@
@@ -41,6 +41,7 @@
                 <td>@eachDetail.ActualTime</td>
 
             }
+        </tr>
             <td>
                 <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-id="@eachTicket.TicketID">
                     Edit
