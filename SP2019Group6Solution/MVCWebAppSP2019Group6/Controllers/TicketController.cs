@@ -92,12 +92,15 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(ticketList);
         }
-        /*public IActionResult SearchTickets
-     (SearchTicketViewModel model)
+        public IActionResult SearchTickets
+     (int ticketID)
         {
+            List<Ticket> ticketList =
+                ticketRepoInterface.SearchTickets(ticketID);
 
+            return View(ticketList);
 
-            IQueryable<Ticket> ticketList =
+            /*IQueryable<Ticket> ticketList =
                 database.Tickets.Include(d => d.DetailList);
 
             if (model.TicketID != null)
@@ -155,8 +158,8 @@ namespace MVCWebAppSP2019Group6.Controllers
             }
             model.TicketList = ticketList.ToList<Ticket>();
 
-            return View(model);
-        }*/
+            return View(model);*/
+        }
 
         [HttpGet]
         public IActionResult AddTicket()
