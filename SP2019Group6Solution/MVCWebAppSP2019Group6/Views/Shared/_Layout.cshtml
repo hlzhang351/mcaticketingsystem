@@ -41,7 +41,7 @@
                         @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Ticket" asp-action="CreateTicket">Submit a Ticket</a>
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Ticket" asp-action="AddTicket">Submit a Ticket</a>
                             </li>
                             @if (User.IsInRole("IT"))
                             {
