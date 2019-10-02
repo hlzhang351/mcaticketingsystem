@@ -15,6 +15,6 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
 
         Task EditTicket(Ticket ticket);
 
-        Task DeleteTicket(int ticketID);
+        Task DeleteTicket(int? ticketID);
     }
 }

@@ -15,6 +15,34 @@ namespace UnitTestProjectGroup6
     //Rachel = Edit
     public class TicketUnitTest
     {
+        private Mock<ITicketRepo> mockTicketRepo;
+        private TicketController ticketController;
+
+        public TicketUnitTest()
+        {
+            mockTicketRepo = new Mock<ITicketRepo>();
+            ticketController
+                = new TicketController(mockTicketRepo.Object);
+        }
+
+        [Fact]
+        public async Task ShouldDeleteTicket()
+        {
+            mockTicketRepo.Setup(
+                repo => repo.DeleteTicket(
+                    It.IsAny<Nullable<Int32>>()
+                    )
+                    )
+                    .Returns(Task.CompletedTask);
+            int? ticketID = 1;
+            await ticketController.DeleteTicketHelper(ticketID);
+            mockTicketRepo.Verify(
+                m => m.DeleteTicket(
+                    It.IsAny<Nullable<Int32>>()
+                ),
+                Times.Once
+                );
+        }
         [Fact]
         public void ShouldAddATicket()
         {

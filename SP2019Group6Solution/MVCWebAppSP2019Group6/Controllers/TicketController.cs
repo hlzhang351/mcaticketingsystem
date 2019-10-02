@@ -188,6 +188,19 @@ namespace MVCWebAppSP2019Group6.Controllers
             return RedirectToAction("ListTicketDetails");
         }
 
+        [HttpGet]
+        public async Task<IActionResult> DeleteTicket(int? ticketID)
+        {
+           //Will add more UI logic
+           await DeleteTicketHelper(ticketID);
+
+            return RedirectToAction("SearchTicketDetails");
+        }
+
+        public async Task DeleteTicketHelper(int? ticketID)
+        {
+            await ticketRepoInterface.DeleteTicket(ticketID);
+        }
 
         //   [HttpGet]
         //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)

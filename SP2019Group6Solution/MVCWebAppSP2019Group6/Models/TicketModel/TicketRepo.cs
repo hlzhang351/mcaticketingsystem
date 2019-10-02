@@ -35,7 +35,7 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
             return database.SaveChangesAsync();
         }
 
-        public Task DeleteTicket(int ticketID)
+        public Task DeleteTicket(int? ticketID)
         {
             //Why not?
             //database.Crops.FindAsync(cropID);
