@@ -15,14 +15,14 @@ namespace MVCWebAppSP2019Group6.Models
 
         public Ticket Ticket { get; set; }
 
-        public List<Ticket> detailList { get; set; }
-        public Ticket detail;
+        public List<Ticket> ticketList { get; set; }
+        public Ticket ticket;
 
         public Staff() { }
 
-        public Staff(string firstname, string lastname, string email, string phone, string password, int detailID) : base(firstname, lastname, email, phone, password)
+        public Staff(string firstname, string lastname, string email, string phone, string password, int ticketID) : base(firstname, lastname, email, phone, password)
         {
-            //TicketID = ticketID;
+            TicketID = ticketID;
         }
     }
 }

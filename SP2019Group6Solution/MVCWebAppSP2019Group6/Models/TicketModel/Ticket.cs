@@ -21,7 +21,8 @@ namespace MVCWebAppSP2019Group6.Models
         public DateTime StartDate { get; set; }
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
-        public virtual ApplicationUser UserProfile { get; set; }
+        
+        //public virtual ApplicationUser UserProfile { get; set; }
         //public string ApplicationUserId { get; set; }
         //[ForeignKey("ApplicationUserId")]
         //public ApplicationUser ApplicationUser { get; set; }

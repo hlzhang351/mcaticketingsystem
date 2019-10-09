@@ -3,6 +3,7 @@ using Moq;
 using MVCWebAppSP2019Group6.Controllers;
 using MVCWebAppSP2019Group6.Models;
 using MVCWebAppSP2019Group6.Models.DetailModel;
+using MVCWebAppSP2019Group6.Models.TicketModel;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -10,16 +11,24 @@ using Xunit;
 
 namespace UnitTestProjectGroup6
 {
-
-    //Nicholas Milam
-
     public class DetailUnitTest
     {
+
+        private Mock<IDetailRepo> mockDetailRepo;
+        private Mock<ITicketRepo> mockTicketRepo;
+        private DetailController detailController;
+
+        public DetailUnitTest()
+        {
+            mockDetailRepo = new Mock<IDetailRepo>();
+            mockTicketRepo = new Mock<ITicketRepo>();
+            detailController = new DetailController(mockDetailRepo.Object, mockTicketRepo.Object);
+        }
+
         [Fact]
         public void ShouldAddDetail()
         {
             //1.Arrange
-            Mock<IDetailRepo> mockDetailRepo = new Mock<IDetailRepo>();
 
             Detail detail
                 = new Detail
@@ -38,10 +47,8 @@ namespace UnitTestProjectGroup6
                 .Callback<Detail>(m => addedDetail = m);
 
             //2. Act
-            DetailController ticketController
-                = new DetailController(mockDetailRepo.Object);
 
-            var result = ticketController.AddDetail(detail);
+            var result = detailController.AddDetailHelper(detail);
             Detail expectedDetail = detail;
 
             //3. Assert
@@ -50,10 +57,9 @@ namespace UnitTestProjectGroup6
         }
 
         [Fact]
-        public void ShouldEditDetail()
+        public void ShouldUpdateExistingDetail()
         {
             //1.Arrange
-            Mock<IDetailRepo> mockDetailRepo = new Mock<IDetailRepo>();
 
             Detail detail
                 = new Detail
@@ -64,21 +70,18 @@ namespace UnitTestProjectGroup6
                     ActualTime = new TimeSpan(00, 30, 00)
                 };
 
-            Detail addedDetail = null;
+            Detail updatedDetail = null;
 
             mockDetailRepo.Setup(m => m.AddDetail(It.IsAny<Detail>()))
                 .Returns(Task.CompletedTask)
-                .Callback<Detail>(m => addedDetail = m);
+                .Callback<Detail>(m => updatedDetail = m);
 
             //2. Act
-            DetailController ticketController
-                = new DetailController(mockDetailRepo.Object);
-
-            var result = ticketController.AddDetail(detail);
+            var result = detailController.UpdateExistingDetail(detail);
             Detail expectedDetail = detail;
             //3. Assert
-            Assert.Equal(expectedDetail.DetailID, addedDetail.DetailID);
-            Assert.Equal(expectedDetail, addedDetail);
+            Assert.Equal(expectedDetail.DetailID, updatedDetail.DetailID);
+            Assert.Equal(expectedDetail, updatedDetail);
         }
 
         [Fact]
@@ -93,9 +96,6 @@ namespace UnitTestProjectGroup6
             mockDetailRepo
                 .Setup(m => m.ListAllDetails())
                 .Returns(mockDetailList);
-
-            DetailController detailController
-                = new DetailController(mockDetailRepo.Object);
 
             IActionResult result =
                 detailController.ListAllDetails();
@@ -130,7 +130,7 @@ namespace UnitTestProjectGroup6
 
 
 
-        [Fact]
+        /*[Fact]
         public void ShouldReturnViewSearchDetail()
         {
             {
@@ -172,7 +172,7 @@ namespace UnitTestProjectGroup6
                 Assert.Equal<List<Detail>>(expectedDetailList, viewResultModel);
             }
 
-        }
+        }*/
 
         private List<Detail> PopulateDetails()
         {

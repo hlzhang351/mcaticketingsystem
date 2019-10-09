@@ -21,18 +21,9 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
             return database.SaveChangesAsync();
         }
 
-        public Task EditDetail(Detail detail)
+        public Task UpdateExistingDetail(Detail detail)
         {
             database.Details.Update(detail);
-            return database.SaveChangesAsync();
-        }
-
-        public Task DeleteDetail(int detailID)
-        {
-            //Why not?
-            //database.Crops.FindAsync(cropID);
-            Detail detail = database.Details.Find(detailID);//will complain if use FindAsync
-            database.Details.Remove(detail);
             return database.SaveChangesAsync();
         }
 
@@ -55,6 +46,12 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
                 .ToList<Detail>();
 
             return detailList;
+        }
+
+        public int FindDetailOfIT(string ITID)
+        {
+            int detailID = database.Details.Find(ITID).DetailID;
+            return detailID;
         }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 using MVCWebAppSP2019Group6.Data;
 using MVCWebAppSP2019Group6.Models;
 using MVCWebAppSP2019Group6.Models.DetailModel;
+using MVCWebAppSP2019Group6.Models.TicketModel;
 using MVCWebAppSP2019Group6.ViewModels;
 
 namespace MVCWebAppSP2019Group6.Controllers
@@ -16,10 +18,12 @@ namespace MVCWebAppSP2019Group6.Controllers
     public class DetailController : Controller
     {
         private IDetailRepo detailRepoInterface;
+        private ITicketRepo ticketRepoInterface;
 
-        public DetailController(IDetailRepo detailRepoInterface)
+        public DetailController(IDetailRepo detailRepoInterface, ITicketRepo ticketRepoInterface)
         {
             this.detailRepoInterface = detailRepoInterface;
+            this.ticketRepoInterface = ticketRepoInterface;
         }
 
         public IActionResult ListAllDetails()
@@ -30,7 +34,7 @@ namespace MVCWebAppSP2019Group6.Controllers
             return View(detailList);
         }
 
-        [HttpGet]
+        /*[HttpGet]
         public IActionResult SearchDetails()
         {
             return View();
@@ -43,34 +47,60 @@ namespace MVCWebAppSP2019Group6.Controllers
                 detailRepoInterface.SearchDetails(ticketID);
 
             return View(detailList);
-        }
-        [HttpGet]
-        public IActionResult AddDetail()
+        }*/
+        public void PopulateDropDownList()
         {
+            ViewData["DetailList"] =
+                new SelectList(detailRepoInterface.ListAllDetails(),
+                "DetailID");
+            ViewData["TicketList"] =
+                new SelectList(ticketRepoInterface.ListTicketDetails(),
+                "TicketID");
+        }
+        public int ValidateUser(out string userID)//output parameter
+        {
+            userID = null;
+            int detailID = 0;
+
+            if (User.Identity.IsAuthenticated)
+            {
+                userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
+                if (User.IsInRole("IT"))
+                {
+                    detailID = detailRepoInterface.FindDetailOfIT(userID);
+                }
+            }//end outer if
+            return detailID;
+        }//end of ValidateUser
+
+        [HttpGet]
+        public IActionResult AddNewDetail()
+        {
+            PopulateDropDownList();
             return View();
         }
 
         [HttpPost]
-        public async Task<ActionResult> AddDetail(Detail detail)
+        public async Task<ActionResult> AddDetail
+            (Detail detail)
         {
             await detailRepoInterface.AddDetail(detail);
 
             return RedirectToAction("ListAllDetails");
         }
 
-        [HttpGet]
-        public IActionResult EditDetail()
+        public async Task AddDetailHelper(Detail detail)
         {
-            return View();
+            await detailRepoInterface.AddDetail(detail);
         }
 
-        [HttpPost]
-        public async Task<ActionResult> EditDetail(Detail detail)
+
+
+        public async Task<ActionResult> UpdateExistingDetail(Detail detail)
         {
-            await detailRepoInterface.EditDetail(detail);
+            await detailRepoInterface.UpdateExistingDetail(detail);
 
             return RedirectToAction("ListAllDetails");
         }
-
     }
 }

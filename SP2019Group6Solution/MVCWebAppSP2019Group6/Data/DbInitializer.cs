@@ -15,52 +15,9 @@ namespace MVCWebAppSP2019Group6.Data
             ApplicationDbContext database = services.GetRequiredService<ApplicationDbContext>();
             UserManager<ApplicationUser> userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
             RoleManager<IdentityRole> roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-           
-            string roleAdmin = "Admin";
+
             string roleIT = "IT";
             string roleStaff = "Staff";
-
-
-            if (!database.Roles.Any())
-            {
-               IdentityRole  role = new IdentityRole(roleAdmin);
-                //database.Roles.Add(role); Don't do this
-                await roleManager.CreateAsync(role);
-
-                role = new IdentityRole(roleIT);
-                //database.Roles.Add(role); Don't do this
-                await roleManager.CreateAsync(role);
-
-                role = new IdentityRole(roleStaff);
-                //database.Roles.Add(role); Don't do this
-                await roleManager.CreateAsync(role);
-
-            }
-
-            if (!database.ApplicationUsers.Any())
-            {
-                ApplicationUser applicationUser = new ApplicationUser("TestAdminFirstName", "TestAdminLastName", "MCAAdmin@gmail.com", "304-000-0001", "TestAdmin1");
-                await userManager.CreateAsync(applicationUser);
-
-                await userManager.AddToRoleAsync(applicationUser, roleAdmin);
-
-                applicationUser = new ApplicationUser("TestITFirstName", "TestITLastName", "MCAIT@gmail.com", "304-000-0002", "TestIT1");
-                await userManager.CreateAsync(applicationUser);
-
-                await userManager.AddToRoleAsync(applicationUser, roleIT);
-
-                applicationUser = new ApplicationUser("TestStaffFirstName", "TestStaffLastName", "MCAStaff@gmail.com", "304-000-0003", "TestStaff1");
-                await userManager.CreateAsync(applicationUser);
-
-                await userManager.AddToRoleAsync(applicationUser, roleStaff);
-
-
-                //database.ApplicationUsers.Add(applicationUser);
-                //database.SaveChanges();
-
-
-            }
-            
 
             if (!database.Tickets.Any())
             {
@@ -199,11 +156,11 @@ namespace MVCWebAppSP2019Group6.Data
                 detail
                     = new Detail
                     {
-                         Status = "In Progress",
-                         Complexity = "Easy",
-                         ActualTime = new TimeSpan(01, 00, 00),
-                         EstimatedTime = new TimeSpan(02, 00, 00),
-                         TicketID = 6
+                        Status = "In Progress",
+                        Complexity = "Easy",
+                        ActualTime = new TimeSpan(01, 00, 00),
+                        EstimatedTime = new TimeSpan(02, 00, 00),
+                        TicketID = 6
                     };
                 database.Details.Add(detail);
                 ticket = database.Tickets.Find(6);
@@ -211,7 +168,44 @@ namespace MVCWebAppSP2019Group6.Data
                 database.SaveChanges();
             }
 
+            if (!database.Roles.Any())
+            {
+               IdentityRole role = new IdentityRole(roleIT);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
 
+                role = new IdentityRole(roleStaff);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
+            }
+
+            if (!database.ApplicationUsers.Any())
+            {
+
+                ApplicationUser applicationUser = new IT("TestIT1FirstName", "TestIT1LastName", "MCAIT1@gmail.com", "304-000-0002", "TestIT1", 1);
+                await userManager.CreateAsync(applicationUser);
+
+                await userManager.AddToRoleAsync(applicationUser, roleIT);
+
+                applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0003", "TestIT2", 2);
+                await userManager.CreateAsync(applicationUser);
+
+                
+                await userManager.AddToRoleAsync(applicationUser, roleIT);
+
+                applicationUser = new Staff("TestStaff1FirstName", "TestStaff1LastName", "MCAStaff1@gmail.com", "304-000-0003", "TestStaff1", 1);
+                await userManager.CreateAsync(applicationUser);
+
+                await userManager.AddToRoleAsync(applicationUser, roleStaff);
+
+
+                //database.ApplicationUsers.Add(applicationUser);
+                //database.SaveChanges();
+
+
+            }
+            
 
         }
 

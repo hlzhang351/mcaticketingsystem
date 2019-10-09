@@ -12,8 +12,8 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
 
         Task AddDetail(Detail detail);
 
-        Task EditDetail(Detail detail);
+        Task UpdateExistingDetail(Detail detail);
 
-        Task DeleteDetail(int detailID);
+        int FindDetailOfIT(string ITID);
     }
 }

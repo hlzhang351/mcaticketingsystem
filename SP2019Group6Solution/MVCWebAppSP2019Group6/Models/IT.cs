@@ -10,14 +10,20 @@ namespace MVCWebAppSP2019Group6.Models
     public class IT : ApplicationUser
     {
         public int DetailID { get; set; }
-        
+
         [ForeignKey("DetailID")]
 
         public Detail Detail { get; set; }
 
         public List<Detail> detailList { get; set; }
-        public Detail detail;
 
+        public int TicketID {get; set;}
+
+        [ForeignKey("TicketID")]
+
+        public Ticket Ticket { get; set; }
+
+        public List<Ticket> ticketList { get; set; }
         public IT() { }
 
         public IT(string firstname, string lastname, string email, string phone, string password, int detailID) : base(firstname, lastname, email, phone, password)
