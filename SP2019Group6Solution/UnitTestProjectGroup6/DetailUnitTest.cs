@@ -72,62 +72,18 @@ namespace UnitTestProjectGroup6
 
             Detail updatedDetail = null;
 
-            mockDetailRepo.Setup(m => m.AddDetail(It.IsAny<Detail>()))
+            mockDetailRepo.Setup(m => m.UpdateExistingDetail(It.IsAny<Detail>()))
                 .Returns(Task.CompletedTask)
                 .Callback<Detail>(m => updatedDetail = m);
 
             //2. Act
+
             var result = detailController.UpdateExistingDetail(detail);
             Detail expectedDetail = detail;
             //3. Assert
             Assert.Equal(expectedDetail.DetailID, updatedDetail.DetailID);
             Assert.Equal(expectedDetail, updatedDetail);
         }
-
-        [Fact]
-        public void ShouldReturnViewListAllDetails()
-        {
-            Mock<IDetailRepo> mockDetailRepo =
-                new Mock<IDetailRepo>();
-
-            List<Detail> mockDetailList =
-                PopulateDetails();
-
-            mockDetailRepo
-                .Setup(m => m.ListAllDetails())
-                .Returns(mockDetailList);
-
-            IActionResult result =
-                detailController.ListAllDetails();
-
-            ViewResult viewResult
-                = Assert.IsType<ViewResult>(result);
-
-            List<Detail> viewResultModel
-                = viewResult.Model as List<Detail>; 
-            int actualNumberOfDetail = viewResultModel.Count;
-            int expectedNumberOfDetail = mockDetailList.Count;
-
-            Assert.Equal(expectedNumberOfDetail, actualNumberOfDetail);
-
-            string expectedDetailStatus = "Finished";
-            string actualDetailStatus = viewResultModel
-                .Find(m => m.DetailID == 1)
-                .Status;
-
-            Assert.Equal(expectedDetailStatus, actualDetailStatus);
-
-            expectedDetailStatus = "In Progress";
-            actualDetailStatus = viewResultModel
-                .Find(m => m.DetailID == 3)
-                .Status;
-
-            Assert.Equal(expectedDetailStatus, actualDetailStatus);
-
-            Assert.StrictEqual<List<Detail>>(mockDetailList, viewResultModel);
-
-        }
-
 
 
         /*[Fact]

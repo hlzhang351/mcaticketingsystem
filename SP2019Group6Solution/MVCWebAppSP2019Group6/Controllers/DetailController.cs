@@ -26,13 +26,6 @@ namespace MVCWebAppSP2019Group6.Controllers
             this.ticketRepoInterface = ticketRepoInterface;
         }
 
-        public IActionResult ListAllDetails()
-        {
-            List<Detail> detailList
-                  = detailRepoInterface.ListAllDetails();
-
-            return View(detailList);
-        }
 
         /*[HttpGet]
         public IActionResult SearchDetails()
