@@ -21,9 +21,7 @@ namespace MVCWebAppSP2019Group6.Data
 
             if (!database.Tickets.Any())
             {
-                string ITID = database.ITs
-                .Where(a => a.LastName == "IT1").FirstOrDefault()
-                .Id;
+
                 Ticket ticket
                     = new Ticket
                     {
@@ -54,10 +52,6 @@ namespace MVCWebAppSP2019Group6.Data
                     };
                 database.Tickets.Add(ticket);
 
-
-                ITID = database.ITs
-                    .Where(a => a.LastName == "IT2").FirstOrDefault()
-                    .Id;
 
                 ticket
                     = new Ticket
@@ -188,6 +182,7 @@ namespace MVCWebAppSP2019Group6.Data
 
             }
 
+
             if (!database.ApplicationUsers.Any())
             {
 
@@ -199,7 +194,7 @@ namespace MVCWebAppSP2019Group6.Data
                 applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0003", "TestIT2", 2);
                 await userManager.CreateAsync(applicationUser);
 
-                
+
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
                 applicationUser = new Staff("TestStaff1FirstName", "TestStaff1LastName", "MCAStaff1@gmail.com", "304-000-0003", "TestStaff1", 1);
@@ -213,7 +208,7 @@ namespace MVCWebAppSP2019Group6.Data
 
 
             }
-            
+
 
         }
 
