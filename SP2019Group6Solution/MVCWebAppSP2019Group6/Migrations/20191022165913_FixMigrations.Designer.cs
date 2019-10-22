@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20190429001516_addedTickets")]
-    partial class addedTickets
+    [Migration("20191022165913_FixMigrations")]
+    partial class FixMigrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.1-servicing-10028")
+                .HasAnnotation("ProductVersion", "2.2.3-servicing-35854")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -35,8 +35,7 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<TimeSpan>("EstimatedTime");
 
-                    b.Property<string>("ITID")
-                        .IsRequired();
+                    b.Property<string>("ITId");
 
                     b.Property<string>("Status");
 
@@ -45,6 +44,8 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasKey("DetailID");
 
                     b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("ITId");
 
                     b.HasIndex("TicketID");
 
@@ -61,19 +62,24 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<DateTime>("EndDate");
 
+                    b.Property<string>("ITId");
+
                     b.Property<string>("IssueType");
 
                     b.Property<string>("Note")
                         .IsRequired();
 
-                    b.Property<DateTime>("StartDate");
+                    b.Property<string>("StaffId");
 
-                    b.Property<string>("UserID")
-                        .IsRequired();
+                    b.Property<DateTime>("StartDate");
 
                     b.HasKey("TicketID");
 
                     b.HasIndex("ApplicationUserId");
+
+                    b.HasIndex("ITId");
+
+                    b.HasIndex("StaffId");
 
                     b.ToTable("Tickets");
                 });
@@ -259,11 +265,42 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasDiscriminator().HasValue("ApplicationUser");
                 });
 
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IT", b =>
+                {
+                    b.HasBaseType("MVCWebAppSP2019Group6.Models.ApplicationUser");
+
+                    b.Property<int>("DetailID");
+
+                    b.Property<int>("TicketID");
+
+                    b.HasIndex("DetailID");
+
+                    b.HasIndex("TicketID");
+
+                    b.HasDiscriminator().HasValue("IT");
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Staff", b =>
+                {
+                    b.HasBaseType("MVCWebAppSP2019Group6.Models.ApplicationUser");
+
+                    b.Property<int>("TicketID")
+                        .HasColumnName("Staff_TicketID");
+
+                    b.HasIndex("TicketID");
+
+                    b.HasDiscriminator().HasValue("Staff");
+                });
+
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany("Details")
+                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser")
+                        .WithMany("DetailList")
                         .HasForeignKey("ApplicationUserId");
+
+                    b.HasOne("MVCWebAppSP2019Group6.Models.IT")
+                        .WithMany("detailList")
+                        .HasForeignKey("ITId");
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany("DetailList")
@@ -273,9 +310,17 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser", "ApplicationUser")
-                        .WithMany("Tickets")
+                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser")
+                        .WithMany("TicketList")
                         .HasForeignKey("ApplicationUserId");
+
+                    b.HasOne("MVCWebAppSP2019Group6.Models.IT")
+                        .WithMany("ticketList")
+                        .HasForeignKey("ITId");
+
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Staff")
+                        .WithMany("ticketList")
+                        .HasForeignKey("StaffId");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -320,6 +365,27 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser")
                         .WithMany()
                         .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.IT", b =>
+                {
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Detail", "Detail")
+                        .WithMany()
+                        .HasForeignKey("DetailID")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketID")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Staff", b =>
+                {
+                    b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
+                        .WithMany()
+                        .HasForeignKey("TicketID")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 #pragma warning restore 612, 618
