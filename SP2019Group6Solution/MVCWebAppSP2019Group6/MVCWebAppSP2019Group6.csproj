@@ -110,6 +110,8 @@
     <Compile Remove="Migrations\20190429040139_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190429135031_Migrations.cs" />
     <Compile Remove="Migrations\20190429135031_Migrations.Designer.cs" />
+    <Compile Remove="Migrations\20191022165913_FixMigrations.cs" />
+    <Compile Remove="Migrations\20191022165913_FixMigrations.Designer.cs" />
   </ItemGroup>
 
 

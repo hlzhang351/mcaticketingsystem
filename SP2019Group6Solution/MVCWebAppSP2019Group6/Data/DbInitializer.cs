@@ -21,6 +21,9 @@ namespace MVCWebAppSP2019Group6.Data
 
             if (!database.Tickets.Any())
             {
+                string ITID = database.ITs
+                .Where(a => a.LastName == "IT1").FirstOrDefault()
+                .Id;
                 Ticket ticket
                     = new Ticket
                     {
@@ -50,6 +53,11 @@ namespace MVCWebAppSP2019Group6.Data
                         IssueType = "Hardware"
                     };
                 database.Tickets.Add(ticket);
+
+
+                ITID = database.ITs
+                    .Where(a => a.LastName == "IT2").FirstOrDefault()
+                    .Id;
 
                 ticket
                     = new Ticket
