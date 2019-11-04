@@ -29,7 +29,7 @@ namespace MVCWebAppSP2019Group6.Models
 
         public IT(string firstname, string lastname, string email, string phone, string password, int ticketID) : base(firstname, lastname, email, phone, password)
         {
-            //TicketList = ticketList;
+            TicketList = ticketList;
         }
 
     }

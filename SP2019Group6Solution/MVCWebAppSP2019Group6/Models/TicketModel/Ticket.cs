@@ -26,13 +26,13 @@ namespace MVCWebAppSP2019Group6.Models
         //public Detail Detail { get; set; }
         public List<Detail> DetailList { get; set; }
 
-        public int StaffID { get; set; }
+        public string StaffID { get; set; }
 
         [ForeignKey("StaffID")]
 
         public Staff Staff { get; set; }
 
-        public int ITID { get; set; }
+        public string ITID { get; set; }
 
         [ForeignKey("ITID")]
 
