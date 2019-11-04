@@ -23,20 +23,17 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
-        private readonly ITicketRepo _ticketRepo;
 
         public RegisterModel(
             UserManager<ApplicationUser> userManager,
             SignInManager<ApplicationUser> signInManager,
             ILogger<RegisterModel> logger,
-            IEmailSender emailSender,
-            ITicketRepo ticketRepo)
+            IEmailSender emailSender)
         {
             _userManager = userManager;
             _signInManager = signInManager;
             _logger = logger;
             _emailSender = emailSender;
-            _ticketRepo = ticketRepo;
         }
 
         [BindProperty]
@@ -75,18 +72,12 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
             public string Phone { get; set; }
 
             [Display(Name = "UserRole")]
-            public string UserRole { get; set; }
-
-            [Display(Name = "Ticket")]
-            public int TicketID { get; set; }
-
-
+            public List<string> UserRole { get; set; }
 
         }
 
         public void OnGet(string returnUrl = null)
         {
-            ViewData["Tickets"] = new SelectList(_ticketRepo.ListTicketDetails(), "TicketID");
             ReturnUrl = returnUrl;
         }
 
@@ -101,7 +92,7 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
                 if (Input.UserRole.Contains("IT"))
                 {
                     //create a new analyst and add to analyst role
-                    user = new IT(Input.FirstName, Input.LastName, Input.Email, Input.Phone, Input.Password, Input.TicketID);
+                    user = new IT(Input.FirstName, Input.LastName, Input.Email, Input.Phone, Input.Password);
                 }
                 else if (Input.UserRole.Contains("Farmer"))
                 {
@@ -116,13 +107,13 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
-                    //foreach(string eachRole in Input.UserRole)
-                    //{
-                    //    if (eachRole != "None")
-                    //    {
-                    await _userManager.AddToRoleAsync(user, Input.UserRole);
-                    //}
-                    //}
+                    foreach(string eachRole in Input.UserRole)
+                    {
+                        if (eachRole != "None")
+                        {
+                            await _userManager.AddToRoleAsync (user, eachRole);
+                    }
+                    }
 
                     //if(Input.UserRole.Contains("None"))
                     //{

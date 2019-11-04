@@ -27,7 +27,7 @@ namespace MVCWebAppSP2019Group6.Models
         public string ITID {get; set;}
         public IT() { }
 
-        public IT(string firstname, string lastname, string email, string phone, string password, int ticketID) : base(firstname, lastname, email, phone, password)
+        public IT(string firstname, string lastname, string email, string phone, string password/*, int ticketID*/) : base(firstname, lastname, email, phone, password)
         {
             TicketList = ticketList;
         }
