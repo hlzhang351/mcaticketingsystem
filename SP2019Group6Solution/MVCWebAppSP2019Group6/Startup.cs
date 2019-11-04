@@ -15,6 +15,9 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MVCWebAppSP2019Group6.Models;
 using MVCWebAppSP2019Group6.Models.TicketModel;
+using MVCWebAppSP2019Group6.Models.DetailModel;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using MVCWebAppSP2019Group6.Models.Services;
 
 namespace MVCWebAppSP2019Group6
 {
@@ -74,8 +77,8 @@ namespace MVCWebAppSP2019Group6
             });
 
             services.AddTransient<IEmailSender, EmailSender>();
-
-        services.AddTransient<ITicketRepo, TicketRepo>();
+            services.AddTransient<IDetailRepo, DetailRepo>();
+            services.AddTransient<ITicketRepo, TicketRepo>();
         }//end of ConfigureServices
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

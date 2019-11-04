@@ -9,19 +9,25 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
+using MVCWebAppSP2019Group6.Data;
+using MVCWebAppSP2019Group6.Models;
 
 namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
 {
     [AllowAnonymous]
     public class LoginModel : PageModel
     {
-        private readonly SignInManager<IdentityUser> _signInManager;
+        private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<LoginModel> _logger;
+        private readonly ApplicationDbContext _database;
 
-        public LoginModel(SignInManager<IdentityUser> signInManager, ILogger<LoginModel> logger)
+        public LoginModel(SignInManager<ApplicationUser> signInManager,
+            ILogger<LoginModel> logger,
+            ApplicationDbContext database)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _database = database;
         }
 
         [BindProperty]
@@ -76,8 +82,22 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
                 var result = await _signInManager.PasswordSignInAsync(Input.Email, Input.Password, Input.RememberMe, lockoutOnFailure: true);
                 if (result.Succeeded)
                 {
-                    _logger.LogInformation("User logged in.");
-                    return LocalRedirect(returnUrl);
+                    ApplicationUser user =
+                        _database.ApplicationUsers
+                        .Where(a => a.Email == Input.Email)
+                        .FirstOrDefault();
+
+                    if (user.EmailConfirmed)
+                    {
+                        _logger.LogInformation("User logged in.");
+                        return LocalRedirect(returnUrl);
+
+                    }
+                    else
+                    {
+                        ModelState.AddModelError(string.Empty, "Email not verified or confirmed.");
+                        return Page();
+                    }
                 }
                 if (result.RequiresTwoFactor)
                 {
