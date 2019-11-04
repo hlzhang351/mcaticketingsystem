@@ -186,12 +186,12 @@ namespace MVCWebAppSP2019Group6.Data
             if (!database.ApplicationUsers.Any())
             {
 
-                ApplicationUser applicationUser = new IT("TestIT1FirstName", "TestIT1LastName", "MCAIT1@gmail.com", "304-000-0002", "TestIT1", 1);
+                ApplicationUser applicationUser = new IT("TestIT1FirstName", "TestIT1LastName", "MCAIT1@gmail.com", "304-000-0002", "TestIT1");
                 await userManager.CreateAsync(applicationUser);
 
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
-                applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0003", "TestIT2", 2);
+                applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0003", "TestIT2");
                 await userManager.CreateAsync(applicationUser);
 
 
