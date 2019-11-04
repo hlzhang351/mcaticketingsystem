@@ -40,15 +40,43 @@ namespace MVCWebAppSP2019Group6
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("DefaultConnection")));
-            services.AddDefaultIdentity<ApplicationUser>()
+            services.AddDefaultIdentity<ApplicationUser>
+                (
+                options =>
+                {
+                    options.Password.RequiredLength = 6;
+                    options.Password.RequireNonAlphanumeric = false;
+                    options.Password.RequireUppercase = true;
+                    options.Password.RequireLowercase = true;
+                    options.Password.RequireDigit = true;
+
+                    options.User.RequireUniqueEmail = true;
+                }
+
+                )
                 .AddRoles<IdentityRole>()
                 .AddDefaultUI(UIFramework.Bootstrap4)
                 .AddEntityFrameworkStores<ApplicationDbContext>();
 
-            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2);
+            services.AddMvc().SetCompatibilityVersion(CompatibilityVersion.Version_2_2)
+                .AddRazorPagesOptions(options =>
+                 {
+                     options.AllowAreas = true;
+                     options.Conventions.AuthorizeAreaFolder("Identity", "/Account/Manage");
+                     options.Conventions.AuthorizeAreaPage("Identity", "/Account/Logout");
+                 });
 
-            services.AddTransient<ITicketRepo, TicketRepo>();
-        }
+            services.ConfigureApplicationCookie(options =>
+            {
+                options.LoginPath = $"/Identity/Account/Login";
+                options.LogoutPath = $"/Identity/Account/Logout";
+                options.AccessDeniedPath = $"/Identity/Account/AccessDenied";
+            });
+
+            services.AddTransient<IEmailSender, EmailSender>();
+
+        services.AddTransient<ITicketRepo, TicketRepo>();
+        }//end of ConfigureServices
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
