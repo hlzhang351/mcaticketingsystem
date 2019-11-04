@@ -21,12 +21,27 @@ namespace MVCWebAppSP2019Group6.Models
         public DateTime StartDate { get; set; }
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
-        
+        //public int DetailID { get; set; }
+        //[ForeignKey("DetailID")]
+        //public Detail Detail { get; set; }
+        public List<Detail> DetailList { get; set; }
+
+        public int StaffID { get; set; }
+
+        [ForeignKey("StaffID")]
+
+        public Staff Staff { get; set; }
+
+        public int ITID { get; set; }
+
+        [ForeignKey("ITID")]
+
+        public IT IT { get; set; }
+
         //public virtual ApplicationUser UserProfile { get; set; }
         //public string ApplicationUserId { get; set; }
         //[ForeignKey("ApplicationUserId")]
         //public ApplicationUser ApplicationUser { get; set; }
-        public List<Detail> DetailList { get; set; }
 
 
     }
