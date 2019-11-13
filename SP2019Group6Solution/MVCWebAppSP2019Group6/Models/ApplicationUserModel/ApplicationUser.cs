@@ -11,9 +11,10 @@ namespace MVCWebAppSP2019Group6.Models
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
-        public List<Ticket> TicketList { get; set; }
-        public List<Detail> DetailList { get; set; }
-
+        public string FullName
+        {
+            get { return LastName + ", " + FirstName; }
+        }
 
         public ApplicationUser(string firstname, string lastname, string email, string phone, string password)
         {
@@ -35,16 +36,5 @@ namespace MVCWebAppSP2019Group6.Models
         {
 
         }
-        //public static List<ApplicationUser> PopulateUsers()
-        //{
-        //    List<ApplicationUser> listUsers = new List<ApplicationUser>();
-
-        //    ApplicationUser applicationUser = new ApplicationUser("", "", "", "", "");
-        //    listUsers.Add(applicationUser);
-
-        //    return listUsers;
-        //}
-        
-
     }
 }

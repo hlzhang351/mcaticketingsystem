@@ -18,6 +18,7 @@ namespace MVCWebAppSP2019Group6.Data
 
             string roleIT = "IT";
             string roleStaff = "Staff";
+            string roleAdmin = "Admin";
 
             if (!database.Roles.Any())
             {
@@ -26,6 +27,10 @@ namespace MVCWebAppSP2019Group6.Data
                 await roleManager.CreateAsync(role);
 
                 role = new IdentityRole(roleStaff);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
+                role = new IdentityRole(roleAdmin);
                 //database.Roles.Add(role); Don't do this
                 await roleManager.CreateAsync(role);
             }
@@ -181,35 +186,42 @@ namespace MVCWebAppSP2019Group6.Data
                 database.SaveChanges();
             }
 
-
             if (!database.ApplicationUsers.Any())
             {
 
-                ApplicationUser applicationUser = new IT("TestIT1FirstName", "TestIT1LastName", "MCAIT1@gmail.com", "304-000-0002", "TestIT1");
-                await userManager.CreateAsync(applicationUser);
-
+                ApplicationUser applicationUser = new IT("TestIT1FirstName", "TestIT1LastName", "MCAIT1@gmail.com", "304-000-0001", "TestIT1");
+                await userManager.CreateAsync(applicationUser); applicationUser.EmailConfirmed = true;
+                applicationUser.EmailConfirmed = true;
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
-                applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0003", "TestIT2");
+                applicationUser = new IT("TestIT2FirstName", "TestIT2LastName", "MCAIT2@gmail.com", "304-000-0002", "TestIT2");
                 await userManager.CreateAsync(applicationUser);
-
-
+                applicationUser.EmailConfirmed = true;
                 await userManager.AddToRoleAsync(applicationUser, roleIT);
 
                 applicationUser = new Staff("TestStaff1FirstName", "TestStaff1LastName", "MCAStaff1@gmail.com", "304-000-0003", "TestStaff1");
                 await userManager.CreateAsync(applicationUser);
-
+                applicationUser.EmailConfirmed = true;
                 await userManager.AddToRoleAsync(applicationUser, roleStaff);
+
+                applicationUser = new Staff("TestStaff2FirstName", "TestStaff2LastName", "MCAStaff2@gmail.com", "304-000-0004", "TestStaff2");
+                await userManager.CreateAsync(applicationUser);
+                applicationUser.EmailConfirmed = true;
+                await userManager.AddToRoleAsync(applicationUser, roleStaff);
+
+                applicationUser = new Admin("TestAdmin1FirstName", "TestAdmin1LastName", "MCAAdmin1@gmail.com", "304-000-0005", "TestAdmin1");
+                await userManager.CreateAsync(applicationUser);
+                applicationUser.EmailConfirmed = true;
+                await userManager.AddToRoleAsync(applicationUser, roleAdmin);
+
+                applicationUser = new Admin("TestAdmin2FirstName", "TestAdmin2LastName", "MCAStaff1@gmail.com", "304-000-0006", "TestAdmin2");
+                await userManager.CreateAsync(applicationUser);
+                applicationUser.EmailConfirmed = true;
+                await userManager.AddToRoleAsync(applicationUser, roleAdmin);
 
                 //database.ApplicationUsers.Add(applicationUser);
                 //database.SaveChanges();
-
-
             }
-
-
         }
-
-    
     }
 }

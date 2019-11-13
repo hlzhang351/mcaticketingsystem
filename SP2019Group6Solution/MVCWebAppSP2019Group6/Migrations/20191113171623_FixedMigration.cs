@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace MVCWebAppSP2019Group6.Migrations
 {
-    public partial class Migrations : Migration
+    public partial class FixedMigration : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -169,18 +169,11 @@ namespace MVCWebAppSP2019Group6.Migrations
                     StartDate = table.Column<DateTime>(nullable: false),
                     EndDate = table.Column<DateTime>(nullable: false),
                     StaffID = table.Column<string>(nullable: true),
-                    ITID = table.Column<string>(nullable: true),
-                    ApplicationUserId = table.Column<string>(nullable: true)
+                    ITID = table.Column<string>(nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Tickets", x => x.TicketID);
-                    table.ForeignKey(
-                        name: "FK_Tickets_AspNetUsers_ApplicationUserId",
-                        column: x => x.ApplicationUserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Tickets_AspNetUsers_ITID",
                         column: x => x.ITID,
@@ -205,18 +198,11 @@ namespace MVCWebAppSP2019Group6.Migrations
                     Complexity = table.Column<string>(nullable: true),
                     ActualTime = table.Column<TimeSpan>(nullable: false),
                     EstimatedTime = table.Column<TimeSpan>(nullable: false),
-                    TicketID = table.Column<int>(nullable: false),
-                    ApplicationUserId = table.Column<string>(nullable: true)
+                    TicketID = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Details", x => x.DetailID);
-                    table.ForeignKey(
-                        name: "FK_Details_AspNetUsers_ApplicationUserId",
-                        column: x => x.ApplicationUserId,
-                        principalTable: "AspNetUsers",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Details_Tickets_TicketID",
                         column: x => x.TicketID,
@@ -265,19 +251,9 @@ namespace MVCWebAppSP2019Group6.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Details_ApplicationUserId",
-                table: "Details",
-                column: "ApplicationUserId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Details_TicketID",
                 table: "Details",
                 column: "TicketID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Tickets_ApplicationUserId",
-                table: "Tickets",
-                column: "ApplicationUserId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Tickets_ITID",

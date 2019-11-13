@@ -37,8 +37,6 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
 
         public Task DeleteTicket(int? ticketID)
         {
-            //Why not?
-            //database.Crops.FindAsync(cropID);
             Ticket ticket = database.Tickets.Find(ticketID);//will complain if use FindAsync
             database.Tickets.Remove(ticket);
             return database.SaveChangesAsync();

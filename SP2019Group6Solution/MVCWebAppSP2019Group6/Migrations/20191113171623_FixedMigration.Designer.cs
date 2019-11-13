@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20191113142624_Migrations")]
-    partial class Migrations
+    [Migration("20191113171623_FixedMigration")]
+    partial class FixedMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.2.3-servicing-35854")
+                .HasAnnotation("ProductVersion", "2.2.6-servicing-10079")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -29,8 +29,6 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<TimeSpan>("ActualTime");
 
-                    b.Property<string>("ApplicationUserId");
-
                     b.Property<string>("Complexity");
 
                     b.Property<TimeSpan>("EstimatedTime");
@@ -40,8 +38,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.Property<int>("TicketID");
 
                     b.HasKey("DetailID");
-
-                    b.HasIndex("ApplicationUserId");
 
                     b.HasIndex("TicketID");
 
@@ -53,8 +49,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.Property<int>("TicketID")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("ApplicationUserId");
 
                     b.Property<DateTime>("EndDate");
 
@@ -70,8 +64,6 @@ namespace MVCWebAppSP2019Group6.Migrations
                     b.Property<DateTime>("StartDate");
 
                     b.HasKey("TicketID");
-
-                    b.HasIndex("ApplicationUserId");
 
                     b.HasIndex("ITID");
 
@@ -281,10 +273,6 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Detail", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser")
-                        .WithMany("DetailList")
-                        .HasForeignKey("ApplicationUserId");
-
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany("DetailList")
                         .HasForeignKey("TicketID")
@@ -293,16 +281,12 @@ namespace MVCWebAppSP2019Group6.Migrations
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>
                 {
-                    b.HasOne("MVCWebAppSP2019Group6.Models.ApplicationUser")
-                        .WithMany("TicketList")
-                        .HasForeignKey("ApplicationUserId");
-
                     b.HasOne("MVCWebAppSP2019Group6.Models.IT", "IT")
-                        .WithMany("ticketList")
+                        .WithMany("ticketListIT")
                         .HasForeignKey("ITID");
 
                     b.HasOne("MVCWebAppSP2019Group6.Models.Staff", "Staff")
-                        .WithMany("ticketList")
+                        .WithMany("ticketListStaff")
                         .HasForeignKey("StaffID");
                 });
 

@@ -72,8 +72,7 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
             public string Phone { get; set; }
 
             [Display(Name = "UserRole")]
-            public List<string> UserRole { get; set; }
-
+            public string UserRole { get; set; }
         }
 
         public void OnGet(string returnUrl = null)
@@ -107,18 +106,18 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
                 var result = await _userManager.CreateAsync(user, Input.Password);
                 if (result.Succeeded)
                 {
-                    foreach(string eachRole in Input.UserRole)
-                    {
-                        if (eachRole != "None")
-                        {
-                            await _userManager.AddToRoleAsync (user, eachRole);
-                    }
-                    }
-
-                    //if(Input.UserRole.Contains("None"))
+                    //foreach(string eachRole in Input.UserRole)
                     //{
-                    //    await _userManager.AddToRoleAsync(user, Input.UserRole);
+                    //    if (eachRole != "None")
+                    //    {
+                    //await _userManager.AddToRoleAsync(user, Input.UserRole);
                     //}
+                    //}
+
+                    if (Input.UserRole.Contains("None"))
+                    {
+                        await _userManager.AddToRoleAsync(user, Input.UserRole);
+                    }
                     _logger.LogInformation("User created a new account with password.");
 
                     var code = await _userManager.GenerateEmailConfirmationTokenAsync(user);
