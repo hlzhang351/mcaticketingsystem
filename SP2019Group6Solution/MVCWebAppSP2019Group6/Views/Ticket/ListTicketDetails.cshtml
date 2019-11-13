@@ -43,13 +43,13 @@
                     <td>@eachDetail.Status</td>
                     <td>@eachDetail.Complexity</td>
                     <td>@eachDetail.EstimatedTime</td>
-                    @*<td>@eachDetail.ActualTime</td>*@
+                    <td>@eachDetail.ActualTime</td>
 
                 </tr>
 
             }
             <td>
-                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-id="@eachTicket.TicketID">
+                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicket" asp-route-id="@eachTicket.TicketID">
             Add Ticket Details
                 </a>
             </td>

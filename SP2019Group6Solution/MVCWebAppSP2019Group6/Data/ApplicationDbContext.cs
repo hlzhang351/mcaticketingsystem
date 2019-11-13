@@ -21,5 +21,7 @@ namespace MVCWebAppSP2019Group6.Data
         public DbSet<IT> ITs { get; set; }
 
         public DbSet<Staff> Staffs { get; set; }
+
+        public DbSet<Admin> Admins { get; set; }
     }
 }
