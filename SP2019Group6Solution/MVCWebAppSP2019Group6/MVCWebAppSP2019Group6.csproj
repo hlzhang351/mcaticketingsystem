@@ -130,6 +130,8 @@
     <Compile Remove="Migrations\20191113170045_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191113171535_FixedMigration.cs" />
     <Compile Remove="Migrations\20191113171535_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191113171623_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191113171623_FixedMigration.Designer.cs" />
   </ItemGroup>
 
 

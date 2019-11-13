@@ -4,7 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace MVCWebAppSP2019Group6.Migrations
 {
-    public partial class FixedMigration : Migration
+    public partial class FixedMigrations : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -44,6 +44,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                     Discriminator = table.Column<string>(nullable: false),
                     FirstName = table.Column<string>(nullable: true),
                     LastName = table.Column<string>(nullable: true),
+                    AdminID = table.Column<string>(nullable: true),
                     ITID = table.Column<string>(nullable: true),
                     StaffID = table.Column<string>(nullable: true)
                 },
