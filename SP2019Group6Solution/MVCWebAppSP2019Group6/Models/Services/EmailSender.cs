@@ -16,7 +16,7 @@ namespace MVCWebAppSP2019Group6.Models.Services
             try
             {
                 //From Address    
-                string FromAddress = "MCAIT1@gmail.com";
+                string FromAddress = "TestMCAIT1@gmail.com";
                 string FromAddressTitle = "MCA App Admin";
                 //To Address    
                 string ToAddress = email;
@@ -48,8 +48,8 @@ namespace MVCWebAppSP2019Group6.Models.Services
                 {
                     client.Connect(SmtpServer, SmtpPortNumber, false);
                     client.Authenticate(
-                        "MCAIT1@gmail.com",
-                        "TestPassword"
+                        "TestMCAIT1@gmail.com",
+                        "TestPassword1!"
                         );
                     await client.SendAsync(mimeMessage);
                     await client.DisconnectAsync(true);

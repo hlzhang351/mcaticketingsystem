@@ -19,6 +19,17 @@ namespace MVCWebAppSP2019Group6.Data
             string roleIT = "IT";
             string roleStaff = "Staff";
 
+            if (!database.Roles.Any())
+            {
+                IdentityRole role = new IdentityRole(roleIT);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+
+                role = new IdentityRole(roleStaff);
+                //database.Roles.Add(role); Don't do this
+                await roleManager.CreateAsync(role);
+            }
+
             if (!database.Tickets.Any())
             {
 
@@ -170,18 +181,6 @@ namespace MVCWebAppSP2019Group6.Data
                 database.SaveChanges();
             }
 
-            if (!database.Roles.Any())
-            {
-               IdentityRole role = new IdentityRole(roleIT);
-                //database.Roles.Add(role); Don't do this
-                await roleManager.CreateAsync(role);
-
-                role = new IdentityRole(roleStaff);
-                //database.Roles.Add(role); Don't do this
-                await roleManager.CreateAsync(role);
-
-            }
-
 
             if (!database.ApplicationUsers.Any())
             {
@@ -201,7 +200,6 @@ namespace MVCWebAppSP2019Group6.Data
                 await userManager.CreateAsync(applicationUser);
 
                 await userManager.AddToRoleAsync(applicationUser, roleStaff);
-
 
                 //database.ApplicationUsers.Add(applicationUser);
                 //database.SaveChanges();
