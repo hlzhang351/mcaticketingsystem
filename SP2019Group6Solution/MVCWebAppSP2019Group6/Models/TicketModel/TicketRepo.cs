@@ -28,6 +28,21 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
             database.Tickets.AddAsync(ticket);
             return database.SaveChangesAsync();
         }
+        public IQueryable<Ticket> TicketList
+        {
+            get
+            {
+                IQueryable<Ticket> ticketList =
+                    database.Tickets
+                    .Include(t => t.Staff);
+
+                ticketList =
+                    database.Tickets
+                    .Include(t => t.IT);
+
+                return ticketList;
+            }
+        }
 
         public Task EditTicket(Ticket ticket)
         {

@@ -23,8 +23,23 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
 
         public Task UpdateExistingDetail(Detail detail)
         {
-            database.Details.Update(detail);
+            database.Details.AddAsync(detail);
             return database.SaveChangesAsync();
+        }
+
+        public IQueryable<Detail> DetailList
+        {
+            get
+            {
+                IQueryable<Detail> detaiList =
+                    database.Details
+                    .Include(d => d.Ticket);
+
+                return detaiList;
+            }
+
+
+
         }
 
         public List<Detail> ListAllDetails()

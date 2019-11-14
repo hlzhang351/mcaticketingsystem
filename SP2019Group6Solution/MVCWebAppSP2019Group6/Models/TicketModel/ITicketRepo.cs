@@ -7,6 +7,7 @@ namespace MVCWebAppSP2019Group6.Models.TicketModel
 {
     public interface ITicketRepo
     {
+        IQueryable<Ticket> TicketList { get; }
         List<Ticket> ListTicketDetails();
 
         List<Ticket> SearchTickets(int? ticketID);

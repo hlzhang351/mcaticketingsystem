@@ -4,9 +4,9 @@
     ViewData["Title"] = "EditTicket";
 }
 
-<h1>Edit Ticket Details</h1>
+<h1>Edit Ticket</h1>
 
-<form asp-action="EditTicketDetails" method-"post">
+<form asp-action="EditTicket" method-"post">
     < <input type="hidden" asp-for="TicketID" />
     @Html.HiddenFor(m => m.TicketID)
     @*<div class="form-group">

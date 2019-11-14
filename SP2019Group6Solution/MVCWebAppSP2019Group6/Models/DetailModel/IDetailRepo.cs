@@ -7,6 +7,7 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
 {
     public interface IDetailRepo
     {
+        IQueryable<Detail> DetailList { get;}
         List<Detail> ListAllDetails();
         List<Detail> SearchDetails(int? detailID);
 

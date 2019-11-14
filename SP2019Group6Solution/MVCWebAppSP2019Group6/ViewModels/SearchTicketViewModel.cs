@@ -18,6 +18,8 @@ namespace MVCWebAppSP2019Group6.ViewModels
         public string Status { get; set; }
         public string Complexity { get; set; }
         public List<Ticket> TicketList { get; set; }
+        public List<Detail> DetaiList { get; set; }
+        public List<GroupingViewModel> GroupingByStaffAndTicket { get; set; }
 
     }
 }
