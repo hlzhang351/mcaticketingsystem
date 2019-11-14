@@ -17,6 +17,7 @@ namespace MVCWebAppSP2019Group6.Models
         public string IssueType { get; set; }
         [Required(ErrorMessage = "Need to provide issue type")]
         public string Note { get; set; }
+        [Required(ErrorMessage = "Need to provide a Note")]
         [DataType(DataType.Date)]
         public DateTime StartDate { get; set; }
         [DataType(DataType.Date)]

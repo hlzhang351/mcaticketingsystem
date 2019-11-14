@@ -26,7 +26,8 @@ namespace MVCWebAppSP2019Group6.Models
 
             //does not store passwords in plain text
             //Hash is encrypted. encryption works with hashs and hashs are encryption ways. spits data out but doesn't do reverse. store results of hashes instead of the actual password
-            PasswordHasher<ApplicationUser> passwordHasher = new PasswordHasher<ApplicationUser>();
+            PasswordHasher<ApplicationUser> passwordHasher 
+                = new PasswordHasher<ApplicationUser>();
 
             this.PasswordHash = passwordHasher.HashPassword(this, password);
             this.SecurityStamp = Guid.NewGuid().ToString();

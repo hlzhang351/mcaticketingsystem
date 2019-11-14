@@ -7,33 +7,21 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Data\Migrations\**" />
     <Compile Remove="Views\Detail\**" />
     <Compile Remove="Views\Issue\**" />
+    <Content Remove="Data\Migrations\**" />
     <Content Remove="Views\Detail\**" />
     <Content Remove="Views\Issue\**" />
+    <EmbeddedResource Remove="Data\Migrations\**" />
     <EmbeddedResource Remove="Views\Detail\**" />
     <EmbeddedResource Remove="Views\Issue\**" />
+    <None Remove="Data\Migrations\**" />
     <None Remove="Views\Detail\**" />
     <None Remove="Views\Issue\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.cs" />
-    <Compile Remove="Data\Migrations\00000000000000_CreateIdentitySchema.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190409221903_Migrations.cs" />
-    <Compile Remove="Data\Migrations\20190409221903_Migrations.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410015026_Migrations.cs" />
-    <Compile Remove="Data\Migrations\20190410015026_Migrations.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410150642_addedIssue.cs" />
-    <Compile Remove="Data\Migrations\20190410150642_addedIssue.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410150832_AddedStaff.cs" />
-    <Compile Remove="Data\Migrations\20190410150832_AddedStaff.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410150907_AddedTicket.cs" />
-    <Compile Remove="Data\Migrations\20190410150907_AddedTicket.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410150924_AddedIssuedBy.cs" />
-    <Compile Remove="Data\Migrations\20190410150924_AddedIssuedBy.Designer.cs" />
-    <Compile Remove="Data\Migrations\20190410193022_Migrations.cs" />
-    <Compile Remove="Data\Migrations\20190410193022_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190415132713_Migrations.cs" />
     <Compile Remove="Migrations\20190415132713_Migrations.Designer.cs" />
     <Compile Remove="Migrations\20190416143459_Migrations.cs" />
@@ -132,6 +120,22 @@
     <Compile Remove="Migrations\20191113171535_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191113171623_FixedMigration.cs" />
     <Compile Remove="Migrations\20191113171623_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114194044_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114194044_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114195557_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114195557_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114201600_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114201600_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114202415_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114202415_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114202615_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114202615_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114203230_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114203230_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114204943_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114204943_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114212423_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114212423_FixedMigration.Designer.cs" />
   </ItemGroup>
 
 
@@ -146,7 +150,6 @@
 
 
   <ItemGroup>
-    <Folder Include="Data\Migrations\" />
     <Folder Include="Views\Detail\" />
   </ItemGroup>
 

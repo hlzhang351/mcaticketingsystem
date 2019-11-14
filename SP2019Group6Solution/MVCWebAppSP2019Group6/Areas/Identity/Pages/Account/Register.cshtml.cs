@@ -90,7 +90,6 @@ namespace MVCWebAppSP2019Group6.Areas.Identity.Pages.Account
 
                 if (Input.UserRole.Contains("IT"))
                 {
-                    //create a new analyst and add to analyst role
                     user = new IT(Input.FirstName, Input.LastName, Input.Email, Input.Phone, Input.Password);
                 }
                 else if (Input.UserRole.Contains("Staff"))

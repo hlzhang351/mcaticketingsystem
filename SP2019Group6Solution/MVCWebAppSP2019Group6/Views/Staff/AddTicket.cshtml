@@ -1,0 +1,25 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = "AddTicket";
+}
+
+<h1>Submit A Ticket</h1>
+
+<form asp-action="AddTicket" method="post">
+
+    <div class="form-group">
+        <label>Select Issue</label>
+        <select asp-for="IssueType" class="form-control">
+            <option value=null>Unknown</option>
+            <option value="Software">Software</option>
+            <option value="Hardware">Hardware</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Notes</label>
+        <input asp-for="Note" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-outline-primary">Submit</button>
+</form>

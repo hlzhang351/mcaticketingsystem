@@ -17,360 +17,147 @@ namespace MVCWebAppSP2019Group6.Controllers
 {
     public class TicketController : Controller
     {
-        //private ApplicationDbContext database;
 
+        private ApplicationDbContext database;
 
-        //public TicketController(ApplicationDbContext dbContext)
-        //{
-        //    database = dbContext;
-        //}
-
-        private ITicketRepo ticketRepoInterface;
-        private IDetailRepo detailRepoInterface;
-
-        public TicketController(ITicketRepo ticketRepoInterface,
-            IDetailRepo detailRepo)
+        public TicketController(ApplicationDbContext dbContext)
         {
-            this.ticketRepoInterface = ticketRepoInterface;
-            this.detailRepoInterface = detailRepo;
+            database = dbContext;
         }
 
-        public void PopulateDropDownList()
+        private void PopulateDropDownLists()
         {
-            ViewData["TicketList"]
-                = new SelectList(ticketRepoInterface.ListTicketDetails(),
-                "TicketID", "IssueType");
-
-            ViewData["DetailList"]
-                = new SelectList(detailRepoInterface.ListAllDetails(),
-                "DetailID", "Status");
+            ViewData["TicketList"] =
+                new SelectList(database.Tickets, "TicketID");
         }
 
+        [HttpGet]
 
-        //private void PopulateDropDownLists()
-        //{
-        //    ViewData["TicketList"] =
-        //        new SelectList(database.Tickets,"TicketID");
-        //}
+        public IActionResult AddTicket()
+        {
+            ViewData["Ticket"] =
+                new SelectList(database.Tickets);
+            return View();
+        }
+        [HttpPost]
+        public IActionResult AddTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
+        {
+            database.Tickets.Add(ticket);
+            database.SaveChanges();
 
-        //[HttpGet]
-
-        //public IActionResult CreateTicket()
-        //{
-        //    ViewData["Ticket"] =
-        //        new SelectList(database.Tickets);
-        //    return View();
-        //}
-        //[HttpPost]
-        //public IActionResult CreateTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
-        //{
-        //    database.Tickets.Add(ticket);
-        //    database.SaveChanges();
-
-        //    return RedirectToAction("SearchTickets");
-        //}
+            return RedirectToAction("SearchTickets");
+        }
 
         public IActionResult ListTicketDetails()
         {
-            List<Ticket> ticketList
-                = ticketRepoInterface.ListTicketDetails();
+            List<Ticket> ticketList = database.Tickets
+                .Include(d => d.DetailList).ToList<Ticket>();
 
             return View(ticketList);
         }
 
-        //[HttpGet]
-        //public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
-        //{
-        //    ticket = database.Tickets.Find(TicketID);
+        [HttpGet]
+        public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
+        {
+            ticket = database.Tickets.Find(TicketID);
 
-        //    database.Tickets.Remove(ticket);
-        //    database.SaveChanges();
+            database.Tickets.Remove(ticket);
+            database.SaveChanges();
 
-        //    return RedirectToAction("ListTicketDetails");
-        //}
+            return RedirectToAction("ListTicketDetails");
+        }
 
         [HttpGet]
         public IActionResult SearchTickets()
         {
-            PopulateDropDownList();
 
             SearchTicketViewModel model = new SearchTicketViewModel();
 
             return View(model);
         }
-        //public int ValidateUser(out string userID)//output parameter
-        //{
-        //    userID = null;
-        //    int ticketID = 0;
 
-        //    if (User.Identity.IsAuthenticated)
-        //    {
-        //        userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
-        //        if (User.IsInRole("Staff"))
-        //        {
-        //            ticketID = ticketRepoInterface.FindTicketOfStaff(userID);
-        //        }
-        //    }//end outer if
-        //    return ticketID;
-        //}//end of ValidateUser
-
-        public SearchTicketViewModel SearchTicketsHelper
-            (SearchTicketViewModel model, string staffID)
+        [HttpPost]
+        public IActionResult SearchTickets
+            (SearchTicketViewModel model)
         {
+
+
             IQueryable<Ticket> ticketList =
-                ticketRepoInterface.TicketList;
+                database.Tickets.Include(d => d.DetailList);
 
-            IQueryable<Detail> detailList =
-                detailRepoInterface.DetailList;
-
-            if (model.TicketID != 0)
+            if (model.TicketID != null)
             {
-                ticketList = ticketList
-                    .Where(t => t.TicketID
-                    == model.TicketID);
 
+                ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
             }
 
-            //if (ticketID == 0)
-            //{
-            //    if (model.TicketID != null)
-            //    {
-            //        ticketList = ticketList
-            //            .Where(t => t.TicketID
-            //            == ticketID);
-            //    }
-
-            //}
-
-            if (model.IssueType == null)
+            if (model.IssueType != "null")
             {
-                if (model.IssueType != null)
-                {
-                    ticketList = ticketList
-                        .Where(t => t.IssueType
-                        == model.IssueType);
-                }
+                ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
             }
+
 
             if (model.StartSearchDate != null)
             {
-                ticketList = ticketList
-                    .Where(t => t.StartDate
-                    == model.StartSearchDate);
+                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
             }
 
             if (model.EndSearchDate != null)
             {
-                ticketList = ticketList
-                    .Where(t => t.EndDate
-                    == model.EndSearchDate);
+                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
             }
 
             if (model.Status != null)
             {
-                detailList = detailList
-                    .Where(d => d.Status
-                    == model.Status);
+                List<Ticket> newticketlist = null;
+
+                foreach (Ticket eachTicket in ticketList)
+                {
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Status == model.Status)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
+                }
+
+                //ticketList = newticketlist;
+
             }
 
             if (model.Complexity != null)
             {
-                detailList = detailList
-                    .Where(d => d.Complexity
-                    == model.Complexity);
-            }
+                List<Ticket> newticketlist = null;
 
-            if (ticketList.Count() != 0)
-            {
-                model.TicketList
-                    = ticketList.ToList<Ticket>();
-
-            }
-            else
-            {
-                model.TicketList = null;
-            }
-
-            return model;
-        }
-
-
-
-        [HttpPost]
-        public IActionResult SearchTickets(SearchTicketViewModel model)
-        {
-            PopulateDropDownList();
-
-            //Find if the User is a Farmer
-
-            string userID = null;
-            string staffID = null;
-            SearchTicketViewModel resultModel = new SearchTicketViewModel();
-
-            if (userID != null)
-            {
-                resultModel
-                    = SearchTicketsHelper(model, staffID);
-
-                //Now do the grouping
-                resultModel.GroupingByStaffAndTicket
-                    = Grouping(resultModel.TicketList);
-            }
-            else
-            {
-                resultModel.TicketList = null;
-                resultModel.GroupingByStaffAndTicket = null;
-            }
-
-            return View(resultModel);
-        }
-
-        public List<GroupingViewModel> Grouping(List<Ticket> ticketList)
-        {
-            List<GroupingViewModel> groupingList
-                = new List<GroupingViewModel>();
-
-            groupingList
-                = ticketList
-                .GroupBy(t => new { t.TicketID, t.StaffID })
-                .Select(gvm => new GroupingViewModel
+                foreach (Ticket eachTicket in ticketList)
                 {
-                    IssueType = gvm.First().IssueType,
-                    FirstName = gvm.First().Staff.FirstName
+                    foreach (Detail eachDetail in eachTicket.DetailList)
+                        if (eachDetail.Complexity == model.Complexity)
+                        {
+                            newticketlist.Add(eachTicket);
+                        }
                 }
-                )
-                .ToList<GroupingViewModel>();
 
-            return groupingList;
+            }
+            model.TicketList = ticketList.ToList<Ticket>();
+
+            return View(model);
         }
-
-        //public IActionResult SearchTickets
-        //    (int ticketID)
-        //{
-        //    List<Ticket> ticketList =
-        //        ticketRepoInterface.SearchTickets(ticketID);
-
-        //    return View(ticketList);
-
-        //    /*IQueryable<Ticket> ticketList =
-        //        database.Tickets.Include(d => d.DetailList);
-
-        //    if (model.TicketID != null)
-        //    {
-
-        //        ticketList = ticketList.Where(t => t.TicketID == model.TicketID);
-        //    }
-
-        //    if(model.IssueType != "null")
-        //    {
-        //        ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
-        //    }
-
-
-        //    if (model.StartSearchDate != null)
-        //    {
-        //        ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
-        //    }
-
-        //    if (model.EndSearchDate != null)
-        //    {
-        //        ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
-        //    }
-
-        //    if (model.Status != null)
-        //    {
-        //        List<Ticket> newticketlist = null;
-
-        //        foreach (Ticket eachTicket in ticketList)
-        //        {
-        //            foreach (Detail eachDetail in eachTicket.DetailList)
-        //                if (eachDetail.Status == model.Status)
-        //                {
-        //                    newticketlist.Add(eachTicket);
-        //                }
-        //        }
-
-        //        ticketList = newticketlist;
-
-        //    }
-
-        //    if (model.Complexity != null)
-        //    {
-        //        List<Ticket> newticketlist = null;
-
-        //        foreach (Ticket eachTicket in ticketList)
-        //        {
-        //            foreach (Detail eachDetail in eachTicket.DetailList)
-        //                if (eachDetail.Complexity == model.Complexity)
-        //                {
-        //                    newticketlist.Add(eachTicket);
-        //                }
-        //        }
-
-        //    }
-        //    model.TicketList = ticketList.ToList<Ticket>();
-
-        //    return View(model);*/
-        //}
-
         [HttpGet]
-        public IActionResult AddTicket()
+        public IActionResult EditTicketDetails(int? ticketID, Detail detail)
         {
-            return View();
+            detail =
+                database.Details.Find(ticketID);
+
+            return View(detail);
         }
 
         [HttpPost]
-        public async Task<ActionResult> AddTicket(Ticket ticket)
+        public IActionResult EditTicketDetails(Detail detail)
         {
-            await ticketRepoInterface.AddTicket(ticket); //await = async method
+            database.Details.Update(detail);
+            database.SaveChanges();
 
             return RedirectToAction("ListTicketDetails");
         }
-
-        [HttpGet]
-        public IActionResult EditTicket()
-        {
-            return View();
-        }
-
-        [HttpPost]
-        public async Task<ActionResult> EditTicket(Ticket ticket)
-        {
-            await ticketRepoInterface.EditTicket(ticket); 
-            return RedirectToAction("ListTicketDetails");
-        }
-
-        [HttpGet]
-        public async Task<IActionResult> DeleteTicket(int? ticketID)
-        {
-           //Will add more UI logic
-           await DeleteTicketHelper(ticketID);
-
-            return RedirectToAction("SearchTicketDetails");
-        }
-
-        public async Task DeleteTicketHelper(int? ticketID)
-        {
-            await ticketRepoInterface.DeleteTicket(ticketID);
-        }
-
-        //   [HttpGet]
-        //   public IActionResult EditTicketDetails(int? ticketID, Detail detail)
-        //   {
-        //       detail =
-        //           database.Details.Find(ticketID);
-
-        //       return View(detail);
-        //   }
-
-        //   [HttpPost]
-        //   public IActionResult EditTicketDetails(Detail detail)
-        //   {
-        //       database.Details.Update(detail);
-        //       database.SaveChanges();
-
-        //       return RedirectToAction("ListTicketDetails");
-        //   }
-
     }
-} 
+}
