@@ -15,8 +15,11 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
         {
             database = dbContext;
         }
-        public Task AddDetail(Detail detail)
+        public Task AddDetail(int? ticketID, Detail detail)
         {
+            detail =
+                database.Details.Find(ticketID);
+
             database.Details.AddAsync(detail);
             return database.SaveChangesAsync();
         }
@@ -37,9 +40,6 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
 
                 return detaiList;
             }
-
-
-
         }
 
         public List<Detail> ListAllDetails()

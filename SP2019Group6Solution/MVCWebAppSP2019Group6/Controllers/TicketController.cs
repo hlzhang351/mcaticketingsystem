@@ -142,22 +142,22 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(model);
         }
-        [HttpGet]
-        public IActionResult EditTicketDetails(int? ticketID, Detail detail)
-        {
-            detail =
-                database.Details.Find(ticketID);
+        //[HttpGet]
+        //public IActionResult EditTicketDetails(int? ticketID, Detail detail)
+        //{
+        //    detail =
+        //        database.Details.Find(ticketID);
 
-            return View(detail);
-        }
+        //    return View(detail);
+        //}
 
-        [HttpPost]
-        public IActionResult EditTicketDetails(Detail detail)
-        {
-            database.Details.Update(detail);
-            database.SaveChanges();
+        //[HttpPost]
+        //public IActionResult EditTicketDetails(Detail detail)
+        //{
+        //    database.Details.Update(detail);
+        //    database.SaveChanges();
 
-            return RedirectToAction("ListTicketDetails");
-        }
+        //    return RedirectToAction("ListTicketDetails");
+        //}
     }
 }

@@ -11,7 +11,7 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
         List<Detail> ListAllDetails();
         List<Detail> SearchDetails(int? detailID);
 
-        Task AddDetail(Detail detail);
+        Task AddDetail(int? ticketID, Detail detail);
 
         Task UpdateExistingDetail(Detail detail);
 

@@ -25,65 +25,65 @@ namespace UnitTestProjectGroup6
             detailController = new DetailController(mockDetailRepo.Object, mockTicketRepo.Object);
         }
 
-        [Fact]
-        public void ShouldAddDetail()
-        {
-            //1.Arrange
+        //[Fact]
+        //public void ShouldAddDetail()
+        //{
+        //    //1.Arrange
 
-            Detail detail
-                = new Detail
-                {
-                    DetailID = 1,
-                    Status = "Finished",
-                    Complexity = "Easy",
-                    ActualTime = new TimeSpan(00, 30, 00),
-                    EstimatedTime = new TimeSpan(00, 20, 00)
-                };
+        //    Detail detail
+        //        = new Detail
+        //        {
+        //            DetailID = 1,
+        //            Status = "Finished",
+        //            Complexity = "Easy",
+        //            ActualTime = new TimeSpan(00, 30, 00),
+        //            EstimatedTime = new TimeSpan(00, 20, 00)
+        //        };
 
-            Detail addedDetail = null;
+        //    Detail addedDetail = null;
 
-            mockDetailRepo.Setup(m => m.AddDetail(It.IsAny<Detail>()))
-                .Returns(Task.CompletedTask)
-                .Callback<Detail>(m => addedDetail = m);
+        //    mockDetailRepo.Setup(m => m.AddDetail(It.IsAny<Detail>()))
+        //        .Returns(Task.CompletedTask)
+        //        .Callback<Detail>(m => addedDetail = m);
 
-            //2. Act
+        //    //2. Act
 
-            var result = detailController.AddDetailHelper(detail);
-            Detail expectedDetail = detail;
+        //    var result = detailController.AddDetailHelper(detail);
+        //    Detail expectedDetail = detail;
 
-            //3. Assert
-            Assert.Equal(expectedDetail.DetailID, addedDetail.DetailID);
-            Assert.Equal(expectedDetail, addedDetail);
-        }
+        //    //3. Assert
+        //    Assert.Equal(expectedDetail.DetailID, addedDetail.DetailID);
+        //    Assert.Equal(expectedDetail, addedDetail);
+        //}
 
-        [Fact]
-        public void ShouldUpdateExistingDetail()
-        {
-            //1.Arrange
+        //[Fact]
+        //public void ShouldUpdateExistingDetail()
+        //{
+        //    //1.Arrange
 
-            Detail detail
-                = new Detail
-                {
-                    DetailID = 1,
-                    Status = "Finished",
-                    Complexity = "Easy",
-                    ActualTime = new TimeSpan(00, 30, 00)
-                };
+        //    Detail detail
+        //        = new Detail
+        //        {
+        //            DetailID = 1,
+        //            Status = "Finished",
+        //            Complexity = "Easy",
+        //            ActualTime = new TimeSpan(00, 30, 00)
+        //        };
 
-            Detail updatedDetail = null;
+        //    Detail updatedDetail = null;
 
-            mockDetailRepo.Setup(m => m.UpdateExistingDetail(It.IsAny<Detail>()))
-                .Returns(Task.CompletedTask)
-                .Callback<Detail>(m => updatedDetail = m);
+        //    mockDetailRepo.Setup(m => m.UpdateExistingDetail(It.IsAny<Detail>()))
+        //        .Returns(Task.CompletedTask)
+        //        .Callback<Detail>(m => updatedDetail = m);
 
-            //2. Act
+        //    //2. Act
 
-            var result = detailController.UpdateExistingDetail(detail);
-            Detail expectedDetail = detail;
-            //3. Assert
-            Assert.Equal(expectedDetail.DetailID, updatedDetail.DetailID);
-            Assert.Equal(expectedDetail, updatedDetail);
-        }
+        //    var result = detailController.UpdateExistingDetail(detail);
+        //    Detail expectedDetail = detail;
+        //    //3. Assert
+        //    Assert.Equal(expectedDetail.DetailID, updatedDetail.DetailID);
+        //    Assert.Equal(expectedDetail, updatedDetail);
+        //}
 
 
         /*[Fact]

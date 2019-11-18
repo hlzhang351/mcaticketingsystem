@@ -136,6 +136,8 @@
     <Compile Remove="Migrations\20191114204943_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191114212423_FixedMigration.cs" />
     <Compile Remove="Migrations\20191114212423_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191114212623_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191114212623_FixedMigration.Designer.cs" />
   </ItemGroup>
 
 
@@ -150,7 +152,7 @@
 
 
   <ItemGroup>
-    <Folder Include="Views\Detail\" />
+    <None Include="Views\Detail\AddNewDetail.cshtml" />
   </ItemGroup>
 
 </Project>

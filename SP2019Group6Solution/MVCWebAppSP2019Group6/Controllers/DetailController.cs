@@ -74,18 +74,18 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> AddDetail
-            (Detail detail)
+        public async Task<ActionResult> AddNewDetail
+            (int? ticketID, Detail detail)
         {
-            await detailRepoInterface.AddDetail(detail);
+            await detailRepoInterface.AddDetail(ticketID, detail);
 
             return RedirectToAction("ListAllDetails");
         }
 
-        public async Task AddDetailHelper(Detail detail)
-        {
-            await detailRepoInterface.AddDetail(detail);
-        }
+        //public async Task AddDetailHelper(int? ticketID, Detail detail)
+        //{
+        //    await detailRepoInterface.AddDetail(ticketID, detail);
+        //}
 
 
 
