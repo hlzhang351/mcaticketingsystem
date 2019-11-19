@@ -114,7 +114,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 1
                     };
@@ -127,7 +126,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "Finished",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(00, 30, 00),
                         EstimatedTime = new TimeSpan(00, 20, 00),
                         TicketID = 2
                     };
@@ -140,7 +138,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "In Progress",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 3
                     };
@@ -153,7 +150,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "In Progress",
                         Complexity = "Intermediate",
-                        ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 4
                     };
@@ -166,7 +162,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "Ordering Part",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(02, 00, 00),
                         TicketID = 5
                     };
@@ -179,7 +174,6 @@ namespace MVCWebAppSP2019Group6.Data
                     {
                         Status = "In Progress",
                         Complexity = "Easy",
-                        ActualTime = new TimeSpan(01, 00, 00),
                         EstimatedTime = new TimeSpan(02, 00, 00),
                         TicketID = 6
                     };

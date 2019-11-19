@@ -52,16 +52,16 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
             return detailList;
         }
 
-        public List<Detail> SearchDetails(int? ticketID)
-        {
-            List<Detail> detailList
-                = database.Details
-                .Where(d => d.TicketID == ticketID)
-                .Include(d => d.Ticket)
-                .ToList<Detail>();
+        //public List<Detail> SearchDetails(int? ticketID)
+        //{
+        //    List<Detail> detailList
+        //        = database.Details
+        //        .Where(d => d.TicketID == ticketID)
+        //        .Include(d => d.Ticket)
+        //        .ToList<Detail>();
 
-            return detailList;
-        }
+        //    return detailList;
+        //}
 
         public int FindDetailOfIT(string ITID)
         {

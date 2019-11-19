@@ -140,7 +140,6 @@ namespace UnitTestProjectGroup6
                     DetailID = 1,
                     Status = "Finished",
                     Complexity = "Easy",
-                    ActualTime = new TimeSpan(00, 30, 00),
                     EstimatedTime = new TimeSpan(00, 20, 00),
                     TicketID = 1
                 };
@@ -152,7 +151,6 @@ namespace UnitTestProjectGroup6
                     DetailID = 2,
                     Status = "Finished",
                     Complexity = "Easy",
-                    ActualTime = new TimeSpan(00, 30, 00),
                     EstimatedTime = new TimeSpan(00, 20, 00),
                     TicketID = 2
                 };
@@ -164,7 +162,6 @@ namespace UnitTestProjectGroup6
                     DetailID = 3,
                     Status = "In Progress",
                     Complexity = "Easy",
-                    ActualTime = new TimeSpan(01, 00, 00),
                     EstimatedTime = new TimeSpan(00, 30, 00),
                     TicketID = 3
                 };
