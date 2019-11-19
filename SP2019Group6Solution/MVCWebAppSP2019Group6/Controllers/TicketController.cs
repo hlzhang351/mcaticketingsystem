@@ -80,7 +80,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         public IActionResult SearchTickets
             (SearchTicketViewModel model)
         {
-
+            ViewData["DetailList"] = new SelectList(database.Details, "DetailID", "Status");
 
             IQueryable<Ticket> ticketList =
                 database.Tickets.Include(d => d.DetailList);
@@ -99,12 +99,16 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             if (model.StartSearchDate != null)
             {
-                ticketList = ticketList.Where(d => d.StartDate.Date >= model.StartSearchDate.Value.Date);
+                ticketList = ticketList
+                    .Where(d => d.StartDate.Date 
+                    >= model.StartSearchDate.Value.Date);
             }
 
             if (model.EndSearchDate != null)
             {
-                ticketList = ticketList.Where(d => d.EndDate.Date >= model.EndSearchDate.Value.Date);
+                ticketList = ticketList
+                    .Where(d => d.EndDate.Date 
+                    >= model.EndSearchDate.Value.Date);
             }
 
             if (model.Status != null)
@@ -142,22 +146,25 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             return View(model);
         }
-        //[HttpGet]
-        //public IActionResult EditTicketDetails(int? ticketID, Detail detail)
-        //{
-        //    detail =
-        //        database.Details.Find(ticketID);
 
-        //    return View(detail);
-        //}
+        [HttpGet]
+        public IActionResult EditTicket(int? ticketID)
+        {
+            ViewData["DetailList"] = new SelectList(database.Details, "DetailID", "Status");
 
-        //[HttpPost]
-        //public IActionResult EditTicketDetails(Detail detail)
-        //{
-        //    database.Details.Update(detail);
-        //    database.SaveChanges();
+            Ticket ticket = database.Tickets.Find(ticketID);
 
-        //    return RedirectToAction("ListTicketDetails");
-        //}
+            PopulateDropDownLists();
+            return View(ticket);
+        }
+
+        [HttpPost]
+        public IActionResult EditTicket(Ticket ticket)
+        {
+            database.Tickets.Update(ticket);
+            database.SaveChanges();
+
+            return RedirectToAction("ListTicketDetails");
+        }
     }
 }

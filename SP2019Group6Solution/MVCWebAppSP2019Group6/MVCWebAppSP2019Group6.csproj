@@ -142,6 +142,14 @@
     <Compile Remove="Migrations\20191118162903_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191119135835_FixMigrations.cs" />
     <Compile Remove="Migrations\20191119135835_FixMigrations.Designer.cs" />
+    <Compile Remove="Migrations\20191119142008_FixMigrations.cs" />
+    <Compile Remove="Migrations\20191119142008_FixMigrations.Designer.cs" />
+    <Compile Remove="Migrations\20191119184437_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191119184437_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191119184610_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191119184610_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191119184741_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191119184741_FixedMigration.Designer.cs" />
   </ItemGroup>
 
 

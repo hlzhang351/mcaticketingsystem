@@ -1,0 +1,30 @@
+﻿@model Ticket
+@{
+    ViewData["Title"] = "EditTicket";
+}
+
+<h1>Edit Ticket</h1>
+
+<form asp-action="EditTicket" method="post">
+
+    @Html.HiddenFor(m => m.TicketID)
+
+    <div class="form-group">
+        <label>Select Issue</label>
+        <select asp-for="IssueType" class="form-control">
+            <option value=null>Unknown</option>
+            <option value="Software">Software</option>
+            <option value="Hardware">Hardware</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Notes</label>
+        <input asp-for="Note" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-default">Edit Forecast</button>
+    </div>
+
+</form>
