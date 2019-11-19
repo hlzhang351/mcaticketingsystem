@@ -25,6 +25,8 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<TimeSpan>("ActualTime");
+
                     b.Property<string>("Complexity");
 
                     b.Property<TimeSpan>("EstimatedTime");

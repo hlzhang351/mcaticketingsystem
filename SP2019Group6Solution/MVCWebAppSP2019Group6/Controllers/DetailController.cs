@@ -82,10 +82,10 @@ namespace MVCWebAppSP2019Group6.Controllers
             return RedirectToAction("ListAllDetails");
         }
 
-        public async Task AddDetailHelper(int? ticketID, Detail detail)
-        {
-            await detailRepoInterface.AddDetail(ticketID, detail);
-        }
+        //public async Task AddDetailHelper(int? ticketID, Detail detail)
+        //{
+        //    await detailRepoInterface.AddDetail(ticketID, detail);
+        //}
 
 
 

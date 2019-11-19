@@ -14,6 +14,7 @@ namespace MVCWebAppSP2019Group6.Models
         public int DetailID { get; set; }
         public string Status { get; set; }
         public string Complexity { get; set; }
+        public TimeSpan ActualTime { get; set; }
         public TimeSpan EstimatedTime { get; set; }
         public int TicketID { get; set; }
         [ForeignKey("TicketID")]

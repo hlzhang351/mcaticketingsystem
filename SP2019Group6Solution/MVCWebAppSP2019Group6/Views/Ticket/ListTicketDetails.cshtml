@@ -17,6 +17,7 @@
             <th>Status</th>
             <th>Complexity</th>
             <th>Estimated Time</th>
+            <th>Actual Time</th>
 
         </tr>
     </thead>
@@ -42,13 +43,14 @@
                     <td>@eachDetail.Status</td>
                     <td>@eachDetail.Complexity</td>
                     <td>@eachDetail.EstimatedTime</td>
+                    <td>@eachDetail.ActualTime</td>
 
                 </tr>
 
             }
             <td>
-                <a class="btn btn-outline-primary" asp-controller="Detail" asp-action="EditTicket" asp-route-id="@eachTicket.TicketID">
-            Add Details
+                <a class="btn btn-outline-primary" asp-controller="Detail" asp-action="AddNewDetail" asp-route-id="@eachTicket.TicketID">
+            Add Ticket Details
                 </a>
             </td>
                 </tr>

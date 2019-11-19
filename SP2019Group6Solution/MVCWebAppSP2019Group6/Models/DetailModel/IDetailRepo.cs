@@ -9,7 +9,7 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
     {
         IQueryable<Detail> DetailList { get;}
         List<Detail> ListAllDetails();
-        //List<Detail> SearchDetails(int? detailID);
+        List<Detail> SearchDetails(int? detailID);
 
         Task AddDetail(int? ticketID, Detail detail);
 

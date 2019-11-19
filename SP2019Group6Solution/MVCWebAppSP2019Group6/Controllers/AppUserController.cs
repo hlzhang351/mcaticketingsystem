@@ -92,7 +92,7 @@ namespace MVCWebAppSP2019Group6.Controllers
 
             else if (submitButton == "RemoveRoles")
             {
-                selectedRoles = Request.Form["currentRoles"].ToList();
+                selectedRoles = Request.Form["userRoles"].ToList();
                 selectedRoles = selectedRoles.ConvertAll(s => s.Trim());
                 await userManager.RemoveFromRolesAsync(user, selectedRoles);
             }
@@ -101,7 +101,7 @@ namespace MVCWebAppSP2019Group6.Controllers
             ViewData["AppUsers"] = new SelectList(
                 database.ApplicationUsers
                 .OrderBy(a => a.LastName)
-                .ToList<ApplicationUser>(), "Id", "FullName", userID/*, "FullName"*/
+                .ToList<ApplicationUser>(), "Id", "FullName"
                 );
 
 
@@ -110,4 +110,4 @@ namespace MVCWebAppSP2019Group6.Controllers
 
 
     }//end class
-}//end namespace
+}//end n
