@@ -7,7 +7,7 @@
 <h1>Add New Details</h1>
 
 <form asp-action="AddNewDetail" method-"post">
-    < <input type="hidden" asp-for="TicketID" />
+    <input type="hidden" asp-for="TicketID" />
     @Html.HiddenFor(m => m.TicketID)
     @*<div class="form-group">
             <label>Change Issue</label>
@@ -52,11 +52,6 @@
     <div class="form-group">
         <label>Estimated Time</label>
         <input asp-for="EstimatedTime" class="form-control" />
-    </div>
-
-    <div class="form-group">
-        <label>Actual Time</label>
-        <input asp-for="ActualTime" class="form-control" />
     </div>
 
 
