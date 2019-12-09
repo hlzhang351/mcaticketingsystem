@@ -13,7 +13,7 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
 
         Task AddDetail(int? ticketID, Detail detail);
 
-        Task UpdateExistingDetail(Detail detail);
+        //Task UpdateExistingDetail(Detail detail);
 
         int FindDetailOfIT(string ITID);
     }

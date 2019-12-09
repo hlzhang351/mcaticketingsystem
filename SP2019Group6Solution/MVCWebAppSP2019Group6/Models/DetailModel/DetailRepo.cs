@@ -24,11 +24,11 @@ namespace MVCWebAppSP2019Group6.Models.DetailModel
             return database.SaveChangesAsync();
         }
 
-        public Task UpdateExistingDetail(Detail detail)
+        /*public Task UpdateExistingDetail(Detail detail)
         {
             database.Details.AddAsync(detail);
             return database.SaveChangesAsync();
-        }
+        }*/
 
         public IQueryable<Detail> DetailList
         {
