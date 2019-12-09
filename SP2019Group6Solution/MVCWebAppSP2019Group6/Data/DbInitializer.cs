@@ -81,6 +81,10 @@ namespace MVCWebAppSP2019Group6.Data
                     = database.Staffs.Where(a => a.LastName == "TestStaff1LastName")
                     .FirstOrDefault().Id;
 
+                string itID
+                    = database.ITs.Where(a => a.LastName == "TestIT1LastName")
+                    .FirstOrDefault().Id;
+
                 Ticket ticket
                     = new Ticket
                     {
@@ -88,7 +92,8 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 1, 2),
                         Note = "Computer is slow after installing McAfee software.",
                         IssueType = "Software",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = itID
                     };
                 database.Tickets.Add(ticket);
 
@@ -99,12 +104,17 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 2, 20),
                         Note = "Application is being wonky and laggy.",
                         IssueType = "Software",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = null
                     };
                 database.Tickets.Add(ticket);
 
                 staffID
                     = database.Staffs.Where(a => a.LastName == "TestStaff2LastName")
+                    .FirstOrDefault().Id;
+
+                itID
+                    = database.ITs.Where(a => a.LastName == "TestIT2LastName")
                     .FirstOrDefault().Id;
 
                 ticket
@@ -114,7 +124,8 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 2, 2),
                         Note = "Battery is not holding charge",
                         IssueType = "Hardware",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = itID
                     };
                 database.Tickets.Add(ticket);
 
@@ -126,7 +137,8 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 3, 7),
                         Note = "Screen freezes ever so often",
                         IssueType = "Hardware",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = itID
                     };
                 database.Tickets.Add(ticket);
 
@@ -137,7 +149,8 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 1, 4),
                         Note = "Water Damage. Spilled Coffee on it.",
                         IssueType = "Hardware",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = itID
                     };
                 database.Tickets.Add(ticket);
 
@@ -148,7 +161,8 @@ namespace MVCWebAppSP2019Group6.Data
                         EndDate = new DateTime(2019, 3, 9),
                         Note = "Cannot connect to Wi-Fi",
                         IssueType = "Hardware",
-                        StaffID = staffID
+                        StaffID = staffID,
+                        ITID = null
                     };
                 database.Tickets.Add(ticket);
 

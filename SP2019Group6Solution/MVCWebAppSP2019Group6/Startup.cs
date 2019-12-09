@@ -40,6 +40,9 @@ namespace MVCWebAppSP2019Group6
                 options.MinimumSameSitePolicy = SameSiteMode.None;
             });
 
+            services.AddSession();
+
+
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(
                     Configuration.GetConnectionString("DefaultConnection")));
@@ -95,6 +98,9 @@ namespace MVCWebAppSP2019Group6
                 // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
+
+            app.UseSession();
+
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();

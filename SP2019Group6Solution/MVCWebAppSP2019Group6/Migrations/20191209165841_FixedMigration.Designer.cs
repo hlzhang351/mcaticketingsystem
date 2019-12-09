@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20191208232042_FixedMigration")]
+    [Migration("20191209165841_FixedMigration")]
     partial class FixedMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

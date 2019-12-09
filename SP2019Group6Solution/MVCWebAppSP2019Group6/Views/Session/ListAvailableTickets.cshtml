@@ -1,0 +1,24 @@
+﻿
+@model IEnumerable<Ticket>
+@{
+    ViewData["Title"] = "Available Tickets";
+}
+<h1>@ViewData["Title"]</h1>
+
+<table class="table table-bordered table-striped">
+    <tr><td>Ticket</td><td></td></tr>
+
+    @foreach (Ticket ticket in Model)
+    {
+        <tr>
+            <td>@ticket.TicketID</td>
+            <td>
+                <a class="btn btn-primary" asp-action="ClaimedTickets" asp-route-cropID="@ticket.TicketID">
+                    Claim 
+                </a>
+            </td>
+        </tr>
+    }
+
+
+</table>
