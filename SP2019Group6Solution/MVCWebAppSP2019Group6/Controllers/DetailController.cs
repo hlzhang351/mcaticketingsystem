@@ -94,6 +94,6 @@ namespace MVCWebAppSP2019Group6.Controllers
             await detailRepoInterface.UpdateExistingDetail(detail);
 
             return RedirectToAction("ListAllDetails");
-        }/*
+        }*/
     }
 }

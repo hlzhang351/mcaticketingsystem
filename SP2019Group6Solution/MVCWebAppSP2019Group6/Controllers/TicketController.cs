@@ -171,7 +171,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
 
         [HttpPost]
-        public IActionResult EditTicket(Ticket ticket)
+        public IActionResult EditTicket(Ticket ticket, Detail detail)
         {
             database.Tickets.Update(ticket);
             database.SaveChanges();
