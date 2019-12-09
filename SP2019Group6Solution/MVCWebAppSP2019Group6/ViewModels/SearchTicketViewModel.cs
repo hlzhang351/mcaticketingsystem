@@ -22,5 +22,6 @@ namespace MVCWebAppSP2019Group6.ViewModels
         public List<Detail> DetaiList { get; set; }
         public List<GroupingViewModel> GroupingByStaffAndTicket { get; set; }
 
+        public List<ApplicationUser> ApplicationUserList { get; set; }
     }
 }

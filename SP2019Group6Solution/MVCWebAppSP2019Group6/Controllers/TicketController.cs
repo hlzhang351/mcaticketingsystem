@@ -81,9 +81,21 @@ namespace MVCWebAppSP2019Group6.Controllers
             (SearchTicketViewModel model)
         {
             ViewData["DetailList"] = new SelectList(database.Details, "DetailID", "Status");
+            ViewData["StaffList"] = new SelectList(database.Staffs, "StaffID", "FullName");
 
-            IQueryable<Ticket> ticketList =
-                database.Tickets.Include(d => d.DetailList);
+            IQueryable<Ticket> ticketList = database.Tickets
+                .Include(t => t.Staff)
+                .Include(t => t.DetailList);
+
+            if (model.StaffID == null)
+            {
+                if (model.StaffID != null)
+                {
+                    ticketList = ticketList
+                        .Where(t => t.Staff.StaffID
+                        == model.StaffID);
+                }
+            }
 
             if (model.TicketID != null)
             {
@@ -95,7 +107,6 @@ namespace MVCWebAppSP2019Group6.Controllers
             {
                 ticketList = ticketList.Where(i => i.IssueType == model.IssueType);
             }
-
 
             if (model.StartSearchDate != null)
             {
@@ -151,6 +162,7 @@ namespace MVCWebAppSP2019Group6.Controllers
         public IActionResult EditTicket(int? ticketID)
         {
             ViewData["DetailList"] = new SelectList(database.Details, "DetailID", "Status");
+            ViewData["StaffList"] = new SelectList(database.Staffs, "StaffID", "FullName");
 
             Ticket ticket = database.Tickets.Find(ticketID);
 
