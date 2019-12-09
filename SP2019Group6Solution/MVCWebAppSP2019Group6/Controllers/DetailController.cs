@@ -89,11 +89,11 @@ namespace MVCWebAppSP2019Group6.Controllers
 
 
 
-        public async Task<ActionResult> UpdateExistingDetail(Detail detail)
+        /*public async Task<ActionResult> UpdateExistingDetail(Detail detail)
         {
             await detailRepoInterface.UpdateExistingDetail(detail);
 
             return RedirectToAction("ListAllDetails");
-        }
+        }/*
     }
 }
