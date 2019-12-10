@@ -102,9 +102,13 @@
 
                             @foreach (Detail eachDetail in eachTicket.DetailList)
                             {
-                                <td>@eachDetail.Status</td>
-                                <td>@eachDetail.Complexity</td>
-                                <td>@eachDetail.EstimatedTime</td>
+                                <tr>
+                                    <td colspan="6"></td>
+                                    <td class="bg-info">@eachDetail.Status</td>
+                                    <td>@eachDetail.Complexity</td>
+                                    <td>@eachDetail.EstimatedTime</td>
+                                </tr>
+
                                 @*<td>
                                     <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
                                         Edit

@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Ticket>
+
+@{
+    ViewData["Title"] = "MyTickets";
+}
+
+<h1>My Tickets</h1>
+
+@if (Model.Count() == 0)
+{
+    <h2>There are no tickets for you</h2>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                @*<th>Staff</th>*@
+                <th>Ticket ID</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Notes</th>
+                <th>Issue Type</th>
+                <th>Status</th>
+                <th>Complexity</th>
+                <th>Estimated Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Ticket eachTicket in Model)
+            {
+                <tr>
+                    @*<th>@eachTicket.Staff.FullName</th>*@
+                    <td>@eachTicket.TicketID</td>
+                    <td>@eachTicket.StartDate</td>
+                    <td>@eachTicket.EndDate</td>
+                    <td>@eachTicket.Note</td>
+                    <td>@eachTicket.IssueType</td>
+                        @foreach (Detail eachDetail in eachTicket.DetailList)
+                        {
+                        <tr>
+                            <td colspan="5"></td>
+                            <td class="bg-info">@eachDetail.Status</td>
+                            <td>@eachDetail.Complexity</td>
+                            <td>@eachDetail.EstimatedTime</td>
+                        </tr>
+                        }
+                </tr>
+            }
+
+        </tbody>
+    </table>
+
+}

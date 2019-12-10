@@ -12,6 +12,12 @@ namespace MVCWebAppSP2019Group6.Models
 
     public class Ticket
     {
+        public Ticket()
+        {
+            this.StartDate = DateTime.Now;
+            this.EndDate = DateTime.Now;
+        }
+
         [Key]
         public int TicketID { get; set; }
         public string IssueType { get; set; }

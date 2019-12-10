@@ -64,6 +64,22 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.Update(ticket);
             database.SaveChanges();
 
+            return RedirectToAction("MyTickets");
+        }
+
+        public IActionResult MyTickets(int ticketID)
+        {
+            string userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
+            string itID = HttpContext.Session.GetString("ITID");
+            string staffID = HttpContext.Session.GetString("StaffID");
+
+            List<Ticket> ticketList =
+                database.Tickets
+                .Include(t => t.DetailList)
+                .Where(t => t.ITID == userID || t.StaffID == userID)
+                .ToList<Ticket>();
+
+
             return View(ticketList);
         }
 

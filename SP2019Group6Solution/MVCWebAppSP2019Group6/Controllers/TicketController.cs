@@ -42,6 +42,9 @@ namespace MVCWebAppSP2019Group6.Controllers
         [HttpPost]
         public IActionResult AddTicket([Bind("IssueType", "TicketID", "Note", "Email")]Ticket ticket)
         {
+            string userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
+
+            ticket.StaffID = userID;
             database.Tickets.Add(ticket);
             database.SaveChanges();
 
@@ -113,6 +116,8 @@ namespace MVCWebAppSP2019Group6.Controllers
                 ticketList = ticketList
                     .Where(d => d.StartDate.Date 
                     >= model.StartSearchDate.Value.Date);
+
+                
             }
 
             if (model.EndSearchDate != null)
