@@ -43,9 +43,9 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
 
         [Authorize(Roles = "IT")]
-        public IActionResult ListClaimedTickets(string itID)
+        public IActionResult ListClaimedTickets(int ticketID)
         {
-            string ITID = HttpContext.Session.GetString("ITID");
+            string itID = HttpContext.Session.GetString("ITID");
 
             //HttpContext.Session.SetString("ITID", itID); //uppercase to indicate that you're holding it in that particular container
 
@@ -59,21 +59,29 @@ namespace MVCWebAppSP2019Group6.Controllers
                 .Where(t => t.ITID == itID)
                 .ToList<Ticket>();
 
+            Ticket ticket = database.Tickets.Find(ticketID);
+            ticket.ITID = userID;
+            database.Update(ticket);
+            database.SaveChanges();
 
             return View(ticketList);
         }
 
         [Authorize(Roles = "IT")]
-        public IActionResult ClaimedTickets(string ticketID)
+        public IActionResult ClaimedTickets(int ticketID)
         {
-            string userID = HttpContext.Session.GetString("ITID");
+            string userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
+
+            List<Ticket> ticketList = database.Tickets
+                .Include(t => t.DetailList)
+                .ToList<Ticket>();
 
             Ticket ticket = database.Tickets.Find(ticketID);
             ticket.ITID = userID;
             database.Update(ticket);
             database.SaveChanges();
 
-            return View();
+            return View(ticketList);
         }
     }
 }
