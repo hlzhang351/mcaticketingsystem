@@ -34,19 +34,40 @@
                 @foreach (Detail eachDetail in eachTicket.DetailList)
                 {
                 <tr>
-                    <td colspan="5"></td>
-                    <td class="bg-info">@eachDetail.Status</td>
-                    <td>@eachDetail.Complexity</td>
-                    <td>@eachDetail.EstimatedTime</td>
+                    @if(User.IsInRole("IT"))
+                    {
+                        <td colspan="5"></td>
+                        <td class="bg-info">@eachDetail.Status</td>
+                        @if(eachDetail.Complexity == "Easy")
+                        {
+                            <td class="bg-success">@eachDetail.Complexity</td>
+                        }
+                        @if(eachDetail.Complexity == "Intermediate")
+                        {
+                            <td class="bg-warning">@eachDetail.Complexity</td>
+                        }
+                        @if(eachDetail.Complexity == "Difficult")
+                        {
+                            <td class="bg-danger">@eachDetail.Complexity</td>
+                        }
+                        <td>@eachDetail.EstimatedTime</td>
+                    }
+                    else
+                    {
+                        <td colspan="5"></td>
+                        <td class="bg-info">@eachDetail.Status</td>
+                        <td>@eachDetail.Complexity</td>
+                        <td>@eachDetail.EstimatedTime</td>
+                    }
 
                 </tr>
 
             }
-            <td>
+            @*<td>
                 <a class="btn btn-outline-primary" asp-controller="Detail" asp-action="AddNewDetail" asp-route-id="@eachTicket.TicketID">
             Add Ticket Details
                 </a>
-            </td>
+            </td>*@
                 </tr>
             }
     </tbody>

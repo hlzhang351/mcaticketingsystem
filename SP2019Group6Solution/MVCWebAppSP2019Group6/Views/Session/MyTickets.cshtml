@@ -16,6 +16,10 @@ else
         <thead>
             <tr>
                 @*<th>Staff</th>*@
+                @if (User.IsInRole("IT"))
+                {
+                    <th></th>
+                }
                 <th>Ticket ID</th>
                 <th>Start Date</th>
                 <th>End Date</th>
@@ -31,6 +35,14 @@ else
             {
                 <tr>
                     @*<th>@eachTicket.Staff.FullName</th>*@
+                    @if(User.IsInRole("IT"))
+                    {
+                        <td>
+                            <a class="btn btn-outline-primary" asp-controller="Detail" asp-action="AddNewDetail" asp-route-id="@eachTicket.TicketID">
+                                Add Detail
+                            </a>
+                        </td>
+                    }
                     <td>@eachTicket.TicketID</td>
                     <td>@eachTicket.StartDate</td>
                     <td>@eachTicket.EndDate</td>
@@ -41,7 +53,18 @@ else
                         <tr>
                             <td colspan="5"></td>
                             <td class="bg-info">@eachDetail.Status</td>
-                            <td>@eachDetail.Complexity</td>
+                            @if (eachDetail.Complexity == "Easy")
+                            {
+                                <td class="bg-success">@eachDetail.Complexity</td>
+                            }
+                            @if (eachDetail.Complexity == "Intermediate")
+                            {
+                                <td class="bg-warning">@eachDetail.Complexity</td>
+                            }
+                            @if (eachDetail.Complexity == "Difficult")
+                            {
+                                <td class="bg-danger">@eachDetail.Complexity</td>
+                            }
                             <td>@eachDetail.EstimatedTime</td>
                         </tr>
                         }

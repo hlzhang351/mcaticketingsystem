@@ -22,11 +22,11 @@
         </select>
     </div>
 
-    <div class="form-group">
+    @*<div class="form-group">
         <label>Select Status</label>
         <select asp-for="Status" class="form-control">
             <option value=null>Unaddressed</option>
-            <option value="Ordering Part">Ordering Part</option>
+            <option value="Ordering Part">Ordering Part</option>                    COMMENTED OUT BECAUSE CANNOT SEARCH PROPERTIES FROM DETAIL CLASS YET
             <option value="In Progress">In Progress</option>
             <option value="Finished">Finished</option>
         </select>
@@ -40,7 +40,7 @@
             <option value="Intermediate">Intermediate</option>
             <option value="Difficult">Difficult</option>
         </select>
-    </div>
+    </div>*@
 
     <div class="form-group">
         <label>Search Start Date</label>
@@ -69,13 +69,13 @@
             <table class="table table-bordered table-striped">
                 <thead>
                     <tr>
+                        <th></th>
                         @*<th>Staff</th>*@
                         <th>Ticket ID</th>
                         <th>Start Date</th>
                         <th>End Date</th>
                         <th>Notes</th>
                         <th>Issue Type</th>
-                        <th></th>
                         <th>Status</th>
                         <th>Complexity</th>
                         <th>Estimated Time</th>
@@ -85,39 +85,43 @@
                     @foreach (Ticket eachTicket in Model.TicketList)
                     {
                         <tr>
+                            @if(User.IsInRole("IT"))
+                            {
+                                <td>
+                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                        Edit
+                                    </a>
+                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                        Delete
+                                    </a>
+                                </td>
+                            }
                             @*<th>@eachTicket.Staff.FullName</th>*@
                             <td>@eachTicket.TicketID</td>
                             <td>@eachTicket.StartDate</td>
                             <td>@eachTicket.EndDate</td>
                             <td>@eachTicket.Note</td>
                             <td>@eachTicket.IssueType</td>
-                            <td>
-                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicket" asp-route-ticketID="@eachTicket.TicketID">
-                                    Edit
-                                </a>
-                                <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
-                                    Delete
-                                </a>
-                            </td>
 
                             @foreach (Detail eachDetail in eachTicket.DetailList)
                             {
-                                <tr>
-                                    <td colspan="6"></td>
-                                    <td class="bg-info">@eachDetail.Status</td>
-                                    <td>@eachDetail.Complexity</td>
-                                    <td>@eachDetail.EstimatedTime</td>
-                                </tr>
-
-                                @*<td>
-                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="EditTicketDetails" asp-route-ticketID="@eachTicket.TicketID">
-                                        Edit
-                                    </a>
-                                    <a class="btn btn-outline-primary" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
-                                        Delete
-                                    </a>
-                                </td>*@
-
+                        <tr>
+                            <td colspan="6"></td>
+                            <td class="bg-info">@eachDetail.Status</td>
+                            @if (eachDetail.Complexity == "Easy")
+                            {
+                                <td class="bg-success">@eachDetail.Complexity</td>
+                            }
+                            @if (eachDetail.Complexity == "Intermediate")
+                            {
+                                <td class="bg-warning">@eachDetail.Complexity</td>
+                            }
+                            @if (eachDetail.Complexity == "Difficult")
+                            {
+                                <td class="bg-danger">@eachDetail.Complexity</td>
+                            }
+                            <td>@eachDetail.EstimatedTime</td>
+                        </tr>
                             }
 
 

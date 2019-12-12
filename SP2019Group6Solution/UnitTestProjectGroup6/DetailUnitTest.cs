@@ -18,12 +18,12 @@ namespace UnitTestProjectGroup6
         private Mock<ITicketRepo> mockTicketRepo;
         private DetailController detailController;
 
-        public DetailUnitTest()
-        {
-            mockDetailRepo = new Mock<IDetailRepo>();
-            mockTicketRepo = new Mock<ITicketRepo>();
-            detailController = new DetailController(mockDetailRepo.Object, mockTicketRepo.Object);
-        }
+        //public DetailUnitTest()
+        //{
+        //    mockDetailRepo = new Mock<IDetailRepo>();
+        //    mockTicketRepo = new Mock<ITicketRepo>();
+        //    detailController = new DetailController(mockDetailRepo.Object, mockTicketRepo.Object);
+        //}
 
         //[Fact]
         //public void ShouldAddDetail()

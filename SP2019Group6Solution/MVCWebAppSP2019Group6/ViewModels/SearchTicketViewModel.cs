@@ -11,6 +11,8 @@ namespace MVCWebAppSP2019Group6.ViewModels
     {
         public string StaffID { get; set; }
         public int? TicketID { get; set; }
+        public int? DetailID { get; set; }
+        public TimeSpan EstimatedTime { get; set; }
         public string IssueType { get; set; }
         [DataType(DataType.Date)]
         public DateTime? StartSearchDate { get; set; }

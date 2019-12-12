@@ -19,9 +19,11 @@ namespace MVCWebAppSP2019Group6.Controllers
     {
         private IDetailRepo detailRepoInterface;
         private ITicketRepo ticketRepoInterface;
+        private readonly ApplicationDbContext database;
 
-        public DetailController(IDetailRepo detailRepoInterface, ITicketRepo ticketRepoInterface)
+        public DetailController(ApplicationDbContext dbContext, IDetailRepo detailRepoInterface, ITicketRepo ticketRepoInterface)
         {
+            this.database = dbContext;
             this.detailRepoInterface = detailRepoInterface;
             this.ticketRepoInterface = ticketRepoInterface;
         }
@@ -67,19 +69,44 @@ namespace MVCWebAppSP2019Group6.Controllers
         }//end of ValidateUser
 
         [HttpGet]
-        public IActionResult AddNewDetail()
+        public IActionResult AddNewDetail(int? ticketID)
         {
+            ViewData["TicketList"] = new SelectList(database.Tickets, "TicketID", "IssueType");
+            ViewData["DetailList"] = new SelectList(database.Details, "DetailID", "Status");
+
+            Ticket ticket = database.Tickets.Find(ticketID);
+
             PopulateDropDownList();
             return View();
         }
 
         [HttpPost]
-        public async Task<ActionResult> AddNewDetail
-            (int? ticketID, Detail detail)
+        public IActionResult AddNewDetail (SearchTicketViewModel searchTicketViewModel, int? ticketID)
         {
-            await detailRepoInterface.AddDetail(ticketID, detail);
+            if(ModelState.IsValid)
+            {
+                Detail detail = new Detail();
 
-            return RedirectToAction("ListAllDetails");
+                detail.Status = searchTicketViewModel.Status;
+                detail.Complexity = searchTicketViewModel.Complexity;
+                detail.EstimatedTime = searchTicketViewModel.EstimatedTime;
+
+                database.Details.Add(detail);
+                database.SaveChanges();
+
+                Ticket ticket = database.Tickets.Find(ticketID);
+                ticket.addDetail(detail);
+
+                database.Tickets.Update(ticket);
+                database.SaveChanges();
+
+                return RedirectToAction("AddNewDetail");
+            }
+            else
+            {
+                return View(searchTicketViewModel);
+
+            }
         }
 
         //public async Task AddDetailHelper(int? ticketID, Detail detail)

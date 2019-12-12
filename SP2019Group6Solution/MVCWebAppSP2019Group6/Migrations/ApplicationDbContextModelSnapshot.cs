@@ -31,7 +31,7 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<string>("Status");
 
-                    b.Property<int>("TicketID");
+                    b.Property<int?>("TicketID");
 
                     b.HasKey("DetailID");
 
@@ -280,8 +280,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany("DetailList")
-                        .HasForeignKey("TicketID")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("TicketID");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>

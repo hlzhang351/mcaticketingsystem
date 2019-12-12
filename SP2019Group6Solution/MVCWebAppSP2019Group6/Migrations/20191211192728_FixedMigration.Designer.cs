@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20191210201034_FixedMigration")]
+    [Migration("20191211192728_FixedMigration")]
     partial class FixedMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -33,7 +33,7 @@ namespace MVCWebAppSP2019Group6.Migrations
 
                     b.Property<string>("Status");
 
-                    b.Property<int>("TicketID");
+                    b.Property<int?>("TicketID");
 
                     b.HasKey("DetailID");
 
@@ -282,8 +282,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                 {
                     b.HasOne("MVCWebAppSP2019Group6.Models.Ticket", "Ticket")
                         .WithMany("DetailList")
-                        .HasForeignKey("TicketID")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("TicketID");
                 });
 
             modelBuilder.Entity("MVCWebAppSP2019Group6.Models.Ticket", b =>

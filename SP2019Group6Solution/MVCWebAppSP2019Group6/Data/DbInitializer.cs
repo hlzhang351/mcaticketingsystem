@@ -201,7 +201,7 @@ namespace MVCWebAppSP2019Group6.Data
                     = new Detail
                     {
                         Status = "In Progress",
-                        Complexity = "Easy",
+                        Complexity = "Difficult",
                         EstimatedTime = new TimeSpan(00, 30, 00),
                         TicketID = 3
                     };

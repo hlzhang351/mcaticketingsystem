@@ -3,6 +3,98 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://kit.fontawesome.com/7abc81940e.js" crossorigin="anonymous"></script>
+    <style>
+body {
+  font-family: "Lato", sans-serif;
+}
+
+.sidebar {
+  height: 100%;
+  width: 250px;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #000080;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 0px;
+}
+
+.sidebar a {
+  padding: 8px 8px 8px 0px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #cfb53b;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidebar a:hover {
+  color: #ffffff;
+}
+
+/*.sidenav {
+  height: 100%;
+  width: 260px;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #000080;
+  overflow-x: hidden;
+  padding-top: 0px;
+}
+
+.sidenav a {
+  padding: 6px 8px 6px 15px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #cfb53b;
+  display: block;
+}
+
+.sidenav a:hover {
+  color: #ffffff;
+}*/
+
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+.openbtn {
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #000080;
+  color: #cfb53b;
+  padding: 10px 15px;
+  border: none;
+}
+
+/*.openbtn:hover {
+  background-color: #444;
+}*/
+
+#main {
+  transition: margin-left .5s;
+  padding: 20px;
+}
+
+.sidebar ul, .sidebar li {
+    margin: 0; padding: 0;
+}
+
+.main {
+  margin-left: 160px;
+  font-size: 10px;
+  padding: 0px 10px;
+}
+    </style>
     <title>@ViewData["Title"] - MVCWebAppSP2019Group6</title>
 
     <environment include="Development">
@@ -18,89 +110,183 @@
     <link rel="stylesheet" href="~/css/site.css" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MVCWebAppSP2019Group6</a>
-                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
-                    <partial name="_LoginPartial" />
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
-                        </li>
-                        <li class="bg-light">
-                            The MCA Team
-                            <ul>
-                                <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="ListAllUsers">List of Staff and IT</a>
-                                </li>
-                            </ul>
-                        </li>
-                        @if (User.Identity.IsAuthenticated)
-                        {
-                        <ul>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Ticket" asp-action="AddTicket">Submit a Ticket</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Ticket" asp-action="ListTicketDetails">List Ticket Details</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Ticket" asp-action="SearchTickets">Search Tickets</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="AppUsers" asp-action="AssignAppUserRoles">Assign Roles</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Session" asp-action="ListAvailableTickets">Available Tickets</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link text-dark" asp-area="" asp-controller="Session" asp-action="MyTickets">My Tickets</a>
-                            </li>
-                        </ul>
-                        }
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <div class="container">
-        <partial name="_CookieConsentPartial" />
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
+    <div id="mySidebar" class="sidebar">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <a href="javascript:void(0)" style="color:black" class="closebtn" onclick="closeNav()">×</a>
+
+            <img src="~/js/mountaineer-challenge-academy_momsbanner.jpg" style="width:260px;height:75px;" align="top" />
+            <a></a>
+            <center><font size="6" color="#ffffff"><i>Mountaineer Challenge Academy</i></font></center>
+            @*<center><font size="6" color="#ffffff">The MCA Team</font></center>*@
+            <ul>
+                <a class="nav-link" style="text-align:left" asp-area="" asp-controller="User" asp-action="ListAllUsers">
+                    <i class="fa fa-th"></i><span> List of Staff and IT</span>
+                </a>
+                @if (User.IsInRole("Staff"))
+                {
+                    <a class="nav-link" style="text-align:left" asp-area="" asp-controller="Ticket" asp-action="AddTicket">
+                        <i class="fa fa-th"></i><span> Submit a Ticket</span>
+                    </a>
+
+                    <a class="nav-link" style="text-align:left" asp-area="" asp-controller="Session" asp-action="MyTickets">
+                        <i class="fa fa-th"></i><span> My Tickets</span>
+                    </a>
+                }
+                @if (User.IsInRole("IT"))
+                {
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="SearchTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            Search Tickets
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="ListTicketDetails">
+                            <i class="fa fa-th"></i><span></span>
+                            List Ticket Details
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Session" asp-action="ListAvailableTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            Available Tickets
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Session" asp-action="MyTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            My Tickets
+                        </a>
+                    </li>
+                }
+                @if (User.IsInRole("Admin"))
+                {
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="AddTicket">
+                            <i class="fa fa-th"></i><span></span>
+                            Submit a Ticket
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="SearchTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            Search Tickets
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Ticket" asp-action="ListTicketDetails">
+                            <i class="fa fa-th"></i><span></span>
+                            List Ticket Details
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Session" asp-action="ListAvailableTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            Available Tickets
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="Session" asp-action="MyTickets">
+                            <i class="fa fa-th"></i><span></span>
+                            My Tickets
+                        </a>
+                    </li>
+                    <li class="nav-item text-light">
+                        <a class="nav-link" asp-area="" asp-controller="AppUsers" asp-action="AssignAppUserRoles">
+                            <i class="fa fa-th"></i><span></span>
+                            Assign Roles
+                        </a>
+                    </li>
+                }
+            </ul>
+        }
+        else
+        {
+            <img src="~/js/mountaineer-challenge-academy_momsbanner.jpg" style="width:260px;height:75px;" align="top" />
+            <a></a>
+            <center><font size="6" color="#ffffff"><i>Mountaineer Challenge Academy</i></font></center>
+            <center><font size="4" color="#ffffff">(Login to Display Content)</font></center>
+        }
     </div>
+            <div id="main">
+                <button class="openbtn" onclick="openNav()">☰</button>
+            </div>
+            <script>
+                function openNav() {
+                    document.getElementById("mySidebar").style.width = "250px";
+                    document.getElementById("main").style.marginLeft = "250px";
+                }
 
-    <footer class="border-top footer text-muted">
+                function closeNav() {
+                    document.getElementById("mySidebar").style.width = "0";
+                    document.getElementById("main").style.marginLeft = "0";
+                }
+            </script>
+        <header>
+            <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+                <div class="container">
+                    <a class="navbar-brand">MVCWebAppSP2019Group6</a>
+                    @*<a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">MCA Ticket System</a>*@
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                            aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="navbar-collapse collapse d-sm-inline-flex flex-sm-row-reverse">
+                        <partial name="_LoginPartial" />
+                        <ul class="navbar-nav flex-grow-1">
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">
+                                    <i class="fas fa-home"></i>
+                                    Home
+                                </a>
+                            </li>
+                            @*<li class="bg-light">
+                    The MCA Team
+                    <ul>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="User" asp-action="ListAllUsers">List of Staff and IT</a>
+                        </li>
+                    </ul>
+                </li>*@
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
         <div class="container">
-            &copy; 2019 - MVCWebAppSP2019Group6 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <partial name="_CookieConsentPartial" />
+            <main role="main" class="pb-3">
+                @RenderBody()
+            </main>
         </div>
-    </footer>
 
-    <environment include="Development">
-        <script src="~/lib/jquery/dist/jquery.js"></script>
-        <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
-    </environment>
-    <environment exclude="Development">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
-                asp-fallback-src="~/lib/jquery/dist/jquery.min.js"
-                asp-fallback-test="window.jQuery"
-                crossorigin="anonymous"
-                integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=">
-        </script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"
-                asp-fallback-src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
-                asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal"
-                crossorigin="anonymous"
-                integrity="sha384-xrRywqdh3PHs8keKZN+8zzc5TX0GRTLCcmivcbNJWm2rs5C8PRhcEn3czEjhAO9o">
-        </script>
-    </environment>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+        <footer class="border-top footer text-muted">
+            <div class="container">
+                &copy; 2019 - MVCWebAppSP2019Group6 - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </footer>
 
-    @RenderSection("Scripts", required: false)
+        <environment include="Development">
+            <script src="~/lib/jquery/dist/jquery.js"></script>
+            <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+        </environment>
+        <environment exclude="Development">
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"
+                    asp-fallback-src="~/lib/jquery/dist/jquery.min.js"
+                    asp-fallback-test="window.jQuery"
+                    crossorigin="anonymous"
+                    integrity="sha256-FgpCb/KJQlLNfOu91ta32o/NMZxltwRo8QtmkMRdAu8=">
+            </script>
+            <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"
+                    asp-fallback-src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"
+                    asp-fallback-test="window.jQuery && window.jQuery.fn && window.jQuery.fn.modal"
+                    crossorigin="anonymous"
+                    integrity="sha384-xrRywqdh3PHs8keKZN+8zzc5TX0GRTLCcmivcbNJWm2rs5C8PRhcEn3czEjhAO9o">
+            </script>
+        </environment>
+        <script src="~/js/site.js" asp-append-version="true"></script>
+
+        @RenderSection("Scripts", required: false)
 </body>
 </html>

@@ -181,7 +181,7 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.Tickets.Update(ticket);
             database.SaveChanges();
 
-            return RedirectToAction("ListTicketDetails");
+            return RedirectToAction("SearchTickets");
         }
     }
 }

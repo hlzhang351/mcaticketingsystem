@@ -158,6 +158,16 @@
     <Compile Remove="Migrations\20191209165841_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191210200827_FixedMigration.cs" />
     <Compile Remove="Migrations\20191210200827_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191210201034_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191210201034_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191211052823_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191211052823_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191211053445_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191211053445_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191211054644_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191211054644_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191211054929_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191211054929_FixedMigration.Designer.cs" />
   </ItemGroup>
 
 
@@ -173,6 +183,12 @@
 
   <ItemGroup>
     <None Include="Views\Detail\AddNewDetail.cshtml" />
+    <None Include="wwwroot\js\mountaineer-challenge-academy_momsbanner.jpg" />
+  </ItemGroup>
+
+
+  <ItemGroup>
+    <Folder Include="Images\" />
   </ItemGroup>
 
 </Project>

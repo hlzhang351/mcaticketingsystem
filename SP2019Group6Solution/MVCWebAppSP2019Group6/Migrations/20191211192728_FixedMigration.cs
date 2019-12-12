@@ -198,7 +198,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                     Status = table.Column<string>(nullable: true),
                     Complexity = table.Column<string>(nullable: true),
                     EstimatedTime = table.Column<TimeSpan>(nullable: false),
-                    TicketID = table.Column<int>(nullable: false)
+                    TicketID = table.Column<int>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -208,7 +208,7 @@ namespace MVCWebAppSP2019Group6.Migrations
                         column: x => x.TicketID,
                         principalTable: "Tickets",
                         principalColumn: "TicketID",
-                        onDelete: ReferentialAction.Cascade);
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(

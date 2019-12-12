@@ -14,6 +14,7 @@ namespace MVCWebAppSP2019Group6.Models
     {
         public Ticket()
         {
+            this.DetailList = new List<Detail>();
             this.StartDate = DateTime.Now;
             this.EndDate = DateTime.Now;
         }
@@ -44,6 +45,12 @@ namespace MVCWebAppSP2019Group6.Models
         [ForeignKey("ITID")]
 
         public IT IT { get; set; }
+
+        public void addDetail(Detail detail)
+        {
+            DetailList.Add(detail);
+
+        }
 
         //public virtual ApplicationUser UserProfile { get; set; }
         //public string ApplicationUserId { get; set; }
