@@ -195,8 +195,8 @@ namespace MVCWebAppSP2019Group6.Migrations
                 {
                     DetailID = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    Status = table.Column<string>(nullable: true),
-                    Complexity = table.Column<string>(nullable: true),
+                    Status = table.Column<string>(nullable: false),
+                    Complexity = table.Column<string>(nullable: false),
                     EstimatedTime = table.Column<TimeSpan>(nullable: false),
                     TicketID = table.Column<int>(nullable: true)
                 },

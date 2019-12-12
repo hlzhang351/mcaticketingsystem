@@ -7,3 +7,10 @@ function closeNav() {
     document.getElementById("mySidebar").style.width = "0";
     document.getElementById("main").style.marginLeft = "0";
 }
+
+function bothNav() {
+    var val = openNav();
+    onclick(val);
+    val = closeNav();
+    onclick(val);
+}

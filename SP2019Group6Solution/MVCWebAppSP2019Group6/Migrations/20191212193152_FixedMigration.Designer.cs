@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MVCWebAppSP2019Group6.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20191211192728_FixedMigration")]
+    [Migration("20191212193152_FixedMigration")]
     partial class FixedMigration
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -27,11 +27,13 @@ namespace MVCWebAppSP2019Group6.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("Complexity");
+                    b.Property<string>("Complexity")
+                        .IsRequired();
 
                     b.Property<TimeSpan>("EstimatedTime");
 
-                    b.Property<string>("Status");
+                    b.Property<string>("Status")
+                        .IsRequired();
 
                     b.Property<int?>("TicketID");
 

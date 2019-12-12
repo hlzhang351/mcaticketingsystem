@@ -9,7 +9,7 @@
 
     <div class="form-group">
         <label>Select Issue</label>
-        <select asp-for="IssueType" class="form-control">
+        <select required asp-for="IssueType" class="form-control">
             <option value=null>Unknown</option>
             <option value="Software">Software</option>
             <option value="Hardware">Hardware</option>
@@ -18,7 +18,7 @@
 
     <div class="form-group">
         <label>Notes</label>
-        <input asp-for="Note" class="form-control" />
+        <input asp-for="Note" class="form-control" required/>
     </div>
 
     <button type="submit" class="btn btn-outline-primary">Submit</button>

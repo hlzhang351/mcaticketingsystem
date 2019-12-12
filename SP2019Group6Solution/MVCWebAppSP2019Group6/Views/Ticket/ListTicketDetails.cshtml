@@ -38,18 +38,18 @@
                     {
                         <td colspan="5"></td>
                         <td class="bg-info">@eachDetail.Status</td>
-                        @if(eachDetail.Complexity == "Easy")
-                        {
-                            <td class="bg-success">@eachDetail.Complexity</td>
-                        }
-                        @if(eachDetail.Complexity == "Intermediate")
-                        {
-                            <td class="bg-warning">@eachDetail.Complexity</td>
-                        }
-                        @if(eachDetail.Complexity == "Difficult")
-                        {
-                            <td class="bg-danger">@eachDetail.Complexity</td>
-                        }
+                            @if (eachDetail.Complexity == "Easy")
+                            {
+                                <td class="bg-success"><center>@eachDetail.Complexity</center></td>
+                            }
+                            @if (eachDetail.Complexity == "Intermediate")
+                            {
+                                <td class="bg-warning"><center>@eachDetail.Complexity</center></td>
+                            }
+                            @if (eachDetail.Complexity == "Difficult")
+                            {
+                                <td class="bg-danger"><center>@eachDetail.Complexity</center></td>
+                            }
                         <td>@eachDetail.EstimatedTime</td>
                     }
                     else

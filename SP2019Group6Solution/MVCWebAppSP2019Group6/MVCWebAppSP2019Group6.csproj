@@ -168,6 +168,12 @@
     <Compile Remove="Migrations\20191211054644_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191211054929_FixedMigration.cs" />
     <Compile Remove="Migrations\20191211054929_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191211192728_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191211192728_FixedMigration.Designer.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Views\Detail\AddNewDetail.cshtml" />
   </ItemGroup>
 
 
