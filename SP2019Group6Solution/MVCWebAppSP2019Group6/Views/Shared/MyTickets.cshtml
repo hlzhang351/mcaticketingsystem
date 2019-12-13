@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "MyTickets";
 }
+<script src="https://kit.fontawesome.com/7abc81940e.js" crossorigin="anonymous"></script>
 
 <h1>My Tickets</h1>
 
@@ -16,18 +17,14 @@ else
         <thead>
             <tr>
                 @*<th>Staff</th>*@
-                @if (User.IsInRole("IT"))
-                {
-                    <th></th>
-                }
-                <th>Ticket ID</th>
-                <th>Start Date</th>
-                <th>End Date</th>
-                <th>Notes</th>
-                <th>Issue Type</th>
-                <th>Status</th>
-                <th>Complexity</th>
-                <th>Estimated Time</th>
+                <th></th>
+                <th><center>Ticket</center></th>
+                <th><center>Date Submitted</center></th>
+                <th><center>Notes</center></th>
+                <th><center>Issue Type</center></th>
+                <th><center>Status</center></th>
+                <th><center>Complexity</center></th>
+                <th><center>Estimated Time</center></th>
             </tr>
         </thead>
         <tbody>
@@ -35,55 +32,80 @@ else
             {
                 <tr>
                     @*<th>@eachTicket.Staff.FullName</th>*@
-                    @if(User.IsInRole("IT"))
+                    @if (User.IsInRole("IT"))
                     {
                         <td>
-                            <a class="btn btn-outline-primary" asp-controller="Session" asp-action="AddNewDetail" asp-route-ticketID="@eachTicket.TicketID">
-                                Add Detail
-                            </a>
+                            <center>
+                                <a class="btn btn-outline-primary bg-primary text-white" asp-controller="Session" asp-action="AddNewDetail" asp-route-ticketID="@eachTicket.TicketID">
+                                    <i class="fas fa-plus"></i><b> Detail</b>
+                                </a>
+                                <a style="align-content:center" class="btn btn-outline-danger bg-danger text-white button1" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </center>
                         </td>
                     }
-                    <td>@eachTicket.TicketID</td>
+                    @if (User.IsInRole("Staff"))
+                    {
+                    <td>
+                        <center>
+                            <a style="align-content:center" class="btn btn-outline-danger bg-danger text-white button1" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                <i class="fas fa-trash-alt"></i>
+                            </a>
+                        </center>
+                    </td>
+                    }
+                    <th><center>#@eachTicket.TicketID</center></th>
                     <td>@eachTicket.StartDate</td>
-                    <td>@eachTicket.EndDate</td>
                     <td>@eachTicket.Note</td>
-                    <td>@eachTicket.IssueType</td>
-                        @foreach (Detail eachDetail in eachTicket.DetailList)
+                    <td><center>@eachTicket.IssueType</center></td>
+                    @foreach (Detail eachDetail in eachTicket.DetailList)
+                    {
+                    <tr>
+                        @if (User.IsInRole("IT"))
                         {
-                <tr>
-                    <td colspan="5"></td>
-                    @*<td class="bg-info">@eachDetail.Status</td>*@
-                    @if (eachDetail.Status == "Finished")
-                    {
-                        <td class="bg-info" align="char" char="1">@eachDetail.Status</td>
-                    }
-                    @if (eachDetail.Status == "In Progress")
-                    {
-                        <td class="bg-info" align="char" char="2">@eachDetail.Status</td>
-                    }
-                    @if (eachDetail.Status == "Ordering Parts")
-                    {
-                        <td class="bg-info" align="char" char="3">@eachDetail.Status</td>
-                    }
-                    @if (eachDetail.Complexity == "Easy")
-                    {
-                        <td class="bg-success"><center>@eachDetail.Complexity</center></td>
-                    }
-                    @if (eachDetail.Complexity == "Intermediate")
-                    {
-                        <td class="bg-warning"><center>@eachDetail.Complexity</center></td>
-                    }
-                    @if (eachDetail.Complexity == "Difficult")
-                    {
-                        <td class="bg-danger"><center>@eachDetail.Complexity</center></td>
-                    }
-                    <td>@eachDetail.EstimatedTime</td>
-                </tr>
+                            <td colspan="5"></td>
                         }
-                </tr>
-            }
+                        else
+                        {
+                            <td colspan="4"></td>
+
+                        }
+                        @*<td class="bg-info">@eachDetail.Status</td>*@
+                        @if (eachDetail.Status == "Finished")
+                        {
+                            <td class="bg-info" align="char" char="1">
+                                @eachDetail.Status
+                            </td>
+                        }
+                        @if (eachDetail.Status == "In Progress")
+                        {
+                            <td class="bg-info" align="char" char="2">@eachDetail.Status</td>
+                        }
+                        @if (eachDetail.Status == "Ordering Parts")
+                        {
+                            <td class="bg-info" align="char" char="3">@eachDetail.Status</td>
+                        }
+                        @if (eachDetail.Complexity == "Easy")
+                        {
+                            <th class="bg-success"><center>@eachDetail.Complexity</center></th>
+                        }
+                        @if (eachDetail.Complexity == "Intermediate")
+                        {
+                            <th class="bg-warning"><center>@eachDetail.Complexity</center></th>
+                        }
+                        @if (eachDetail.Complexity == "Difficult")
+                        {
+                            <th class="bg-danger"><center>@eachDetail.Complexity</center></th>
+                        }
+                        <td>@eachDetail.EstimatedTime</td>
+                    </tr>
+                }
+                    </tr>
+                }
 
         </tbody>
     </table>
+
 
 }

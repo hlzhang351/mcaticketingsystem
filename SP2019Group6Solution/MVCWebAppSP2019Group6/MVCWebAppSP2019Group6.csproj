@@ -170,6 +170,10 @@
     <Compile Remove="Migrations\20191211054929_FixedMigration.Designer.cs" />
     <Compile Remove="Migrations\20191211192728_FixedMigration.cs" />
     <Compile Remove="Migrations\20191211192728_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191212193152_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191212193152_FixedMigration.Designer.cs" />
+    <Compile Remove="Migrations\20191213020122_FixedMigration.cs" />
+    <Compile Remove="Migrations\20191213020122_FixedMigration.Designer.cs" />
   </ItemGroup>
 
   <ItemGroup>

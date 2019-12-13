@@ -11,17 +11,37 @@
 else
 {
     <table class="table table-bordered table-striped">
-        <tr><td>Ticket</td><td></td></tr>
+        
+        <tr>
+            <td></td>
+            <th style="width:5%">
+                <center>Ticket</center>
+            </th>
+            <th style="width:15%">
+                <center>
+                    Submitted Date
+                </center>
+            </th>
+            <th style="width:5%">
+                <center>
+                    Issue Type
+                </center>
+            </th>
+        </tr>
 
         @foreach (Ticket ticket in Model)
         {
             <tr>
-                <td>@ticket.TicketID</td>
-                <td>
-                    <a class="btn btn-primary" asp-action="ListClaimedTickets" asp-route-ticketID="@ticket.TicketID">
-                        Claim
-                    </a>
+                <td  style="width:1%">
+                    <center>
+                        <a class="btn btn-primary" asp-action="ListClaimedTickets" asp-route-ticketID="@ticket.TicketID">
+                            <b>Claim</b>
+                        </a>
+                    </center>
                 </td>
+                <th><center>#@ticket.TicketID</center></th>
+                <th><center>@ticket.StartDate</center></th>
+                <th><center>@ticket.IssueType</center></th>
             </tr>
         }
 

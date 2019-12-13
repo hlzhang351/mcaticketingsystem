@@ -1,0 +1,111 @@
+﻿@model IEnumerable<Ticket>
+
+@{
+    ViewData["Title"] = "MyTickets";
+}
+<script src="https://kit.fontawesome.com/7abc81940e.js" crossorigin="anonymous"></script>
+
+<h1>My Tickets</h1>
+
+@if (Model.Count() == 0)
+{
+    <h2>There are no tickets for you</h2>
+}
+else
+{
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                @*<th>Staff</th>*@
+                <th></th>
+                <th><center>Ticket</center></th>
+                <th><center>Date Submitted</center></th>
+                <th><center>Notes</center></th>
+                <th><center>Issue Type</center></th>
+                <th><center>Status</center></th>
+                <th><center>Complexity</center></th>
+                <th><center>Estimated Time</center></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Ticket eachTicket in Model)
+            {
+                <tr>
+                    @*<th>@eachTicket.Staff.FullName</th>*@
+                    @if (User.IsInRole("IT"))
+                    {
+                        <td>
+                            <center>
+                                <a class="btn btn-outline-primary bg-primary text-white" asp-controller="Session" asp-action="AddNewDetail" asp-route-ticketID="@eachTicket.TicketID">
+                                    <i class="fas fa-plus"></i><b> Detail</b>
+                                </a>
+                                <a style="align-content:center" class="btn btn-outline-danger bg-danger text-white button1" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </center>
+                        </td>
+                    }
+                    @if (User.IsInRole("Staff"))
+                    {
+                        <td>
+                            <center>
+                                <a style="align-content:center" class="btn btn-outline-danger bg-danger text-white button1" asp-controller="Ticket" asp-action="DeleteTicket" asp-route-ticketID="@eachTicket.TicketID">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </center>
+                        </td>
+                    }
+                    <th><center>#@eachTicket.TicketID</center></th>
+                    <td>@eachTicket.StartDate</td>
+                    <td>@eachTicket.Note</td>
+                    <td><center>@eachTicket.IssueType</center></td>
+                    @foreach (Detail eachDetail in eachTicket.DetailList)
+                    {
+                    <tr>
+                        @if (User.IsInRole("IT"))
+                        {
+                            <td colspan="5"></td>
+                        }
+                        else
+                        {
+                            <td colspan="4"></td>
+
+                        }
+                        @*<td class="bg-info">@eachDetail.Status</td>*@
+                        @if (eachDetail.Status == "Finished")
+                        {
+                            <td class="bg-info" align="char" char="1">
+                                @eachDetail.Status
+                            </td>
+                        }
+                        @if (eachDetail.Status == "In Progress")
+                        {
+                            <td class="bg-info" align="char" char="2">@eachDetail.Status</td>
+                        }
+                        @if (eachDetail.Status == "Ordering Parts")
+                        {
+                            <td class="bg-info" align="char" char="3">@eachDetail.Status</td>
+                        }
+                        @if (eachDetail.Complexity == "Easy")
+                        {
+                            <th class="bg-success"><center>@eachDetail.Complexity</center></th>
+                        }
+                        @if (eachDetail.Complexity == "Intermediate")
+                        {
+                            <th class="bg-warning"><center>@eachDetail.Complexity</center></th>
+                        }
+                        @if (eachDetail.Complexity == "Difficult")
+                        {
+                            <th class="bg-danger"><center>@eachDetail.Complexity</center></th>
+                        }
+                        <td>@eachDetail.EstimatedTime</td>
+                    </tr>
+                }
+                    </tr>
+                }
+
+        </tbody>
+    </table>
+
+
+}

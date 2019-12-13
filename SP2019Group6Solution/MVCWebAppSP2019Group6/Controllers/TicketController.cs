@@ -4,6 +4,7 @@ using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -48,7 +49,16 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.Tickets.Add(ticket);
             database.SaveChanges();
 
-            return RedirectToAction("SearchTickets");
+            if (User.IsInRole("IT"))
+            {
+                return RedirectToAction("MyTickets");
+            }
+            if (User.IsInRole("Staff"))
+            {
+                return RedirectToAction("MyTickets");
+            }
+
+            return View("AddTicket");
         }
 
         public IActionResult ListTicketDetails()
@@ -60,14 +70,30 @@ namespace MVCWebAppSP2019Group6.Controllers
         }
 
         [HttpGet]
-        public IActionResult DeleteTicket(int? TicketID, Ticket ticket)
+        public IActionResult DeleteTicket(int? ticketID, Ticket ticket)
         {
-            ticket = database.Tickets.Find(TicketID);
+            string userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
 
-            database.Tickets.Remove(ticket);
+            List<Ticket> ticketList = database.Tickets
+                .Include(t => t.DetailList)
+                .ToList<Ticket>();
+
+            ticket = database.Tickets.Find(ticketID);
+            ticket.ITID = userID;
+            database.Remove(ticket);
             database.SaveChanges();
-
-            return RedirectToAction("ListTicketDetails");
+            if(User.IsInRole("IT"))
+            {
+                return RedirectToAction("MyTickets");
+            }
+            if(User.IsInRole("Staff"))
+            {
+                return RedirectToAction("MyTickets");
+            }
+            else
+            {
+                return View("SearchTickets");
+            }
         }
 
         [HttpGet]
@@ -182,6 +208,22 @@ namespace MVCWebAppSP2019Group6.Controllers
             database.SaveChanges();
 
             return RedirectToAction("SearchTickets");
+        }
+
+        public IActionResult MyTickets(int ticketID)
+        {
+            string userID = User.FindFirst(ClaimTypes.NameIdentifier).Value;
+            string itID = HttpContext.Session.GetString("ITID");
+            string staffID = HttpContext.Session.GetString("StaffID");
+
+            List<Ticket> ticketList =
+                database.Tickets
+                .Include(t => t.DetailList)
+                .Where(t => t.ITID == userID || t.StaffID == userID)
+                .ToList<Ticket>();
+
+
+            return View(ticketList);
         }
     }
 }
